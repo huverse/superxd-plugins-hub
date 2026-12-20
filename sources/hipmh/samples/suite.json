@@ -1,0 +1,1506 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/popularity",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><a href='/works/bToxMjM-sea' class='manga-card-link' aria-label='星海'><img src='https://cover.s3imgs.top/tx/vertical/demo.webp'></a><a href='/works/bToxMjM-alt' class='manga-card-link' aria-label='重复'></a><a class='pagination-next' href='/popularity?page=2'></a></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/popularity?page=2",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><a class='manga-card-link' href='/works/second'><img src='https://invalid.example/cover.webp'><h3>風鈴</h3></a><a aria-disabled='true' class='pagination-next' href='/popularity?page=3'></a></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": "2-9060786a02a0"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2-9060786a02a0"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "second",
+                "title": "风铃"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?sort=updated&page=1&per_page=18",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"items\":[{\"mid\":\"bToxMjM-sea\",\"title\":\"星海\",\"cover_image_url\":\"/tx/vertical/demo.webp\"}],\"page\":1,\"total_pages\":2}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?sort=updated&page=2&per_page=18",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"items\":[{\"mid\":\"third\",\"title\":\"风铃\"}],\"page\":2,\"total_pages\":2}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": "2-ac30311f0d41"
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "2-ac30311f0d41",
+            "preferences": {
+              "chineseVariant": "traditional"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "third",
+                "title": "風鈴"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/search?q=%E6%98%9F+%2B+%E6%B5%B7&page=1&page_size=20",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"data\":[{\"id\":\"bToxMjM-sky\",\"title\":\"星海\",\"vertical_image_url\":\"/tx/vertical/demo.webp\"},{\"id\":\"bToxMjM-sea\",\"title\":\"星海\"}],\"page\":1,\"total_pages\":1}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/search?q=none&page=1&page_size=20",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"data\":[],\"page\":1,\"total_pages\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "   "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 星 + 海 ",
+            "filters": {
+              "browse": "/weekly"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "none"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [],
+      "calls": [
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "browse",
+              "label": "榜单与分类",
+              "type": "select",
+              "options": [
+                "/popularity",
+                "/weekly",
+                "/",
+                "/#recent",
+                "/new-releases",
+                "/completed",
+                "/random",
+                "/category/cn",
+                "/category/ko",
+                "/category/jp",
+                "/genre/xi-tong",
+                "/genre/xuan-huan",
+                "/genre/chuan-yue",
+                "/genre/da-nv-zhu",
+                "/genre/ni-xi",
+                "/genre/wu-xia",
+                "/genre/chong-sheng",
+                "/genre/dong-zuo",
+                "/genre/mao-xian",
+                "/genre/fu-chou",
+                "/genre/yi-neng",
+                "/genre/ju-qing",
+                "/genre/gong-dou",
+                "/tag/gao-fen-han-man",
+                "/tag/gao-fen-guo-man",
+                "/tag/ren-qi-bang-xin-shang-bang",
+                "/tag/wan-jie-bang-xin-shang-bang",
+                "/status/ongoing",
+                "/status/completed"
+              ],
+              "optionLabels": {
+                "/popularity": "人气榜",
+                "/weekly": "本周热门",
+                "/": "首页推荐",
+                "/#recent": "首页近期更新",
+                "/new-releases": "最新上架",
+                "/completed": "完结推荐",
+                "/random": "随机作品",
+                "/category/cn": "国漫",
+                "/category/ko": "韩漫",
+                "/category/jp": "日漫",
+                "/genre/xi-tong": "系统",
+                "/genre/xuan-huan": "玄幻",
+                "/genre/chuan-yue": "穿越",
+                "/genre/da-nv-zhu": "大女主",
+                "/genre/ni-xi": "逆袭",
+                "/genre/wu-xia": "武侠",
+                "/genre/chong-sheng": "重生",
+                "/genre/dong-zuo": "动作",
+                "/genre/mao-xian": "冒险",
+                "/genre/fu-chou": "复仇",
+                "/genre/yi-neng": "异能",
+                "/genre/ju-qing": "剧情",
+                "/genre/gong-dou": "宫斗",
+                "/tag/gao-fen-han-man": "高分韩漫",
+                "/tag/gao-fen-guo-man": "高分国漫",
+                "/tag/ren-qi-bang-xin-shang-bang": "人气榜新上榜",
+                "/tag/wan-jie-bang-xin-shang-bang": "完结榜新上榜",
+                "/status/ongoing": "连载中",
+                "/status/completed": "已完结"
+              },
+              "hint": "在热门中浏览榜单、题材和连载状态。输入关键词时只按关键词搜索。"
+            },
+            {
+              "id": "sort",
+              "label": "分类排序",
+              "type": "sort",
+              "options": [
+                "updated",
+                "popular",
+                "latest"
+              ],
+              "optionLabels": {
+                "updated": "最近更新",
+                "popular": "人气最高",
+                "latest": "最新上架"
+              },
+              "hint": "仅用于分类、题材、标签和连载状态，榜单沿用站点排名。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/category/cn",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='manga-list-container' data-category-id='73'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?category=73&sort=popular&page=1&per_page=18",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"items\":[{\"mid\":\"bToxMjM\",\"title\":\"星海\",\"vertical_image_url\":\"/tx/vertical/demo.webp\"}],\"page\":1,\"total_pages\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2-9060786a02a0",
+            "filters": {
+              "browse": "/category/cn",
+              "sort": "popular"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/author/42",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='manga-list-container' data-author-id='42'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?author=42&sort=latest&page=1&per_page=18",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"items\":[{\"mid\":\"bToxMjM\",\"title\":\"星海\",\"vertical_image_url\":\"/tx/vertical/demo.webp\"}],\"page\":1,\"total_pages\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://hipmh.com/author/42?sort=latest"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [],
+      "calls": [
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://m.hipmh.com/works/bToxMjM-sea/"
+          },
+          "expect": {
+            "mangaKey": "bToxMjM"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://hipmh.com/zh/works/bToxMjM-sky?ref=demo#top"
+          },
+          "expect": {
+            "mangaKey": "bToxMjM"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://m.hipmh.com/works/demo/chapter"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://m.hipmh.com/works/go?m=1"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://m.hipmh.com.example/works/demo"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://sample@hipmh.com/works/demo"
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><ul class='recent-updates-list'><a href='/works/bToxMjM-sea' class='manga-card-link' aria-label='星海'><img src='https://cover.s3imgs.top/tx/vertical/demo.webp'></a></ul></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><a href='/works/bToxMjM-sea' class='manga-card-link' aria-label='星海'><img src='https://cover.s3imgs.top/tx/vertical/demo.webp'></a></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "browse": "/#recent"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "browse": "/"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/random",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<body data-total-count='1'></body>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/go?m=1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 302,
+            "body": "",
+            "headers": {
+              "location": "/works/bToxMjM"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "browse": "/random"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "bToxMjM",
+                "title": "星海",
+                "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/popularity",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main>格式变动</main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?sort=updated&page=1&per_page=18",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total_pages\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        },
+        {
+          "method": "latest",
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/popularity",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 429,
+            "body": ""
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "failure": "rateLimited"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div><a href='/author/a'>海星</a><a href='/author/b'>月光</a><a href='/author/a'>海星</a><a href='/ongoing' title='連載中'>連載中</a><div id='d-tab-info'><a href='/tag/stars'>#星空</a></div><div id='d-info-content'><p>追光。</p><p>出海。</p></div><div data-alt-title-list><span title='星河'></span><span title='海上星'></span></div><aside><a href='/tag/other'>#其他作品</a></aside></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div><a href='/author/a'>海星</a><a href='/author/b'>月光</a><a href='/author/a'>海星</a><a href='/ongoing' title='連載中'>連載中</a><div id='d-tab-info'><a href='/tag/stars'>#星空</a></div><div id='d-info-content'><p>追光。</p><p>出海。</p></div><div data-alt-title-list><span title='星河'></span><span title='海上星'></span></div><aside><a href='/tag/other'>#其他作品</a></aside></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=1&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":3,\"total_pages\":2,\"items\":[{\"hid\":\"c3\",\"title\":\"第3話\",\"updated_at\":\"2025-01-01T00:00:00.789Z\"},{\"hid\":\"c2\",\"title\":\"第2話\",\"updated_at\":\"2025-01-01T07:30:00+08:00\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=2&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":2,\"total\":3,\"total_pages\":2,\"items\":[{\"hid\":\"c2\",\"title\":\"重复项\"},{\"hid\":\"c1\",\"title\":\"第1話\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "expect": {
+            "key": "bToxMjM",
+            "title": "星海",
+            "author": "海星, 月光",
+            "cover": "https://cover.s3imgs.top/tx/vertical/demo.webp",
+            "tags": [
+              "星空"
+            ],
+            "status": "ongoing",
+            "description": "追光。\n\n出海。\n\n别名：星河 / 海上星"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "expect": [
+            {
+              "key": "c3",
+              "title": "第3话",
+              "uploadDate": 1735689600000
+            },
+            {
+              "key": "c2",
+              "title": "第2话",
+              "uploadDate": 1735687800000
+            },
+            {
+              "key": "c1",
+              "title": "第1话"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=1&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":2,\"total_pages\":1,\"items\":[{\"hid\":\"c2\",\"title\":\"第2話\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=1&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":2,\"total_pages\":2,\"items\":[{\"hid\":\"c2\",\"title\":\"第2話\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=2&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":2,\"total_pages\":2,\"items\":[{\"hid\":\"c1\",\"title\":\"第1話\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=1&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":3,\"total_pages\":3,\"items\":[{\"hid\":\"c3\",\"title\":\"第3話\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=2&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":2,\"total\":3,\"total_pages\":3,\"items\":[{\"hid\":\"c3\",\"title\":\"第3話\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.hipmh.com/works/bToxMjM",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><h1>星海</h1><div id='chapters-config' data-mid='bToxMjM' data-cover='/tx/vertical/demo.webp'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/manga/chapters?mid=bToxMjM&page=1&per_page=50&order=desc",
+          "headers": {
+            "Referer": "https://m.hipmh.com/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"page\":1,\"total\":951,\"total_pages\":20,\"items\":[{\"hid\":\"c951\",\"title\":\"第951話\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "bToxMjM"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":\"qM93JpH7k0OXAq56Bng3NVx0DXw3G7K0Brzmelw_BpL0kM3JogWBmzrB0M_w09Z7\",\"sid\":4294967295,\"order_id\":1,\"line\":1}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hip-tx-1.s3imgs.top/i/2.webp",
+          "headers": {
+            "Referer": "https://reader.hipmh.top/"
+          },
+          "response": {
+            "status": 200,
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+            "headers": {
+              "content-type": "image/png"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "expect": [
+            {
+              "url": "https://hip-tx-1.s3imgs.top/i/2.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            },
+            {
+              "url": "https://hip-tx-1.s3imgs.top/i/10.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://hip-tx-1.s3imgs.top/i/2.webp",
+            "headers": {
+              "Referer": "https://reader.hipmh.top/"
+            }
+          },
+          "expect": {
+            "bytes": 68,
+            "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+          }
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"line\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "preferences": {
+              "readingLine": "line2"
+            },
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "expect": [
+            {
+              "url": "https://hip-cf-1.s3imgs.top/i/2.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            },
+            {
+              "url": "https://hip-cf-1.s3imgs.top/i/10.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"line\":9}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "preferences": {
+              "readingLine": "line1"
+            },
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "expect": [
+            {
+              "url": "https://hip-tx-s1.s3imgs.top/i/2.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            },
+            {
+              "url": "https://hip-tx-s1.s3imgs.top/i/10.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"line\":9}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "preferences": {
+              "readingLine": "line2"
+            },
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "expect": [
+            {
+              "url": "https://hip-cf-s1.s3imgs.top/i/2.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            },
+            {
+              "url": "https://hip-cf-s1.s3imgs.top/i/10.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"https://invalid.example/i/3.webp\"]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/../cover.webp\"]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"sid\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"sid\":0,\"order_id\":12}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":\"qM9-invalid-Z7\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://invalid.example' data-api-base-url-line2='https://invalid.example/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='456' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent'  data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123'  data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top' data-chapter-img-base-line1s='https://hip-tx-s1.s3imgs.top' data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top'  data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://reader.hipmh.top/chapter/c1",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<main><div id='chapcontent' data-manga-id='123' data-frontend-hid='c1' data-api-hid='ch01' data-api-base-url-line1='https://hipapi1.s3file.top' data-api-base-url-line2='https://hipapi1.s3file.top/' data-chapter-img-base-line1='https://hip-tx-1.s3imgs.top' data-chapter-img-base-line2='https://hip-cf-1.s3imgs.top'  data-chapter-img-base-line2s='https://hip-cf-s1.s3imgs.top'></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v2/chapter?hid=ch01",
+          "headers": {
+            "Referer": "https://m.hipmh.com/",
+            "Accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"manga_id\":123,\"images\":[\"/i/2.webp\",\"/i/10.webp\",\"/i/2.webp\"],\"line\":9}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "expect": [
+            {
+              "url": "https://hip-tx-1.s3imgs.top/i/2.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            },
+            {
+              "url": "https://hip-tx-1.s3imgs.top/i/10.webp",
+              "headers": {
+                "Referer": "https://reader.hipmh.top/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "bToxMjM",
+            "chapterKey": "c1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    }
+  ]
+}

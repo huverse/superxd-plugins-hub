@@ -1,0 +1,173 @@
+{
+  "id": "community.zh.hipmh",
+  "name": "嬉皮漫畫",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://m.hipmh.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://hipmh.com",
+      "pathPrefix": "/works/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://hipapi1.s3file.top",
+      "pathPrefix": "/v1/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://hipapi1.s3file.top",
+      "pathPrefix": "/v1/mangas",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://hipapi1.s3file.top",
+      "pathPrefix": "/v1/manga/chapters",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://hipapi1.s3file.top",
+      "pathPrefix": "/v2/chapter",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://reader.hipmh.top",
+      "pathPrefix": "/chapter/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cover.s3imgs.top",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://hip-tx-1.s3imgs.top",
+      "pathPrefix": "/i/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://hip-cf-1.s3imgs.top",
+      "pathPrefix": "/i/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://hip-tx-s1.s3imgs.top",
+      "pathPrefix": "/i/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://hip-cf-s1.s3imgs.top",
+      "pathPrefix": "/i/",
+      "methods": ["GET"],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "hipmh",
+      "name": "嬉皮漫畫",
+      "language": "zh",
+      "rating": "adults",
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
+      "preferences": [
+        {
+          "id": "readingLine",
+          "label": "阅读线路",
+          "type": "choice",
+          "options": ["line1", "line2"],
+          "optionLabels": {
+            "line1": "线路 1",
+            "line2": "线路 2"
+          },
+          "hint": "图片加载失败时可切换线路，重新打开章节后生效。",
+          "defaultValue": "line1"
+        },
+        {
+          "id": "chineseVariant",
+          "label": "简繁转换",
+          "type": "choice",
+          "options": ["simplified", "traditional"],
+          "optionLabels": {
+            "simplified": "简体中文",
+            "traditional": "繁體中文"
+          },
+          "hint": "刷新后转换书目和章节文字，漫画图片保持原样。",
+          "defaultValue": "simplified"
+        }
+      ],
+      "filters": [
+        {
+          "id": "browse",
+          "label": "榜单与分类",
+          "type": "select",
+          "options": ["/popularity", "/weekly", "/", "/#recent", "/new-releases", "/completed", "/random", "/category/cn", "/category/ko", "/category/jp", "/genre/xi-tong", "/genre/xuan-huan", "/genre/chuan-yue", "/genre/da-nv-zhu", "/genre/ni-xi", "/genre/wu-xia", "/genre/chong-sheng", "/genre/dong-zuo", "/genre/mao-xian", "/genre/fu-chou", "/genre/yi-neng", "/genre/ju-qing", "/genre/gong-dou", "/tag/gao-fen-han-man", "/tag/gao-fen-guo-man", "/tag/ren-qi-bang-xin-shang-bang", "/tag/wan-jie-bang-xin-shang-bang", "/status/ongoing", "/status/completed"],
+          "optionLabels": {
+            "/popularity": "人气榜",
+            "/weekly": "本周热门",
+            "/": "首页推荐",
+            "/#recent": "首页近期更新",
+            "/new-releases": "最新上架",
+            "/completed": "完结推荐",
+            "/random": "随机作品",
+            "/category/cn": "国漫",
+            "/category/ko": "韩漫",
+            "/category/jp": "日漫",
+            "/genre/xi-tong": "系统",
+            "/genre/xuan-huan": "玄幻",
+            "/genre/chuan-yue": "穿越",
+            "/genre/da-nv-zhu": "大女主",
+            "/genre/ni-xi": "逆袭",
+            "/genre/wu-xia": "武侠",
+            "/genre/chong-sheng": "重生",
+            "/genre/dong-zuo": "动作",
+            "/genre/mao-xian": "冒险",
+            "/genre/fu-chou": "复仇",
+            "/genre/yi-neng": "异能",
+            "/genre/ju-qing": "剧情",
+            "/genre/gong-dou": "宫斗",
+            "/tag/gao-fen-han-man": "高分韩漫",
+            "/tag/gao-fen-guo-man": "高分国漫",
+            "/tag/ren-qi-bang-xin-shang-bang": "人气榜新上榜",
+            "/tag/wan-jie-bang-xin-shang-bang": "完结榜新上榜",
+            "/status/ongoing": "连载中",
+            "/status/completed": "已完结"
+          },
+          "hint": "在热门中浏览榜单、题材和连载状态。输入关键词时只按关键词搜索。"
+        },
+        {
+          "id": "sort",
+          "label": "分类排序",
+          "type": "sort",
+          "options": ["updated", "popular", "latest"],
+          "optionLabels": {
+            "updated": "最近更新",
+            "popular": "人气最高",
+            "latest": "最新上架"
+          },
+          "hint": "仅用于分类、题材、标签和连载状态，榜单沿用站点排名。"
+        }
+      ]
+    }
+  ]
+}

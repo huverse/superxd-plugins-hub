@@ -1,4 +1,4 @@
-// 旧版 runner 没有 resolveLink 操作，单独验证无需联网的入口和清单。
+// 在宿主规范化 URL 前验证脚本入口和清单，兼顾不支持 resolveLink 的旧版 runner。
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -12,20 +12,27 @@ const cases = [
   ['sources/baozimanhua', '/comic/', 'demo-manga', [
     'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
   ]],
+  ['sources/hipmh', '/works/', 'demo-book', ['m.hipmh.com', 'hipmh.com']],
   ['examples/rest-demo', '/books/', 'b1', ['api.example.com']],
   ['examples/html-demo', '/book/', 'tide', ['books.example.com']],
 ];
 
+const loadSource = folder => {
+  const read = name => readFileSync(new URL('../' + folder + '/' + name, import.meta.url), 'utf8');
+  const manifest = JSON.parse(read('manifest.json'));
+  const entry = runInNewContext('let registered; const defineMangaSource = x => { registered = x };\n'
+    + read('index.js') + '\nregistered', {
+    __urlEncode: encodeURIComponent,
+    __hexEncode: value => Buffer.from(value).toString('hex'),
+  }, { timeout: 1000 });
+  return { manifest, source: manifest.sources[0], entry };
+};
+
 for (const [folder, path, key, sites] of cases) {
   test(folder + ' 只接受清单内的作品链接', () => {
-    const read = name => readFileSync(new URL('../' + folder + '/' + name, import.meta.url), 'utf8');
-    const manifest = JSON.parse(read('manifest.json'));
-    const source = manifest.sources[0];
+    const { manifest, source, entry } = loadSource(folder);
     assert.ok(source.capabilities.includes('resolveLink'));
     const api = source.preferences?.find(p => p.id === 'apiHost')?.options || [];
-    const code = read('index.js');
-    const entry = runInNewContext('let registered; const defineMangaSource = x => { registered = x };\n'
-      + code + '\nregistered', {}, { timeout: 1000 });
     for (const name of source.capabilities) assert.equal(typeof entry[name], 'function', name);
     const check = (url, value) => {
       const result = entry.resolveLink({ source: source.stableId, url }, null);
@@ -48,10 +55,65 @@ for (const [folder, path, key, sites] of cases) {
         check(origin + ':443' + path + longest, { mangaKey: longest });
         check((origin + path + key + '?ref=').padEnd(4097, 'x'), null);
       }
+      if (source.stableId === 'hipmh') {
+        check(origin + ':443/zh/works/bToxMjM-demo-book/?from=share#read', { mangaKey: 'bToxMjM' });
+        check(origin + '/works/bToxMjM-other-slug', { mangaKey: 'bToxMjM' });
+        for (const suffix of ['/works/go?m=1', '/zh/works/go', '/chapter/demo', '/works/a.b',
+          '/works/a:b', '/works/a~b', '/works/a\n', '/works/a?ref=\u0000', '/zh/works/../demo']) {
+          check(origin + suffix, null);
+        }
+        check('https://@' + host + '/works/demo', null);
+        check('https://www.' + host + '/works/demo', null);
+      }
     }
     for (const other of [null, 1, {}, '普通搜索词']) check(other, null);
   });
 }
+
+test('嬉皮漫畫详情与章节共用首个 GET，筛选定义与清单一致', () => {
+  const { source, entry } = loadSource('sources/hipmh');
+  const input = { source: source.stableId, preferences: {}, mangaKey: 'demo-book' };
+  const details = entry.details(input, null);
+  const chapters = entry.chapters(input, null);
+  assert.equal(details.type, 'NeedHttp');
+  assert.equal(chapters.type, 'NeedHttp');
+  assert.equal(details.plan.method, 'GET');
+  assert.equal(details.plan.uri, 'https://m.hipmh.com/works/demo-book');
+  assert.deepEqual(chapters.plan, details.plan);
+  const filters = entry.filters({ source: source.stableId, preferences: {} }, null);
+  assert.deepEqual(structuredClone(filters), { type: 'Done', value: source.filters });
+});
+
+test('嬉皮漫畫从大页面提取书目，长篇跨页完整还原章键，超出续页预算时拒绝截断', () => {
+  const { entry } = loadSource('sources/hipmh');
+  const input = { mangaKey: 'bToxMjM' };
+  const body = '<main><script><div id="chapters-config" data-mid="bad"></div></script>'
+    + '<div class="decoration"><svg><path/></svg></div>'.repeat(2000)
+    + '<h1>星海 &amp; 風鈴</h1><div id="chapters-config" data-mid="bToxMjM"></div></main>';
+  const response = { status: 200, body };
+  const details = entry.details({ ...input, response }, entry.details(input, null).continuation);
+  assert.equal(details.value.title, '星海 & 风铃');
+  const read = title => {
+    let step = entry.chapters({ ...input, response }, entry.chapters(input, null).continuation);
+    const keys = [];
+    for (let page = 1; page <= 19; page++) {
+      assert.equal(step.type, 'NeedHttp');
+      assert.ok(Buffer.byteLength(JSON.stringify(step.continuation)) <= 54 * 1024);
+      const items = Array.from({ length: 50 }, (_, index) => {
+        const hid = 'synthetic-work-chapter-' + (page === 19 ? 'end' : 'set') + page + '-' + index;
+        keys.push(hid);
+        return { hid, title, updated_at: '2026-01-01T00:00:00Z' };
+      });
+      const body = JSON.stringify({ code: 200, data: { items, page, total: 950, total_pages: 19 } });
+      step = entry.chapters({ ...input, response: { status: 200, body } }, structuredClone(step.continuation));
+      if (step.type === 'Fail') return step;
+    }
+    assert.deepEqual(Array.from(step.value, chapter => chapter.key), keys);
+    return step;
+  };
+  assert.equal(read('第十話').type, 'Done');
+  assert.deepEqual(structuredClone(read('章'.repeat(100))), { type: 'Fail', code: 'corrupt' });
+});
 
 test('拷贝漫画按 UTF-8 字节数限制续页状态', () => {
   const code = readFileSync(new URL('../sources/copymanga/index.js', import.meta.url), 'utf8');

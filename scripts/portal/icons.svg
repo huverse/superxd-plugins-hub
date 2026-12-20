@@ -27,6 +27,16 @@
         <path d="M6 30q8-1 6 5-6 3-6-5m36 0q-8-1-6 5 6 3 6-5" fill="#fff"/>
       </g>
     </symbol>
+    <symbol id="hipmh" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="14" fill="#41cfba"/>
+      <g stroke="#372553" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 10c2-8 10-8 12 0 7-5 13 1 8 8 8 2 8 10 0 12 5 7-1 13-8 8-2 8-10 8-12 0-7 5-13-1-8-8-8-2-8-10 0-12-5-7 1-13 8-8Z" fill="#fff9ed"/>
+        <circle cx="24" cy="24" r="13" fill="#ffda58"/>
+        <path d="M11 20q7-2 13 1 6-3 13-1l-1 3q-1 4-5 4-5 0-6-5h-2q-1 5-6 5-4 0-5-4Z" fill="#372553"/>
+        <path d="m16 22-1 1.5m16-1.5-1 1.5" stroke="#adf5ed"/>
+        <path d="M20 29q4 6 8 0" fill="none" stroke-width="2.2"/>
+      </g>
+    </symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>

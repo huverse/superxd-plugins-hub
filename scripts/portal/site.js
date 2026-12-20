@@ -91,8 +91,13 @@
   uniqueValues('languages').forEach(value => language?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(languageName[value] || value)}</option>`));
   uniqueValues('ratings').forEach(value => rating?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(ratingName[value] || value)}</option>`));
 
+  const packageLogos = {
+    'community.zh.baozimanhua': 'bun',
+    'community.zh.copymanga': 'cat',
+    'community.zh.hipmh': 'hipmh',
+  };
   const row = item => {
-    const logo = {'community.zh.baozimanhua': 'bun', 'community.zh.copymanga': 'cat'}[item.id] || 'brand';
+    const logo = packageLogos[item.id] || 'brand';
     const lang = (item.languages || []).map(value => `<span class="badge">${esc(languageName[value] || value)}</span>`).join('');
     const rates = (item.ratings || []).map(value => `<span class="badge rating">${esc(ratingName[value] || value)}</span>`).join('');
     const shortHash = text(item.sha256).slice(0, 12) + (text(item.sha256).length > 12 ? '…' : '');
