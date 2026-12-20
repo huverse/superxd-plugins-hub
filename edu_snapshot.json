@@ -1,0 +1,652 @@
+{
+  "repoUrl": "https://github.com/huverse/superxd-edu-plugins",
+  "catalogUrl": "https://huverse.github.io/superxd-edu-plugins/edu/catalog.json",
+  "catalogVersion": 1,
+  "publishedAt": "2026-12-06T13:32:27Z",
+  "keyId": "eduplugin-2026-12",
+  "builtinSystems": [
+    "内置青果 Kingo 教务适配"
+  ],
+  "plugins": [
+    {
+      "id": "io.github.huverse.zf",
+      "name": "新正方教务适配",
+      "description": "面向新版正方教学管理信息服务平台（jwglxt）的通用只读适配，支持账号密码与验证码登录、学期、个人课表、作息时间与成绩查询，支持同系统高校自填地址。",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "kind": "script",
+      "minAppBuild": 51,
+      "system": "zf",
+      "systemName": "新正方教务",
+      "capabilities": [
+        "password",
+        "captcha",
+        "profile",
+        "terms",
+        "schedule",
+        "bells",
+        "grades"
+      ],
+      "schools": [
+        {
+          "id": "xtu",
+          "name": "湘潭大学",
+          "aliases": [
+            "湘大",
+            "xtdx"
+          ],
+          "origin": "https://jw.xtu.edu.cn/jwglxt",
+          "options": {},
+          "initials": "xtx"
+        },
+        {
+          "id": "cucn",
+          "name": "南京传媒学院",
+          "aliases": [
+            "南传"
+          ],
+          "origin": "https://jw.cucn.edu.cn/jwglxt",
+          "options": {
+            "scheduleGnmkdm": "N2151"
+          },
+          "initials": "njcmxy"
+        },
+        {
+          "id": "huel",
+          "name": "河南财经政法大学",
+          "aliases": [
+            "河财",
+            "hncjzfdx"
+          ],
+          "origin": "https://xk.huel.edu.cn/jwglxt",
+          "options": {},
+          "initials": "hncjzdx"
+        },
+        {
+          "id": "hnnu",
+          "name": "淮南师范学院",
+          "aliases": [
+            "淮师",
+            "hnsfxy"
+          ],
+          "origin": "https://jwgl.hnnu.edu.cn/jwglxt",
+          "options": {
+            "scheduleGnmkdm": "N2151"
+          },
+          "initials": "hsfxy"
+        }
+      ],
+      "customAddress": true,
+      "addressExample": "https://jw.example.edu/jwglxt",
+      "network": [
+        {
+          "origin": "$school",
+          "pathPrefix": "/xtgl/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/kaptcha",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/kbcx/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/cjcx/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        }
+      ],
+      "pacing": [],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/huverse/superxd-edu-plugins",
+      "maintainers": [
+        {
+          "name": "huverse"
+        }
+      ],
+      "verified": "基于参考协议与合成样本自检，待本校同学实测",
+      "changelog": "1.0.0：首次发布新正方（jwglxt）通用只读适配，收录湘潭大学、南京传媒学院、河南财经政法大学、淮南师范学院直登入口。",
+      "file": "cf09e173b867da22ad3ec756c2335d34cb51ba2080a38e202e18c50f36712fb7.sxdedu",
+      "size": 65845,
+      "sha256": "cf09e173b867da22ad3ec756c2335d34cb51ba2080a38e202e18c50f36712fb7",
+      "downloadUrl": "https://huverse.github.io/superxd-edu-plugins/edu/plugins/cf09e173b867da22ad3ec756c2335d34cb51ba2080a38e202e18c50f36712fb7.sxdedu",
+      "sourceUrl": "https://github.com/huverse/superxd-edu-plugins/tree/main/plugins/io.github.huverse.zf"
+    },
+    {
+      "id": "io.github.huverse.qz-old",
+      "name": "旧强智教务适配",
+      "description": "面向经典强智教务系统（jsxsd / *_jsxsd）的通用只读适配，兼容会话置换码与 Base64 编码直登、图片验证码、学期、个人课表与成绩查询，支持同系统高校自填地址。",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "kind": "script",
+      "minAppBuild": 51,
+      "system": "qz_old",
+      "systemName": "旧强智教务",
+      "capabilities": [
+        "password",
+        "captcha",
+        "profile",
+        "terms",
+        "schedule",
+        "grades"
+      ],
+      "schools": [
+        {
+          "id": "sanyau",
+          "name": "三亚学院",
+          "aliases": [],
+          "origin": "https://jwxt.sanyau.edu.cn/syxy_jsxsd",
+          "options": {},
+          "initials": "syxy"
+        },
+        {
+          "id": "gzstzyxy",
+          "name": "广州松田职业学院",
+          "aliases": [
+            "松田职院",
+            "gzstzyxy"
+          ],
+          "origin": "https://jw.educationgroup.cn/gzstzyxy_jsxsd",
+          "options": {},
+          "initials": "gzszyxy"
+        },
+        {
+          "id": "cqcst",
+          "name": "重庆城市科技学院",
+          "aliases": [
+            "重城科"
+          ],
+          "origin": "http://jw.cqcst.edu.cn/cqdxcskjxy_jsxsd",
+          "options": {},
+          "initials": "cqcskjxy"
+        },
+        {
+          "id": "csmu",
+          "name": "长沙医学院",
+          "aliases": [
+            "长医",
+            "csyxy"
+          ],
+          "origin": "http://oa.csmu.edu.cn:8099/jsxsd",
+          "options": {},
+          "initials": "zsyxy"
+        }
+      ],
+      "customAddress": true,
+      "addressExample": "https://jw.example.edu/jsxsd",
+      "network": [
+        {
+          "origin": "$school",
+          "pathPrefix": "/",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xk/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/Logon.do",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/verifycode.servlet",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/js/",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/framework/",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xskb/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/kscj/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        }
+      ],
+      "pacing": [],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/huverse/superxd-edu-plugins",
+      "maintainers": [
+        {
+          "name": "huverse"
+        }
+      ],
+      "verified": "基于参考协议与合成样本自检，待本校同学实测",
+      "changelog": "1.0.0：首次发布旧强智（qz_old）通用只读适配，收录三亚学院、广州松田职业学院、重庆城市科技学院、长沙医学院直登入口。",
+      "file": "bab2764cf6b4599203bf496f5e3687732e7b74a66569b645a5ad382468069af0.sxdedu",
+      "size": 68606,
+      "sha256": "bab2764cf6b4599203bf496f5e3687732e7b74a66569b645a5ad382468069af0",
+      "downloadUrl": "https://huverse.github.io/superxd-edu-plugins/edu/plugins/bab2764cf6b4599203bf496f5e3687732e7b74a66569b645a5ad382468069af0.sxdedu",
+      "sourceUrl": "https://github.com/huverse/superxd-edu-plugins/tree/main/plugins/io.github.huverse.qz-old"
+    },
+    {
+      "id": "io.github.huverse.qz",
+      "name": "新强智教务适配",
+      "description": "面向新版强智科技教务一体化系统（jsxsd）的通用只读适配，支持账号密码与验证码登录、学期、个人课表与课程成绩查询，支持同系统高校自填地址。",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "kind": "script",
+      "minAppBuild": 51,
+      "system": "qz",
+      "systemName": "新强智教务",
+      "capabilities": [
+        "password",
+        "captcha",
+        "profile",
+        "terms",
+        "schedule",
+        "grades"
+      ],
+      "schools": [
+        {
+          "id": "sdau",
+          "name": "山东农业大学",
+          "aliases": [
+            "山农"
+          ],
+          "origin": "https://jw.sdau.edu.cn",
+          "options": {},
+          "initials": "sdnydx"
+        },
+        {
+          "id": "hainanu",
+          "name": "海南大学",
+          "aliases": [
+            "海大"
+          ],
+          "origin": "https://jxgl.hainanu.edu.cn/jsxsd",
+          "options": {},
+          "initials": "hndx"
+        }
+      ],
+      "customAddress": true,
+      "addressExample": "https://jw.example.edu/jsxsd",
+      "network": [
+        {
+          "origin": "$school",
+          "pathPrefix": "/",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xk/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/Logon.do",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/verifycode.servlet",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/framework/",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xskb/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/kscj/",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "query"
+          ]
+        }
+      ],
+      "pacing": [],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/huverse/superxd-edu-plugins",
+      "maintainers": [
+        {
+          "name": "huverse"
+        }
+      ],
+      "verified": "基于参考协议与合成样本自检，待本校同学实测",
+      "changelog": "1.0.0：首次发布新强智（jsxsd）通用只读适配，收录山东农业大学与海南大学直登入口。",
+      "file": "0683ab5bdcdc2a17d393f0e5084c0a887163ce17d0b90c6c6f2b7dad22258321.sxdedu",
+      "size": 69788,
+      "sha256": "0683ab5bdcdc2a17d393f0e5084c0a887163ce17d0b90c6c6f2b7dad22258321",
+      "downloadUrl": "https://huverse.github.io/superxd-edu-plugins/edu/plugins/0683ab5bdcdc2a17d393f0e5084c0a887163ce17d0b90c6c6f2b7dad22258321.sxdedu",
+      "sourceUrl": "https://github.com/huverse/superxd-edu-plugins/tree/main/plugins/io.github.huverse.qz"
+    },
+    {
+      "id": "io.github.huverse.hbmu-chengfang",
+      "name": "湖北医药学院乘方教务适配",
+      "description": "湖北医药学院乘方教务系统只读适配，支持统一身份认证（CAS AES-ECB）账号密码直登、学期列表、个人课表与课程成绩查询。",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "kind": "script",
+      "minAppBuild": 51,
+      "system": "chengfang",
+      "systemName": "乘方教务",
+      "capabilities": [
+        "password",
+        "profile",
+        "terms",
+        "schedule",
+        "grades"
+      ],
+      "schools": [
+        {
+          "id": "hbmu",
+          "name": "湖北医药学院",
+          "aliases": [
+            "湖医药"
+          ],
+          "origin": "https://jw.hbmu.edu.cn",
+          "options": {},
+          "initials": "hbyyxy"
+        }
+      ],
+      "customAddress": false,
+      "addressExample": "https://jw.hbmu.edu.cn",
+      "network": [
+        {
+          "origin": "https://sso.hbmu.edu.cn",
+          "pathPrefix": "/cas/login",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/new/ssoLogin",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/login!welcome.action",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xsgrkbcx!getXsgrbkList.action",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xsgrkbcx!getKbRq.action",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xskccjxx!getDataList.action",
+          "methods": [
+            "POST"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/xsksap!getDataList.action",
+          "methods": [
+            "POST"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        }
+      ],
+      "pacing": [],
+      "license": "GPL-3.0-only",
+      "repository": "https://github.com/huverse/superxd-edu-plugins",
+      "maintainers": [
+        {
+          "name": "huverse"
+        }
+      ],
+      "verified": "基于参考协议与合成样本自检，待本校同学实测",
+      "changelog": "1.0.0：首次发布湖北医药学院乘方教务只读适配（CAS 统一认证直登、学期、课表、成绩）。",
+      "file": "4ace08ae77ffb62836eeb194299e7fff7db844cc08e51785ae7cf8fd93411d2e.sxdedu",
+      "size": 56204,
+      "sha256": "4ace08ae77ffb62836eeb194299e7fff7db844cc08e51785ae7cf8fd93411d2e",
+      "downloadUrl": "https://huverse.github.io/superxd-edu-plugins/edu/plugins/4ace08ae77ffb62836eeb194299e7fff7db844cc08e51785ae7cf8fd93411d2e.sxdedu",
+      "sourceUrl": "https://github.com/huverse/superxd-edu-plugins/tree/main/plugins/io.github.huverse.hbmu-chengfang"
+    },
+    {
+      "id": "io.github.huverse.cqcvc-chaoxing",
+      "name": "重庆城市职业学院超星教务适配",
+      "description": "重庆城市职业学院超星综合教学管理系统只读适配，移植自社区开源插件（MIT），支持账号密码（RSA）直登、学期、周课表、动态作息表与课程成绩及绩点查询。",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "kind": "script",
+      "minAppBuild": 51,
+      "system": "chaoxing_edu",
+      "systemName": "超星教务",
+      "capabilities": [
+        "password",
+        "profile",
+        "terms",
+        "schedule",
+        "bells",
+        "grades"
+      ],
+      "schools": [
+        {
+          "id": "cqcvc",
+          "name": "重庆城市职业学院",
+          "aliases": [
+            "重城职"
+          ],
+          "origin": "https://jw.cqcvc.edu.cn",
+          "options": {},
+          "initials": "cqcszyxy"
+        }
+      ],
+      "customAddress": false,
+      "addressExample": "https://jw.cqcvc.edu.cn",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+      "network": [
+        {
+          "origin": "$school",
+          "pathPrefix": "/admin/login",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/admin",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        },
+        {
+          "origin": "$school",
+          "pathPrefix": "/frontend",
+          "methods": [
+            "GET"
+          ],
+          "purposes": [
+            "auth",
+            "query"
+          ]
+        }
+      ],
+      "pacing": [],
+      "license": "MIT",
+      "repository": "https://github.com/huverse/superxd-edu-plugins",
+      "maintainers": [
+        {
+          "name": "huverse"
+        }
+      ],
+      "verified": "基于参考协议与合成样本自检，待本校同学实测",
+      "changelog": "1.0.0：首次发布重庆城市职业学院超星综合教务只读适配（RSA 登录、学期、断周课表、校区动态作息、成绩与官方平均绩点）。",
+      "file": "bbb485664c591e43771d82ff43b9cd136574e2ba85e0a99e6e373c2fc0bf228b.sxdedu",
+      "size": 29334,
+      "sha256": "bbb485664c591e43771d82ff43b9cd136574e2ba85e0a99e6e373c2fc0bf228b",
+      "downloadUrl": "https://huverse.github.io/superxd-edu-plugins/edu/plugins/bbb485664c591e43771d82ff43b9cd136574e2ba85e0a99e6e373c2fc0bf228b.sxdedu",
+      "sourceUrl": "https://github.com/huverse/superxd-edu-plugins/tree/main/plugins/io.github.huverse.cqcvc-chaoxing"
+    }
+  ]
+}

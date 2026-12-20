@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title}}</title>
-<meta name="description" content="浏览 SuperXD 第三方漫画扩展，核对签名指纹和网络权限，学习制作跨平台 .sxdmanga 图源。">
+<meta name="description" content="{{tagline}}">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <style>
@@ -14,15 +14,15 @@
 <body id="top">
 {{icons.svg}}
 <header class="wrap">
-  <a class="brand" href="#top" aria-label="SuperXD 首页"><svg aria-hidden="true"><use href="#brand"/></svg>SuperXD</a>
-  <nav aria-label="页面导航">
-    <a href="#catalogue">扩展目录</a><a href="#developer">开发指南</a><a href="#ai">AI 协作</a>
-  </nav>
+  <a class="brand" href="#manga"><svg aria-hidden="true"><use href="#brand"/></svg>{{title}}</a>
+  <nav id="modules" aria-label="插件模块"></nav>
+  <nav id="shortcuts" aria-label="页面导航"></nav>
   <button class="square" id="theme" aria-label="切换深浅主题" title="切换深浅主题">
     <svg class="icon" aria-hidden="true"><use href="#moon" class="light"/><use href="#sun" class="dark"/></svg>
   </button>
 </header>
 <main class="wrap">
+<div data-view="manga">
   <section class="hero" aria-labelledby="headline">
     <div class="intro">
       <div class="eyebrow"><span></span> SuperXD 第三方仓库</div>
@@ -45,7 +45,7 @@
   <section id="catalogue" aria-labelledby="list-title">
     <div class="bar">
       <h2 id="list-title"><svg class="icon"><use href="#shelf"/></svg>扩展目录 <span id="count" aria-live="polite"></span></h2>
-      <form role="search" id="controls">
+      <form role="search" class="controls" id="controls">
         <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" placeholder="搜索名称、ID、语言或 SHA-256" aria-label="搜索名称、ID、语言或 SHA-256"></label>
         <label><select id="language" aria-label="语言"><option value="">全部语言</option></select><svg class="icon"><use href="#down"/></svg></label>
         <label><select id="rating" aria-label="内容分级"><option value="">全部分级</option></select><svg class="icon"><use href="#down"/></svg></label>
@@ -57,7 +57,7 @@
     <div class="glass directory">
       <div class="row labels" aria-hidden="true"><span>扩展名称</span><span>语言 / 分级</span><span>版本</span><span>大小</span><span>SHA-256</span><span>操作</span></div>
       <div id="packages"></div>
-      <div id="empty" hidden>没有匹配的扩展。<button class="text" id="reset">清空筛选</button></div>
+      <div class="empty" id="empty" hidden>没有匹配的扩展。<button class="text" id="reset">清空筛选</button></div>
       <noscript>请启用 JavaScript 浏览目录和使用复制功能。</noscript>
     </div>
   </section>
@@ -117,9 +117,98 @@ DEMO="$PWD/examples/rest-demo"
     <p>复制提示词，填入【】中的项目资料，交给能读取本仓库的编程助手。</p>
     <div id="prompts"></div>
   </section>
-</main>
-<footer class="wrap"><span>SuperXD 第三方漫画仓库 · 目录 v{{version}}</span><a href="{{catalog}}">查看签名目录 ↗</a></footer>
+<footer><span>SuperXD 第三方漫画仓库 · 目录 v{{version}}</span><a href="{{catalog}}">查看签名目录 ↗</a></footer>
 
+</div>
+<div data-view="edu" hidden>
+  <section class="hero" aria-labelledby="edu-headline">
+    <div class="intro">
+      <div class="eyebrow"><span></span> SuperXD 官方签名分发 · 教务插件</div>
+      <h1 id="edu-headline">教务<span>适配插件</span></h1>
+      <p>Android / iOS / HarmonyOS 三端通用 · 内置官方公钥自动验签，安装 <code>.sxdedu</code> 即可接入更多高校课表、成绩与作息。</p>
+      <div class="actions">
+        <button class="btn primary" id="edu-guide"><svg class="icon"><use href="#book"/></svg>应用内安装指南</button>
+        <a class="btn" href="{{edu-repo}}" target="_blank" rel="noopener">查看官方插件仓 ↗</a>
+        <button class="text" data-copy="{{edu-catalog}}"><svg class="icon"><use href="#copy"/></svg>复制官方目录地址</button>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">{{hero-edu.svg}}</div>
+  </section>
+  <aside class="fingerprint glass edu-trust" aria-label="官方签名与覆盖概况">
+    <strong><svg class="icon"><use href="#shield"/></svg>官方内置公钥验签</strong>
+    <code id="edu-key"></code>
+    <span id="edu-coverage"></span>
+    <a class="text" href="{{edu-catalog}}" target="_blank" rel="noopener">查看官方目录 ↗</a>
+  </aside>
+  <section id="edu-catalogue" aria-labelledby="edu-list-title">
+    <div class="bar">
+      <h2 id="edu-list-title"><svg class="icon"><use href="#campus"/></svg>教务插件 <span id="edu-count" aria-live="polite"></span></h2>
+      <form role="search" id="edu-controls" class="controls">
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="edu-query" placeholder="搜索高校名、简称/拼音（如 湘大/河财/xtdx）、系统或 ID" aria-label="搜索高校名、简称/拼音（如 湘大/河财/xtdx）、系统或 ID"></label>
+        <label><select id="edu-system" aria-label="教务系统"><option value="">全部系统</option></select><svg class="icon"><use href="#down"/></svg></label>
+        <label><select id="edu-feature" aria-label="插件特性"><option value="">全部插件</option><option value="custom">支持自填地址</option><option value="bells">含动态作息表</option><option value="captcha">含图片验证码</option></select><svg class="icon"><use href="#down"/></svg></label>
+        <label><svg class="icon"><use href="#sort"/></svg><select id="edu-sort" aria-label="教务排序">
+          <option value="schools">高校数优先</option><option value="name">按名称</option><option value="size">小包优先</option>
+        </select><svg class="icon"><use href="#down"/></svg></label>
+      </form>
+    </div>
+    <div class="glass directory">
+      <div class="edu-row labels" aria-hidden="true"><span>适配器 / 教务系统</span><span>已收录高校 / 能力</span><span>版本 / SHA-256</span><span>操作</span></div>
+      <div id="edu-packages"></div>
+      <div class="empty" id="edu-empty" hidden>没有匹配的插件。<button class="text" id="edu-reset">清空筛选</button></div>
+    </div>
+    <p class="hint"><strong>没找到你的高校？</strong>如学校使用新正方 / 新强智 / 旧强智，可在应用内选择通用插件并自填教务地址。其他系统可按下方<a href="#edu/developer">教程</a>或 <a href="#edu/ai">AI 提示词</a>提交适配 PR。</p>
+  </section>
+  {{edu-guide.html}}
+  <footer><span id="edu-version"></span><a href="{{edu-docs}}" target="_blank" rel="noopener">教务插件公开规范 ↗</a></footer>
+</div>
+<div data-view="ecosystem" hidden>
+  <section class="hero compact" aria-labelledby="ecosystem-headline">
+    <div class="intro">
+      <div class="eyebrow"><span></span> Android / iOS / HarmonyOS 一包通用</div>
+      <h1 id="ecosystem-headline">SuperXD <span>开放插件生态</span></h1>
+      <p>插件在 QuickJS 沙箱中运行。每个模块独立验证 Ed25519 签名目录，只开放清单声明的最小网络权限。</p>
+    </div>
+    <div class="art" aria-hidden="true">{{hero-ecosystem.svg}}</div>
+  </section>
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title"><svg class="icon"><use href="#grid"/></svg>模块总览</h2>
+    <div id="module-cards"></div>
+  </section>
+  <section id="security" aria-labelledby="security-title">
+    <h2 id="security-title"><svg class="icon"><use href="#shield"/></svg>安全对比</h2>
+    <div class="glass comparison"><table aria-labelledby="security-title" id="comparison"></table></div>
+  </section>
+  <section id="join" aria-labelledby="join-title">
+    <h2 id="join-title"><svg class="icon"><use href="#code"/></svg>接入新模块</h2>
+    <div class="glass join-grid">
+      <div><h3>注册模块，关联已核验的目录快照</h3>
+        <p>在 <code>portal_modules.json</code> 的 <code>modules</code> 数组加入一项。使用唯一的短 ID 和包后缀，按实际签名来源填写 <code>trustModel</code>。</p>
+        <p>将已核验的目录转为本地 JSON。每个 <code>plugins</code> 条目提供 id、name、description、version、size、sha256、downloadUrl 和 sourceUrl。大小以字节计，地址使用无凭据的 HTTPS。</p>
+        <p>依次运行结构检查和门户构建。通用模块自动获得导航、总览、搜索、源码和下载入口。应用端须单独支持该包格式与验签规则。</p>
+      </div>
+      <pre>{
+  "id": "study", "name": "学习工具",
+  "status": "active", "accent": "violet",
+  "packageExt": ".sxdstudy", "trustModel": "third-party",
+  "snapshot": "study_snapshot.json",
+  "catalogUrl": "https://example.org/study/catalog.json",
+  "repoUrl": "https://example.org/study",
+  "docsUrl": "https://example.org/study/docs"
+}</pre>
+    </div>
+  </section>
+  <footer><span>{{title}}</span><a href="#ecosystem">返回顶部 ↑</a></footer>
+</div>
+</main>
+<dialog id="edu-install" aria-labelledby="edu-install-title">
+  <div class="dialog-head"><h2 id="edu-install-title">应用内安装指南</h2><button class="square" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div class="steps">
+    <section><h3>1　同步官方目录</h3><p>打开 SuperXD「登录页 › 选择学校」或「教务账号 › 教务插件」，应用自动同步目录并用内置官方公钥验签。「仅本机」模式下不会自动更新。</p></section>
+    <section><h3>2　选择高校，核对权限</h3><p>搜索本校，或选择同一教务系统的通用插件并填写学校公布的教务地址。核对 <code>$school</code> 代表的学校地址、认证来源和网络白名单，确认后安装。</p></section>
+    <section><h3>3　在本机连接学校</h3><p>账号密码仅用于本机与本校教务系统直连。脚本在只读沙箱中运行，登录后即可查询该插件支持的课表和成绩。</p></section>
+  </div>
+</dialog>
 <dialog id="install" aria-labelledby="install-title">
   <div class="dialog-head"><h2 id="install-title">安装指南</h2><button class="square" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
   <div class="steps">
@@ -152,6 +241,9 @@ DEMO="$PWD/examples/rest-demo"
 <div id="toast" role="status" hidden></div>
 <script>
 const packages = {{packages}};
+const registry = {{registry}};
+const snapshots = {{snapshots}};
+const eduPrompts = {{edu-prompts}};
 {{site.js}}
 </script>
 </body>

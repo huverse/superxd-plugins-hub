@@ -1,0 +1,49 @@
+{
+  "siteName": "SuperXD 插件中心",
+  "tagline": "浏览漫画扩展与教务插件，查看安装指南、网络权限和跨平台开发教程。",
+  "modules": [
+    {
+      "id": "manga",
+      "name": "漫画扩展",
+      "status": "active",
+      "packageExt": ".sxdmanga",
+      "trustModel": "third-party",
+      "default": true,
+      "accent": "indigo",
+      "repoUrl": "https://github.com/huverse/superxd-manga-repo",
+      "docsUrl": "https://github.com/huverse/superxd-manga-repo/blob/main/skills/superxd-manga-source/SKILL.md",
+      "installation": "浏览 › 扩展，添加签名仓库并独立核对指纹",
+      "network": "按 HTTPS 来源、路径、方法和请求头授权，区分元数据与图片",
+      "replay": "manga_runner.dart",
+      "privacy": "每一步重建沙箱，只传递本次阅读所需的状态"
+    },
+    {
+      "id": "edu",
+      "name": "教务插件",
+      "status": "active",
+      "packageExt": ".sxdedu",
+      "trustModel": "official",
+      "accent": "teal",
+      "repoUrl": "https://github.com/huverse/superxd-edu-plugins",
+      "catalogUrl": "https://huverse.github.io/superxd-edu-plugins/edu/catalog.json",
+      "docsUrl": "https://github.com/huverse/SuperXD/blob/main/docs/edu_plugins/platform.md",
+      "snapshot": "edu_snapshot.json",
+      "installation": "登录页 › 选择学校，或教务账号 › 教务插件",
+      "network": "限定 $school 与声明的认证来源，按路径、方法和用途授权",
+      "replay": "edu_runner.dart · edu_scan.mjs",
+      "privacy": "本机直连学校，宿主管理会话，脚本只读查询"
+    },
+    {
+      "id": "ecosystem",
+      "name": "插件生态",
+      "status": "overview",
+      "accent": "violet",
+      "futureModules": [
+        {
+          "name": "更多百宝箱模块",
+          "description": "在 portal_modules.json 注册模块并关联快照，即可接入学习工具等新插件。"
+        }
+      ]
+    }
+  ]
+}

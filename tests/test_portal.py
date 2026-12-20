@@ -21,6 +21,11 @@ class PortalTests(unittest.TestCase):
         self.dist = self.root / "dist"
         shutil.copytree(portal.ROOT / "dist", self.dist)
         shutil.copyfile(portal.ROOT / "catalog_config.json", self.root / "catalog_config.json")
+        shutil.copyfile(portal.ROOT / "portal_modules.json", self.root / "portal_modules.json")
+        registry = json.loads((portal.ROOT / "portal_modules.json").read_text(encoding="utf-8"))
+        for module in registry["modules"]:
+            if module.get("snapshot"):
+                shutil.copyfile(portal.ROOT / module["snapshot"], self.root / module["snapshot"])
         for src in (portal.ROOT / "sources").iterdir():
             target = self.root / "sources" / src.name
             target.mkdir(parents=True)

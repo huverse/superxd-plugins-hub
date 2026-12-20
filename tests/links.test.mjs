@@ -37,11 +37,16 @@ for (const [folder, path, key, sites] of cases) {
       check(origin + path + key, { mangaKey: key });
       check(origin + path + key + '/?from=share#read', { mangaKey: key });
       for (const prefix of ['http://' + host, 'https://user@' + host, origin + '@example.org',
-        origin + '.example.org', origin + ':8443']) {
+        origin + '.example.org', origin + ':8443', '//' + host, origin + '\\@example.org']) {
         check(prefix + path + key, null);
       }
-      for (const bad of ['', '.', '..', 'a%2Fb', 'bad key', key + '/chapter', 'a'.repeat(513)]) {
+      for (const bad of ['', '.', '..', 'a%2Fb', '%2e%2e', 'a\\b', 'bad key', key + '/chapter', 'a'.repeat(513)]) {
         check(origin + path + bad, null);
+      }
+      if (folder.startsWith('sources/')) {
+        const longest = 'x'.repeat(512);
+        check(origin + ':443' + path + longest, { mangaKey: longest });
+        check((origin + path + key + '?ref=').padEnd(4097, 'x'), null);
       }
     }
     for (const other of [null, 1, {}, '普通搜索词']) check(other, null);

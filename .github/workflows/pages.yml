@@ -3,7 +3,7 @@ name: 发布漫画扩展门户
 on:
   push:
     branches: [main]
-    paths: ['dist/**', '.github/workflows/pages.yml']
+    paths: ['dist/**', 'portal_modules.json', 'edu_snapshot.json', 'scripts/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_structure.py
+      - run: python3 scripts/build_portal.py
       - run: node --test tests/portal.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

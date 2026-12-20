@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将已验签的第三方目录、包内权限和源码更新说明渲染为单文件门户。"""
+"""将已验签的漫画目录与注册表中的本地快照离线渲染为单文件插件中心。"""
 
 import argparse
 import base64
@@ -13,16 +13,20 @@ from urllib.parse import quote, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 if __package__:
-    from .check_structure import parse_changelog
+    from .check_structure import load_portal, parse_changelog
+    from .portal_data import loads_json, read_json
 else:
-    from check_structure import parse_changelog
+    from check_structure import load_portal, parse_changelog
+    from portal_data import loads_json, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/portal"
 
 
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def inline_json(value):
+    data = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return data.translate(str.maketrans({"<": r"\u003c", ">": r"\u003e", "&": r"\u0026",
+                                         "\u2028": r"\u2028", "\u2029": r"\u2029"}))
 
 
 def decode(value):
@@ -39,7 +43,7 @@ def read_catalog(path):
     key = decode(signers[0]["publicKey"])
     if len(key) != 32:
         raise ValueError("Ed25519 公钥长度无效")
-    return json.loads(decode(envelope["signed"])), hashlib.sha256(key).hexdigest().upper()
+    return loads_json(decode(envelope["signed"])), hashlib.sha256(key).hexdigest().upper()
 
 
 def metadata(source):
@@ -63,7 +67,7 @@ def published_manifest(plugin, dist):
     with ZipFile(path) as pkg:
         if pkg.namelist() != ["manifest.json", "index.js", "LICENSE"] or pkg.getinfo("manifest.json").file_size > 65536:
             raise ValueError(f"{path.name} 包结构不符")
-        manifest = json.loads(pkg.read("manifest.json"))
+        manifest = loads_json(pkg.read("manifest.json"))
     if any(manifest[k] != plugin[k] for k in ("id", "version")):
         raise ValueError(f"{path.name} 标识或版本与目录不一致")
     return manifest
@@ -108,6 +112,7 @@ def entries(catalog, dist):
 
 def build_portal(base_url=None):
     config = read_json(ROOT / "catalog_config.json")
+    registry, snapshots = load_portal(ROOT)
     dist = ROOT / "dist"
     if any((dist / name).is_symlink() for name in ("catalog.json", "index.html", "plugins")):
         raise ValueError("发布产物不能是符号链接")
@@ -117,19 +122,30 @@ def build_portal(base_url=None):
     if len(link) > 4096:
         raise ValueError("添加链接超过 4096 字符")
     # 目录与更新说明均为外部文本。HTML 属性转义，内联数据禁止闭合 script。
-    data = json.dumps(entries(catalog, dist), ensure_ascii=False, separators=(",", ":"))
+    edu = next(module for module in registry["modules"] if module["id"] == "edu")
     values = {
-        "title": html.escape(catalog.get("name") or config["name"]),
+        "title": html.escape(registry["siteName"]),
+        "tagline": html.escape(registry["tagline"]),
+        "registry": inline_json(registry),
+        "snapshots": inline_json(snapshots),
+        "edu-prompts": inline_json(read_json(TEMPLATES / "edu-prompts.json")),
+        "edu-repo": html.escape(edu["repoUrl"]),
+        "edu-catalog": html.escape(edu["catalogUrl"]),
+        "edu-docs": html.escape(edu["docsUrl"]),
         "catalog": html.escape(url),
         "link": html.escape(link),
         "fingerprint": " ".join(re.findall(r".{8}", fingerprint)),
         "version": str(int(catalog["version"])),
-        "packages": data.replace("<", r"\u003c"),
+        "packages": inline_json(entries(catalog, dist)),
     }
-    for file in ("site.css", "site.js", "hero.svg", "icons.svg"):
-        values[file] = (TEMPLATES / file).read_text(encoding="utf-8").strip()
+    for file in ("site.css", "site.js", "hero.svg", "icons.svg", "hero-edu.svg",
+                 "hero-ecosystem.svg", "edu-guide.html"):
+        path = TEMPLATES / file
+        if path.is_symlink():
+            raise ValueError("门户模板不能是符号链接")
+        values[file] = path.read_text(encoding="utf-8").strip()
     template = (TEMPLATES / "index.html").read_text(encoding="utf-8")
-    page = re.sub(r"\{\{([a-z.]+)\}\}", lambda m: values[m[1]], template)
+    page = re.sub(r"\{\{([a-z.-]+)\}\}", lambda m: values[m[1]], template)
     (dist / "index.html").write_text(page, encoding="utf-8")
     print(f"已生成 dist/index.html（目录 v{catalog['version']}）")
 

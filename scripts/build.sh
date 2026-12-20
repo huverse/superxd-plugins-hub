@@ -2,6 +2,10 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ "${SYNC_EDU_SNAPSHOT:-0}" = "1" ]; then
+  # 教务仓库只读，默认不联网。发布快照需显式要求并由维护者复核官方签名。
+  python3 "$REPO_DIR/scripts/sync_edu_snapshot.py" --edu-repo "${EDU_REPO:-$REPO_DIR/../superxd-edu-plugins}"
+fi
 python3 "$REPO_DIR/scripts/check_structure.py"
 
 SUPERXD_DIR="${SUPERXD_DIR:-$REPO_DIR/../SuperXD}"

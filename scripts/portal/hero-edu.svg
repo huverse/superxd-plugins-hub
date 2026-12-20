@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 350" font-family="system-ui,sans-serif" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <linearGradient id="edu-sky" x2=".95" y2=".6">
+      <stop stop-color="#4665f7"/><stop offset=".38" stop-color="#05adce"/><stop offset="1" stop-color="#1bd6bc"/>
+    </linearGradient>
+    <linearGradient id="edu-sheet" x2=".65" y2="1">
+      <stop stop-color="#fff"/><stop offset=".58" stop-color="#f0fdff"/><stop offset="1" stop-color="#c2edff"/>
+    </linearGradient>
+    <linearGradient id="edu-rim" x2=".88" y2=".62">
+      <stop stop-color="#62c5ff"/><stop offset=".4" stop-color="#3f84f2"/><stop offset=".76" stop-color="#1866dc"/><stop offset="1" stop-color="#40c5ed"/>
+    </linearGradient>
+    <linearGradient id="edu-teal" x2=".95" y2=".38">
+      <stop stop-color="#0384ba"/><stop offset=".6" stop-color="#08acb4"/><stop offset="1" stop-color="#21d6b4"/>
+    </linearGradient>
+    <linearGradient id="edu-ring">
+      <stop stop-color="#6addff"/><stop offset=".5" stop-color="white"/><stop offset=".82" stop-color="#b9ffff"/><stop offset="1" stop-color="#71baff"/>
+    </linearGradient>
+    <linearGradient id="edu-blue" x2=".55" y2="1">
+      <stop stop-color="#38dafa"/><stop offset=".55" stop-color="#3186fa"/><stop offset="1" stop-color="#5251e1"/>
+    </linearGradient>
+    <linearGradient id="edu-gold" x2=".48" y2="1">
+      <stop stop-color="#fffca8"/><stop offset=".44" stop-color="#ffde41"/><stop offset="1" stop-color="#ff9c40"/>
+    </linearGradient>
+    <linearGradient id="edu-film" x2=".85" y2="1">
+      <stop stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="#a2f3ff" stop-opacity=".45"/>
+    </linearGradient>
+    <pattern id="edu-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.35" fill="white"/><circle cx="6" cy="6" r="1.35" fill="white"/>
+    </pattern>
+    <path id="edu-halo" d="M17 236 98 68 477 87 492 98 424 268 71 294 16 258Z"/>
+    <path id="edu-spark" d="M0-23C3-6 5-4 19 0 5 3 4 7 0 23-3 7-5 3-19 0-5-3-4-6 0-23Z"/>
+    <g id="edu-clip">
+      <circle cy="69" r="12" fill="#065a99"/>
+      <rect x="-7" y="32" width="14" height="41" rx="7" fill="url(#edu-ring)" stroke="#173b78" stroke-width="2.7"/>
+      <path d="M-3 47V40Q-3 38 0 38" stroke="white" stroke-width="3"/>
+    </g>
+    <g id="edu-day">
+      <rect x="-24" y="153" width="48" height="53" rx="10"/>
+      <rect x="-24" y="212" width="48" height="53" rx="10"/>
+    </g>
+    <path id="edu-crest" d="M0-70C15-57 39-49 61-46Q65-45 65-40V-9C65 33 36 60 0 74-36 60-65 33-65-9V-40Q-65-45-61-46C-39-49-15-57 0-70Z"/>
+  </defs>
+  <g transform="rotate(-4 255 175)">
+    <use href="#edu-halo" fill="url(#edu-sky)" stroke="white" stroke-width="7"/>
+    <use href="#edu-halo" fill="url(#edu-dots)" opacity=".29"/>
+    <path fill="white" d="M19 232 111 190 24 220ZM35 201 119 176 39 192ZM17 248 93 210 39 274ZM49 278 88 243 55 282ZM484 95 395 166 491 106ZM474 150 410 174 477 138ZM467 167 422 180 464 176ZM457 189 415 190 451 203Z"/>
+  </g>
+  <g transform="rotate(-8 254 174)">
+    <rect x="91" y="55" width="325" height="244" rx="27" fill="#0768be" stroke="white" stroke-width="12"/>
+    <rect x="91" y="55" width="325" height="244" rx="27" fill="url(#edu-rim)" stroke="#153375" stroke-width="3"/>
+    <rect x="91" y="50" width="325" height="239" rx="25" fill="url(#edu-sheet)" stroke="#153375" stroke-width="3.2"/>
+    <path d="M92 111V75Q92 51 116 51H391Q415 51 415 75V111Z" fill="url(#edu-teal)"/>
+    <path d="M93 88V76Q93 52 117 52H272L214 109H93ZM272 109 331 52H353L292 109Z" fill="white" opacity=".14"/>
+    <path d="M95 88V76Q95 54 117 54H391Q412 54 412 76" stroke="#a7fffb" stroke-width="3"/>
+    <path d="M92 111H415" stroke="#0c6197" stroke-width="3"/>
+    <use href="#edu-clip" x="174"/>
+    <use href="#edu-clip" x="339"/><use href="#edu-clip" x="372"/>
+    <text x="254" y="95" text-anchor="middle" font-size="26" letter-spacing="2" font-weight="850" fill="white">本周课表</text>
+    <g fill="#35678f" font-weight="800" font-size="17" text-anchor="middle">
+      <text x="138" y="141">一</text><text x="196" y="141">二</text><text x="254" y="141">三</text>
+      <text x="312" y="141">四</text><text x="370" y="141">五</text>
+    </g>
+    <g fill="#91cced" fill-opacity=".22" stroke="#61b1e0" stroke-opacity=".34" stroke-width="1.5">
+      <use href="#edu-day" x="138"/><use href="#edu-day" x="196"/><use href="#edu-day" x="254"/>
+      <use href="#edu-day" x="312"/><use href="#edu-day" x="370"/>
+    </g>
+    <rect x="114" y="153" width="48" height="53" rx="10" fill="url(#edu-blue)"/>
+    <rect x="172" y="212" width="48" height="53" rx="10" fill="url(#edu-teal)"/>
+    <rect x="230" y="153" width="48" height="53" rx="10" fill="url(#edu-gold)"/>
+    <rect x="288" y="212" width="48" height="53" rx="10" fill="url(#edu-blue)"/>
+    <rect x="346" y="153" width="48" height="53" rx="10" fill="url(#edu-teal)"/>
+    <g stroke="white" stroke-width="2.8">
+      <path d="M138 168Q133 164 125 165V182Q133 181 138 185 143 181 151 182V165Q143 164 138 168V185"/>
+      <path d="M191 222H201M193 222V229L186 240Q184 244 189 244H203Q208 244 206 240L199 229V222M190 236H202"/>
+      <path d="M131 195H145M189 254H203M305 254H319M363 195H377" opacity=".82"/>
+      <circle cx="312" cy="233" r="11"/>
+      <path d="M312 222Q302 233 312 244 322 233 312 222M301 233H323M361 184V175M369 184V165M377 184V170"/>
+      <path d="M247 195H261M245 174H250L253 185 259 164H266" stroke="#974916"/>
+    </g>
+  </g>
+  <g transform="translate(76 76) rotate(-10) scale(.96)">
+    <circle cy="2" r="62" fill="url(#edu-rim)" stroke="white" stroke-width="10"/>
+    <circle cy="3" r="61" stroke="#18396c" stroke-width="3"/>
+    <circle cy="-2" r="61" fill="url(#edu-film)" stroke="#18396c" stroke-width="3"/>
+    <circle cy="-2" r="57" fill="url(#edu-blue)" stroke="white" stroke-width="3"/>
+    <circle cy="-2" r="48" stroke="#d3ffff" stroke-width="1.8" stroke-dasharray="2 5.54"/>
+    <path d="M-51-19Q-38-56 2-56 26-55 42-37L-44 28Q-58 7-51-19Z" fill="white" opacity=".2"/>
+    <g stroke="#17357b" stroke-width="2.5">
+      <path d="M0-18V-40L20-35 0-29Z" fill="#ffe45b"/>
+      <path d="M-29-7H29V24H-29Z" fill="#3966cc"/>
+      <path d="M-29-7H-21V24H-29ZM-12-7H-4V24H-12ZM4-7H12V24H4ZM21-7H29V24H21Z" fill="#ecffff"/>
+      <path d="M-35-7 0-26 35-7V-3H-35ZM-31 21H31V26H36V32H-36V26H-31Z" fill="url(#edu-sheet)"/>
+      <circle cy="-13" r="5" fill="#ffda44"/>
+    </g>
+    <path d="M-39-41Q-32-49-20-54M-46-33-47-31" stroke="white" stroke-width="4"/>
+  </g>
+  <g transform="translate(417 253) rotate(11) scale(.97)">
+    <use href="#edu-crest" y="4" fill="url(#edu-rim)" stroke="white" stroke-width="12"/>
+    <use href="#edu-crest" y="5" stroke="#142e6a" stroke-width="3.5"/>
+    <use href="#edu-crest" fill="url(#edu-ring)" stroke="#142e6a" stroke-width="3.5"/>
+    <use href="#edu-crest" transform="scale(.87)" fill="url(#edu-blue)" stroke="white" stroke-width="3"/>
+    <path d="M0-58Q22-41 54-37V-8Q54 39 0 62Z" fill="#2449b7" opacity=".32"/>
+    <path d="M-55-36Q-22-42 0-59 22-42 55-36L-43 26Q-55 10-55-7Z" fill="url(#edu-film)" opacity=".5"/>
+    <path d="M-26 1-6 21 28-17" stroke="#144caa" stroke-width="18"/>
+    <path d="M-26-2-6 18 28-20" stroke="white" stroke-width="14"/>
+    <path d="M-46-30V-10M-45-2V0M28 36Q35 30 39 22" stroke="#b2ffff" stroke-width="4"/>
+  </g>
+  <g transform="translate(70 267) rotate(4)">
+    <rect y="2" width="201" height="51" rx="19" fill="#10bdd9" stroke="white" stroke-width="10"/>
+    <rect y="3" width="201" height="51" rx="19" stroke="#132957" stroke-width="3"/>
+    <rect width="201" height="48" rx="18" fill="#143765" stroke="#132957" stroke-width="3"/>
+    <path d="M3 22Q3 3 20 3H180Q198 3 198 20L3 30Z" fill="url(#edu-sky)" opacity=".28"/>
+    <path d="M20 31 13 24 20 17M37 17 44 24 37 31M25 34 32 14" stroke="#7dfde4" stroke-width="3.5"/>
+    <text x="53" y="32" font-weight="800" font-size="21" fill="white">QuickJS 沙箱</text>
+  </g>
+  <g stroke="#173677" stroke-width="3">
+    <use href="#edu-spark" transform="translate(435 70) rotate(10) scale(1.08)" fill="#ffe55a"/>
+    <use href="#edu-spark" transform="translate(40 191) rotate(-8) scale(.84)" fill="#ffe55a"/>
+    <use href="#edu-spark" transform="translate(195 26) rotate(8) scale(.69)" fill="#44e6ff"/>
+    <use href="#edu-spark" transform="translate(316 316) rotate(-12) scale(.76)" fill="#70f9dd"/>
+  </g>
+</svg>

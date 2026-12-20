@@ -1,6 +1,12 @@
-# SuperXD 第三方中文漫画扩展仓库
+# SuperXD 插件中心
 
-本仓库是独立的外部扩展仓库。它使用 SuperXD 第三方 Ed25519 签名目录格式分发 `.sxdmanga`，同一扩展可用于 Android、iOS 和 HarmonyOS。仓库不属于 SuperXD 主仓，也不包含签名私钥。
+本仓库是独立的外部插件中心。门户可切换漫画扩展、官方教务插件和插件生态三个模块。漫画模块使用第三方 Ed25519 签名目录分发 `.sxdmanga`，教务模块使用 SuperXD 官方签名目录分发 `.sxdedu`，两者的密钥与安装入口严格分离。仓库不属于 SuperXD 主仓，也不包含签名私钥。
+
+## 多模块数据
+
+- `portal_modules.json` 是模块注册表。新增模块时注册包后缀、信任模式、目录和本地快照，门户会自动生成模块切换、生态卡片与通用目录。
+- `edu_snapshot.json` 是签入的官方教务快照，当前包含 5 套适配器和 12 所高校。在线刷新会验证官方 Ed25519 目录、包 SHA-256 和包内清单。
+- `python3 scripts/sync_edu_snapshot.py` 从只读的 `../superxd-edu-plugins` 刷新快照。`--offline` 只读取本地清单并清空发布字段，适合离线预览。在线刷新需要 Python `cryptography`，门户构建只读取已签入快照，不依赖兄弟仓库。
 
 ## 图源源码 1.1.0
 
@@ -24,7 +30,7 @@
 - `examples/html-demo/` 提供合成 HTML 抓取起步模板
 - `skills/superxd-manga-source/SKILL.md` 是面向 Codex、Claude、Cursor 和 Antigravity 的 AI 编写技能
 - `scripts/check_structure.py` 检查文件、清单、安全和 changelog 结构
-- `scripts/build_portal.py` 生成单文件液态玻璃门户
+- `scripts/build_portal.py` 读取漫画目录、模块注册表和教务快照，生成单文件液态玻璃插件中心
 - `scripts/build.sh` 执行检查、离线回放、打包、签发、验签和门户生成
 - `.github/workflows/pr-check.yml` 在 Pull Request 中运行结构、单元和语法检查
 - `.github/workflows/pages.yml` 将 `dist/` 发布到 GitHub Pages
@@ -43,6 +49,7 @@
 在仓库根目录运行结构检查。它只使用 Python 标准库，不访问网络。
 
 ```sh
+python3 scripts/sync_edu_snapshot.py  # 刷新真实官方快照时
 python3 scripts/check_structure.py
 python3 -m unittest discover -s tests
 node --check sources/copymanga/index.js
@@ -92,6 +99,9 @@ bash scripts/build.sh
 运行 `python3 scripts/build_portal.py` 即可用现有目录生成 `dist/index.html` 并在浏览器中预览。生成器核对本地包的大小和 SHA-256，权限来自对应包内清单。该步骤不签发目录，也不代替验签。
 
 - 亮色与暗色主题自动记忆，插画和交互全部内联
+- 模块 URL Hash 路由、键盘切换和移动端全宽模块胶囊
+- 教务高校别名、拼音首字母搜索、系统和能力筛选、权限详情及官方包下载
+- 生态模块注册表卡片、安全对比和新模块接入示例
 - 一键添加到 SuperXD 的 `superxd-manga://add-repo` 链接
 - 八组 SHA-256 Ed25519 公钥指纹和一键复制
 - 按名称、ID、语言、分级和 SHA-256 即时搜索
@@ -101,7 +111,7 @@ bash scripts/build.sh
 - 目录结构、清单权限、列表搜索、详情章节和离线签发五步开发教程
 - 新增图源、修复图源、增强功能、反爬与过盾、离线与实网测试、提交 PR 六类 AI 提示词
 
-在仓库的 Pages 设置中选择 GitHub Actions 后，推送到 main 的 dist 变动会触发部署，工作流也可手动运行。门户是零 CDN 的单文件静态页面。发布前应通过 HTTPS 托管整个 `dist/`，并从独立可信渠道公布完整指纹。
+在仓库的 Pages 设置中选择 GitHub Actions 后，推送到 main 的 dist 变动会触发部署，工作流也可手动运行。门户是零 CDN 的单文件静态页面。发布前应通过 HTTPS 托管整个 `dist/`，并从独立可信渠道公布完整指纹。Node 交互测试会启动本机 Firefox 无头浏览器验证真实 DOM。缺少 Firefox 时先安装浏览器再运行 `node --test tests/*.test.mjs`。
 
 ## 安全边界
 

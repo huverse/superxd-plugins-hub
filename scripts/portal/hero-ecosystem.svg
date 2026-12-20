@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <linearGradient id="eco-shell" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#c5e4ff"/><stop offset=".25" stop-color="#898bff"/><stop offset=".58" stop-color="#6640f7"/><stop offset=".88" stop-color="#4465ff"/><stop offset="1" stop-color="#72e5ff"/>
+    </linearGradient>
+    <linearGradient id="eco-depth">
+      <stop stop-color="#c0b1ff"/><stop offset=".04" stop-color="#7667fb"/><stop offset=".3" stop-color="#6143ec"/><stop offset=".47" stop-color="#4623bd"/><stop offset=".52" stop-color="#6337f5"/><stop offset=".9" stop-color="#3b72ff"/><stop offset="1" stop-color="#88dfff"/>
+    </linearGradient>
+    <linearGradient id="eco-glass" x2=".65" y2="1">
+      <stop stop-color="#fff" stop-opacity=".89"/><stop offset=".65" stop-color="#d1daff" stop-opacity=".48"/><stop offset="1" stop-color="#80e3ff" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="eco-sheen" x2=".45" y2="1">
+      <stop stop-color="white" stop-opacity=".62"/><stop offset="1" stop-color="white" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="eco-blue" x2=".83" y2="1">
+      <stop stop-color="#6ceaff"/><stop offset=".5" stop-color="#4874ff"/><stop offset="1" stop-color="#4c37d4"/>
+    </linearGradient>
+    <linearGradient id="eco-jade" x2=".6" y2="1">
+      <stop stop-color="#97ffdc"/><stop offset=".56" stop-color="#0fc5c9"/><stop offset="1" stop-color="#0087c8"/>
+    </linearGradient>
+    <radialGradient id="eco-pool">
+      <stop stop-color="#3f21da" stop-opacity=".6"/><stop offset="1" stop-color="#635dff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="eco-glint" d="M0-15C2-4 3-3 13 0 3 2 2 4 0 15-2 4-3 2-13 0-3-2-2-4 0-15Z"/>
+    <path id="eco-plate" d="M-107-15-25-62Q0-76 25-62L107-15Q133 0 107 15L25 62Q0 76-25 62L-107 15Q-133 0-107-15Z"/>
+    <path id="eco-edge" d="M-120 0Q-120 7-107 15L-25 62Q0 76 25 62L107 15Q120 7 120 0V14Q120 22 107 29L25 76Q0 90-25 76L-107 29Q-120 22-120 14Z"/>
+    <g id="eco-layer" stroke-width="2">
+      <use href="#eco-edge" fill="url(#eco-depth)" fill-opacity=".78" stroke="#bdbaff"/>
+      <use href="#eco-plate" fill="url(#eco-glass)" stroke="white"/>
+      <use href="#eco-plate" transform="scale(.93)" fill="url(#eco-shell)" opacity=".48"/>
+      <path d="M-108 25-77 43M25 72 98 30" stroke="#95faff" stroke-width="3"/>
+      <path d="M-53 57-48 60M-40 64-35 67M-27 71-22 74" stroke="white" stroke-width="4"/>
+    </g>
+    <path id="eco-puzzle" d="M-43-34Q-43-43-34-43H-13C-6-43-19-61-1-61S5-43 12-43H34Q43-43 43-34V-12C43-6 61-19 61 0S43 6 43 12V34Q43 43 34 43H13C5 43 18 25 0 25S-6 43-13 43H-34Q-43 43-43 34V13C-43 5-25 18-25 0S-43-6-43-13Z"/>
+    <rect id="eco-card" x="-40" y="-40" width="80" height="80" rx="23"/>
+    <g id="eco-chip">
+      <use href="#eco-card" y="6" fill="url(#eco-depth)" stroke="white" stroke-width="4"/>
+      <use href="#eco-card" stroke="white" stroke-width="2.5"/>
+      <path d="M-36 10V-16Q-36-36-16-36H15Q33-36 36-21Q-3-21-36 10Z" fill="url(#eco-sheen)"/>
+    </g>
+  </defs>
+
+  <ellipse cx="260" cy="218" rx="167" ry="46" fill="url(#eco-pool)" opacity=".62"/>
+  <ellipse cx="260" cy="155" rx="216" ry="84" stroke="#9d92fa" stroke-width="1.7" stroke-dasharray="3 8" opacity=".6"/>
+  <g transform="translate(260 145)" stroke="#9488ff" stroke-width="3">
+    <path d="M-179-50V-26Q-179-16-169-10L-95 31M180-59V-26Q180-16 170-10L95 31M-163 65H-139Q-129 65-121 60L-83 37M163 65H139Q129 65 121 60L83 37"/>
+    <g fill="white">
+      <circle cx="-138" cy="7" r="5"/><circle cx="138" cy="7" r="5"/>
+      <circle cx="-123" cy="61" r="4"/><circle cx="123" cy="61" r="4"/>
+    </g>
+  </g>
+
+  <g transform="translate(260 97)">
+    <use href="#eco-layer" y="67"/>
+    <use href="#eco-layer" y="34"/>
+    <use href="#eco-edge" fill="url(#eco-depth)" stroke="#a4a4ff" stroke-width="2"/>
+    <use href="#eco-plate" fill="url(#eco-shell)" stroke="white" stroke-width="2.5"/>
+    <use href="#eco-plate" transform="scale(.91)" stroke="white" stroke-opacity=".48"/>
+    <path d="M-107-15-25-62Q0-76 25-62L65-39Q-24-40-85 27L-107 15Q-133 0-107-15Z" fill="url(#eco-sheen)"/>
+    <path d="M32 72 89 39" stroke="#70f8ff" stroke-width="3"/>
+    <path d="M-107 22-76 40M-67 45-62 48" stroke="#dadfff" stroke-width="2.5"/>
+    <g transform="translate(0 -9) scale(1.15 .73)">
+      <use href="#eco-puzzle" y="16" transform="rotate(45 0 16)" fill="#1722b3" opacity=".5"/>
+      <use href="#eco-puzzle" y="8" transform="rotate(45 0 8)" fill="#a2d7ff" stroke="#a2d7ff" stroke-width="3"/>
+      <use href="#eco-puzzle" transform="rotate(45)" fill="white" stroke="white" stroke-width="3"/>
+      <use href="#eco-glint" transform="scale(1.2)" fill="url(#eco-shell)"/>
+    </g>
+    <use href="#eco-glint" x="-80" y="-30" fill="white"/>
+  </g>
+
+  <ellipse cx="81" cy="125" rx="63" ry="23" fill="url(#eco-pool)" opacity=".4"/>
+  <g transform="translate(81 80) rotate(-13)">
+    <use href="#eco-chip" fill="url(#eco-blue)"/>
+    <path d="M-22-13Q-26-34-11-21Q0-25 11-21Q26-34 22-13Q33 14 0 14T-22-13Z" fill="white" stroke="#273581" stroke-width="2.8"/>
+    <path d="M-13-9Q-10-14-7-9M7-9Q10-14 13-9M-3-7Q0-3 3-7" stroke="#273581" stroke-width="2.7"/>
+    <path d="M-21-5H-15M15-5H21" stroke="#ff9c9c" stroke-width="3"/>
+    <path d="M-25-1Q-11-3 0 5Q11-3 25-1V21Q11 19 0 27Q-11 19-25 21Z" fill="#ffdf4e" stroke="#273581" stroke-width="2.8"/>
+    <path d="M0 5V26" stroke="#db7c33" stroke-width="2.6"/>
+    <path d="M-26 7Q-19 6-20 14Q-21 18-26 17Q-32 16-30 11Q-29 8-26 7ZM26 7Q19 6 20 14Q21 18 26 17Q32 16 30 11Q29 8 26 7Z" fill="white" stroke="#273581" stroke-width="2"/>
+    <path d="M12 4 7 13H11L9 19 17 9H13L16 4Z" fill="white"/>
+  </g>
+  <ellipse cx="440" cy="118" rx="63" ry="23" fill="url(#eco-pool)" opacity=".4"/>
+  <g transform="translate(440 72) rotate(13)">
+    <use href="#eco-chip" fill="url(#eco-jade)"/>
+    <path d="M-18-7V13Q0 29 18 13V-7Z" fill="#bdfcff" stroke="#22467c" stroke-width="2.8"/>
+    <path d="M-30-7 0-21 30-7 0 7Z" fill="white" stroke="#22467c" stroke-width="2.8"/>
+    <path d="M0-7 24 1V12M24 12 22 20H26Z" fill="#ffdd49" stroke="#22467c" stroke-width="5"/>
+    <path d="M0-7 24 1V12M24 12 22 20H26Z" fill="#ffdd49" stroke="#ffdd49" stroke-width="2.5"/>
+    <circle cy="-7" r="4" fill="#ffdd49" stroke="#22467c" stroke-width="2"/>
+  </g>
+  <g transform="translate(78 204) rotate(12) scale(.61)">
+    <use href="#eco-chip" fill="url(#eco-shell)"/>
+    <path d="M-14-12-26 0-14 12M14-12 26 0 14 12M5-18-5 18" stroke="white" stroke-width="6"/>
+  </g>
+  <g transform="translate(444 206) rotate(-13) scale(.71)">
+    <use href="#eco-chip" fill="url(#eco-glass)"/>
+    <path d="M0-15V15M-15 0H15" stroke="#614be8" stroke-width="8"/>
+  </g>
+  <g stroke-width="2" stroke="#4833aa">
+    <use href="#eco-glint" transform="translate(158 36) rotate(10)" fill="#ffe367"/>
+    <use href="#eco-glint" transform="translate(398 177) rotate(-11) scale(.82)" fill="#ffe367"/>
+    <use href="#eco-glint" transform="translate(27 148) rotate(-9) scale(.68)" fill="#61eeff"/>
+    <use href="#eco-glint" transform="translate(490 138) rotate(7) scale(.8)" fill="#c6aaff"/>
+  </g>
+</svg>

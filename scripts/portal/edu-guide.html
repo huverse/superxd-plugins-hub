@@ -1,0 +1,57 @@
+  <section id="edu-developer" aria-labelledby="edu-dev-title">
+    <h2 id="edu-dev-title"><svg class="icon"><use href="#code"/></svg>开发指南</h2>
+    <div class="glass guide">
+      <div class="tabs" role="tablist" aria-label="教务插件开发步骤">
+        <button role="tab">复制模板与工具链</button><button role="tab">清单与 $school 权限</button>
+        <button role="tab">宿主 API 与静态约束</button><button role="tab">合成样本与脱敏红线</button>
+        <button role="tab">四连检与提交 PR</button>
+      </div>
+      <div role="tabpanel">
+        <div><h3>先跑通合成学校</h3><p>Fork 官方教务仓库并克隆到本地。按 <code>superxd.commit</code> 对应的主仓库 CI 安装 Flutter，备好 Git、Node.js 24、Python 3、rsync 和 ICU uconv。在仓库根目录用同一个 Bash 终端运行示例，保留合成样本，逐项替换适配逻辑。</p></div>
+        <pre>source scripts/tools.sh
+(cd "$tools_dir" &amp;&amp; flutter pub get --enforce-lockfile)
+npm ci --prefix "$tools_dir/server" --ignore-scripts
+run_tool edu_runner.dart "$PWD/template"
+cp -R template plugins/org.example.campus</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>把权限缩到实际请求的路径</h3><p>将 <code>manifest.json</code> 的 id 改为目录名，填写名称、维护者与能力。保留已发布学校的 id 和 origin。<code>$school</code> 指向所选学校的教务地址，匹配时先去掉基础路径，再按路径段核对前缀、方法和用途。</p></div>
+        <pre>{
+  "origin": "$school",
+  "pathPrefix": "/api/terms",
+  "methods": ["GET"],
+  "purposes": ["query"]
+}</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>让扫描器能读懂每个请求</h3><p>用 <code>defineAdapter</code> 注册适配器，按 <code>types/edu_plugin.d.ts</code> 直接调用宿主。请求对象就地写明地址、方法和用途。不要解构或转存 <code>sxd</code> 成员，避免动态路径、动态加载和自制加密算法。</p></div>
+        <pre>const termsReply = await sxd.http.request({
+  url: sxd.school.origin + '/api/terms',
+  method: 'GET',
+  purpose: 'query'
+})</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>明确区分无数据和解析失败</h3><p>在 <code>samples/suite.json</code> 中按顺序匹配请求方法、完整地址与正文。每项能力至少有一次成功回放。身份、课程和教师等字段使用「合成」或「示例」标记，连编码后的正文也要检查。仅在上游明确无数据时返回 <code>empty</code>。</p></div>
+        <pre>{
+  "method": "terms",
+  "input": {},
+  "failure": "pageChanged"
+}</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>带上四项检查的结果</h3><p>依次回放、静态扫描、打包和运行投稿检查。确认四项都正常退出并输出 <code>result=ok</code>。向官方教务仓库的 main 分支提交 PR，列出学校来源、权限依据、合成场景和未验证项。目录版本与发布时间由工作流生成。</p></div>
+        <pre>plugin="$PWD/plugins/org.example.campus"
+mkdir -p build
+run_tool edu_runner.dart "$plugin"
+node "$tools_dir/tool/edu_scan.mjs" "$plugin"
+run_tool edu_plugin_pack.dart "$plugin" "$PWD/build/campus.sxdedu"
+bash scripts/check.sh</pre>
+      </div>
+    </div>
+  </section>
+  <section id="edu-ai" aria-labelledby="edu-ai-title">
+    <h2 id="edu-ai-title"><svg class="icon"><use href="#stars"/></svg>AI 协作</h2>
+    <p>复制时会自动附上教务仓库规范。填入【】中的公开资料，只提供合成样本。</p>
+    <div id="edu-prompts"></div>
+  </section>

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""检查 SuperXD 图源和离线示例的结构、安全边界与清单契约。"""
+"""检查 SuperXD 图源、离线示例与插件中心输入的结构和安全边界。"""
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+
+if __package__:
+    from .portal_data import SECRET_RE, loads_json, read_json, valid_https, validate_generic, validate_registry
+    from .sync_edu_snapshot import validate_snapshot
+else:
+    from portal_data import SECRET_RE, loads_json, read_json, valid_https, validate_generic, validate_registry
+    from sync_edu_snapshot import validate_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("manifest.json", "index.js", "LICENSE", "changelog.md", "samples/suite.json")
@@ -20,17 +25,6 @@ SEMVER = re.compile(
 ID_RE = re.compile(r"^(?!superxd\.builtin\.)(?:[a-z][a-z0-9_-]*\.)+[a-z][a-z0-9_-]*$")
 STABLE_RE = re.compile(r"^[a-z][a-z0-9_-]*$")
 HEADER_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
-SECRET_RE = re.compile(
-    r"""(?ix)
-        -----BEGIN[ ](?:[A-Z0-9]+[ ])*PRIVATE[ ]KEY-----
-        | \b(?:AKIA[A-Z0-9]{16}|gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{30,})\b
-        | \bbearer[ \t]+[a-z0-9._~+/-]{8,}
-        | \b(?:api[_-]?key|(?:access[_-]?|auth[_-]?|refresh[_-]?)?token|(?:client[_-]?)?secret(?:[_-]?key)?
-          |private[_-]?key|authorization|password|passwd|cookie)\b
-          ['"]?\s*[:=]\s*['"\x60][^'"\x60\r\n]+['"\x60]
-    """
-)
-DOMAIN_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 FORBIDDEN_HEADERS = {
     "host", "cookie", "set-cookie", "connection", "keep-alive", "te", "trailer",
     "transfer-encoding", "upgrade", "content-length", "expect", "forwarded",
@@ -58,38 +52,6 @@ def parse_changelog(text: str) -> tuple[str, str]:
         return value
 
     return body(info_at + 1, update_at, 160, "> Info"), body(update_at + 1, len(lines), 1200, "> Update")
-
-
-def _no_duplicate_keys(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("JSON 存在重复字段")
-        result[key] = value
-    return result
-
-
-def _invalid_constant(value: str):
-    raise ValueError("JSON 数字无效")
-
-
-def _https_origin(value: Any) -> bool:
-    if not isinstance(value, str) or re.search(r"[\x00-\x20\x7f?#\\]", value) or value.endswith(":"):
-        return False
-    try:
-        parsed = urlsplit(value)
-        port = parsed.port
-    except ValueError:
-        return False
-    host = parsed.hostname or ""
-    if parsed.scheme != "https" or parsed.username is not None or parsed.path not in ("", "/"):
-        return False
-    if port == 0:
-        return False
-    labels = host.split(".")
-    if len(host) > 253 or len(labels) < 2 or labels[-1].isdigit() or labels[-1] in {"localhost", "local", "internal"}:
-        return False
-    return all(DOMAIN_LABEL.fullmatch(label) for label in labels)
 
 
 def _error(path: Path, message: str) -> str:
@@ -144,7 +106,7 @@ def _check_manifest(manifest: Any, path: Path, seen_ids: set[str], seen_pairs: s
     else:
         for index, rule in enumerate(network):
             where = path.with_name(f"manifest.json network[{index}]")
-            if not isinstance(rule, dict) or not _https_origin(rule.get("origin")):
+            if not isinstance(rule, dict) or not valid_https(rule.get("origin"), origin_only=True):
                 errors.append(_error(where, "origin 必须是无凭据的 HTTPS 源"))
                 continue
             prefix = rule.get("pathPrefix")
@@ -240,8 +202,40 @@ def _read_package(package: Path, errors: list[str]) -> dict[str, str]:
     return texts
 
 
+def load_portal(root: Path) -> tuple[dict, dict]:
+    """只读取签入的注册表和快照，结构检查与构建均不联网。"""
+    registry = read_json(root / "portal_modules.json")
+    try:
+        validate_registry(registry)
+    except ValueError as exc:
+        raise ValueError(f"portal_modules.json 无效，{exc}") from exc
+    snapshots = {}
+    for module in registry["modules"]:
+        if "snapshot" not in module:
+            continue
+        path = root / module["snapshot"]
+        snapshot = read_json(path)
+        try:
+            if module["id"] == "edu":
+                validate_snapshot(snapshot)
+                if any(module[field] != snapshot[field] for field in ("repoUrl", "catalogUrl")):
+                    raise ValueError("教务模块须与 portal_modules.json 使用一致的官方分发地址")
+            else:
+                validate_generic(snapshot)
+        except ValueError as exc:
+            raise ValueError(f"{path.name} 无效，{exc}") from exc
+        snapshots[module["id"]] = snapshot
+    return registry, snapshots
+
+
 def check_repository(root: Path | str = ROOT) -> list[str]:
     errors: list[str] = []
+    try:
+        load_portal(Path(root))
+    except (ValueError, OSError) as exc:
+        errors.append(f"插件中心输入检查失败，{exc}")
+    except RecursionError:
+        errors.append("插件中心注册表或快照嵌套过深")
     source_ids: set[str] = set()
     pairs: set[tuple[str, str]] = set()
     for family in ("sources", "examples"):
@@ -264,8 +258,7 @@ def check_repository(root: Path | str = ROOT) -> list[str]:
                     continue
                 path = package / name
                 try:
-                    data = json.loads(texts[name], object_pairs_hook=_no_duplicate_keys,
-                                      parse_constant=_invalid_constant)
+                    data = loads_json(texts[name])
                 except (ValueError, RecursionError):
                     errors.append(_error(path, "JSON 无效或对象键重复"))
                     continue
@@ -284,7 +277,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print("结构检查通过：sources/ 与 examples/ 的文件、清单、权限和更新日志均有效。")
+    print("结构检查通过，图源、示例、插件中心注册表和快照均有效。")
     return 0
 
 
