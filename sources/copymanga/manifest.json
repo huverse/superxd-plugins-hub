@@ -1,0 +1,148 @@
+{
+  "id": "community.zh.copymanga",
+  "name": "拷贝漫画",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://api.copy4000.com",
+      "pathPrefix": "/api/v3",
+      "methods": ["GET"],
+      "purpose": "metadata",
+      "allowedHeaders": ["version", "region", "webp", "platform", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site", "sec-fetch-user", "upgrade-insecure-requests"]
+    },
+    {
+      "origin": "https://api.copy5000.com",
+      "pathPrefix": "/api/v3",
+      "methods": ["GET"],
+      "purpose": "metadata",
+      "allowedHeaders": ["version", "region", "webp", "platform", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site", "sec-fetch-user", "upgrade-insecure-requests"]
+    },
+    {
+      "origin": "https://api.copy3000.com",
+      "pathPrefix": "/api/v3",
+      "methods": ["GET"],
+      "purpose": "metadata",
+      "allowedHeaders": ["version", "region", "webp", "platform", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site", "sec-fetch-user", "upgrade-insecure-requests"]
+    },
+    {
+      "origin": "https://api.2026copy.com",
+      "pathPrefix": "/api/v3",
+      "methods": ["GET"],
+      "purpose": "metadata",
+      "allowedHeaders": ["version", "region", "webp", "platform", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site", "sec-fetch-user", "upgrade-insecure-requests"]
+    },
+    {
+      "origin": "https://api.mangacopy.com",
+      "pathPrefix": "/api/v3",
+      "methods": ["GET"],
+      "purpose": "metadata",
+      "allowedHeaders": ["version", "region", "webp", "platform", "sec-fetch-dest", "sec-fetch-mode", "sec-fetch-site", "sec-fetch-user", "upgrade-insecure-requests"]
+    },
+    {
+      "origin": "https://2025copy.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://mangafunb.fun",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    },
+    {
+      "origin": "https://mangafuna.xyz",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    },
+    {
+      "origin": "https://mangafunc.fun",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    },
+    {
+      "origin": "https://mangafund.fun",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "copymanga",
+      "name": "拷贝漫画",
+      "language": "zh",
+      "rating": "teen",
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages"],
+      "preferences": [
+        {
+          "id": "apiHost",
+          "label": "API 线路",
+          "type": "choice",
+          "defaultValue": "api.copy4000.com",
+          "options": ["api.copy4000.com", "api.copy5000.com", "api.copy3000.com", "api.2026copy.com", "api.mangacopy.com"]
+        },
+        {
+          "id": "resolution",
+          "label": "图片分辨率",
+          "type": "choice",
+          "defaultValue": "1500",
+          "options": ["1500", "1200", "800"]
+        },
+        {
+          "id": "region",
+          "label": "图床线路（0 大陆 / 1 海外）",
+          "type": "choice",
+          "defaultValue": "0",
+          "options": ["0", "1"]
+        },
+        {
+          "id": "platform",
+          "label": "平台标识",
+          "type": "choice",
+          "defaultValue": "1",
+          "options": ["1", "2", "3", "4", "5"]
+        }
+      ],
+      "filters": [
+        {
+          "id": "ordering",
+          "label": "排序",
+          "type": "sort",
+          "options": ["-popular", "-datetime_updated", "popular", "datetime_updated"]
+        },
+        {
+          "id": "top",
+          "label": "地区",
+          "type": "select",
+          "options": ["all", "japan", "korea", "west"]
+        },
+        {
+          "id": "theme",
+          "label": "题材",
+          "type": "select",
+          "options": ["all", "aiqing", "huanle", "maoxian", "qihuan", "baihe", "xiaoyuan", "kehuan", "dongfang", "danmei", "shenghuo", "gedou", "qingsong", "zhongsheng", "shenmo", "mofa", "xuanyi", "gaoxiao", "rexue", "zhichang", "zhentan", "lishi", "zhanzheng", "yishijie"]
+        },
+        {
+          "id": "q_type",
+          "label": "搜索范围",
+          "type": "select",
+          "options": ["all", "name", "author", "local"]
+        }
+      ]
+    }
+  ]
+}

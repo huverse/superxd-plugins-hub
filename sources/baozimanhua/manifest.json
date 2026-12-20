@@ -1,0 +1,116 @@
+{
+  "id": "community.zh.baozimanhua",
+  "name": "包子漫画",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://tw.webmota.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.baozimh.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://tw.twmanga.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://appgb-vdkr.baozimh.com",
+      "pathPrefix": "/baozimhapp",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://appgb1-vdkr.baozimh.com",
+      "pathPrefix": "/baozimhapp",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://appgb2-vdkr.baozimh.com",
+      "pathPrefix": "/baozimhapp",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozicdn.com",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    },
+    {
+      "origin": "https://bzcdn.net",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "baozimanhua",
+      "name": "包子漫画",
+      "language": "zh",
+      "rating": "teen",
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages"],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "defaultValue": "tw.webmota.com",
+          "options": ["tw.webmota.com", "www.baozimh.com", "tw.twmanga.com"]
+        },
+        {
+          "id": "readerHost",
+          "label": "章节解析线路",
+          "type": "choice",
+          "defaultValue": "appgb-vdkr.baozimh.com",
+          "options": ["appgb-vdkr.baozimh.com", "appgb1-vdkr.baozimh.com", "appgb2-vdkr.baozimh.com"]
+        },
+        {
+          "id": "coverHost",
+          "label": "封面图床线路",
+          "type": "choice",
+          "defaultValue": "s1.baozicdn.com",
+          "options": ["s1.baozicdn.com", "s.baozicdn.com", "s1.bzcdn.net"]
+        }
+      ],
+      "filters": [
+        {
+          "id": "type",
+          "label": "题材",
+          "type": "select",
+          "options": ["all", "lianai", "chunai", "gufeng", "yineng", "xuanyi", "juqing", "kehuan", "qihuan", "xuanhuan", "chuanyue", "mouxian", "tuili", "wuxia", "gedou", "zhanzheng", "rexie", "gaoxiao", "danuzhu", "dushi", "zongcai", "hougong", "richang", "hanman", "shaonian", "qita"]
+        },
+        {
+          "id": "region",
+          "label": "地区",
+          "type": "select",
+          "options": ["all", "cn", "jp", "kr", "en"]
+        },
+        {
+          "id": "state",
+          "label": "状态",
+          "type": "select",
+          "options": ["all", "serial", "pub"]
+        }
+      ]
+    }
+  ]
+}

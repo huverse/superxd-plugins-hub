@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "baozimanhua",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/api/bzmhq/amp_comic_list?type=all&region=all&state=all&filter=*&page=1&limit=36&language=tw&__amp_source_origin=https%3A%2F%2Ftw.webmota.com",
+          "headers": {
+            "accept": "application/json"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"next\":\"https://tw.webmota.com/api/bzmhq/amp_comic_list?page=2\",\"items\":[{\"comic_id\":\"demo-manga\",\"name\":\"示例漫画\",\"author\":\"测试作者\",\"topic_img\":\"demo-manga.jpg\",\"type_names\":[\"都市\",\"日常\"]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/list/new",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comics-card\"><a class=\"comics-card__poster\" href=\"/comic/new-one\" title=\"新作\"><amp-img src=\"https://static-tw.baozimh.com/cover/new-one.jpg?w=285\"></amp-img></a><div class=\"comics-card__title\"><h3>新作</h3></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/search?q=%E7%A4%BA%E4%BE%8B",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comics-card\"><a class=\"comics-card__poster\" href=\"/comic/demo-manga\" title=\"示例漫画\"><amp-img src=\"https://static-tw.baozimh.com/cover/demo-manga.jpg\"></amp-img></a><div class=\"comics-card__title\"><h3>示例漫画</h3></div><small class=\"tags\">测试作者</small></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/comic/demo-manga",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comics-detail\"><amp-img src=\"https://static-tw.baozimh.com/cover/demo-manga.jpg?w=285\"></amp-img><h1 class=\"comics-detail__title\">示例漫画</h1><div class=\"comics-detail__author\">测试作者</div><div class=\"tag-list\"><span class=\"tag\">連載中</span><span class=\"tag\">日本</span><span class=\"tag\">都市</span></div><p class=\"comics-detail__desc\">简介第一行</p></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/comic/demo-manga",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div id=\"chapter-items\"><div class=\"comics-chapters\"><a href=\"/user/page_direct?comic_id=demo-manga&amp;section_slot=0&amp;chapter_slot=1\">第2话</a></div><div class=\"comics-chapters\"><a href=\"/user/page_direct?comic_id=demo-manga&amp;section_slot=0&amp;chapter_slot=0\">第1话</a></div></div><div id=\"chapters_other_list\"><div class=\"comics-chapters\"><a href=\"/user/page_direct?comic_id=demo-manga&amp;section_slot=1&amp;chapter_slot=0\">番外篇</a></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb-vdkr.baozimh.com/baozimhapp/comic/chapter/demo-manga/0_0.html",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"chapter-img\"><img class=\"comic-contain__item\" data-src=\"https://s2.baozicdn.com/scomic/demo-manga/0/1/1.jpg\"><img class=\"comic-contain__item\" data-src=\"https://s2.baozicdn.com/scomic/demo-manga/0/1/2.jpg\"></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "demo-manga",
+                "title": "示例漫画",
+                "author": "测试作者",
+                "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg",
+                "tags": ["都市", "日常"]
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "new-one",
+                "title": "新作",
+                "cover": "https://s1.baozicdn.com/cover/new-one.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": { "query": "示例" },
+          "expect": {
+            "items": [
+              {
+                "key": "demo-manga",
+                "title": "示例漫画",
+                "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg",
+                "author": "测试作者"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": { "mangaKey": "demo-manga" },
+          "expect": {
+            "key": "demo-manga",
+            "title": "示例漫画",
+            "author": "测试作者",
+            "description": "简介第一行",
+            "status": "ongoing",
+            "tags": ["日本", "都市"],
+            "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": { "mangaKey": "demo-manga" },
+          "expect": [
+            { "key": "0_0", "title": "第1话" },
+            { "key": "0_1", "title": "第2话" },
+            { "key": "1_0", "title": "番外篇", "scanlator": "分卷 1" }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "demo-manga", "chapterKey": "0_0" },
+          "expect": [
+            "https://s2.baozicdn.com/scomic/demo-manga/0/1/1.jpg",
+            "https://s2.baozicdn.com/scomic/demo-manga/0/1/2.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comics?limit=21&offset=0&ordering=-popular&_update=true",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://2025copy.com",
+            "version": "2026.08.21",
+            "region": "0",
+            "webp": "0",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":42,\"limit\":21,\"offset\":0,\"list\":[{\"name\":\"示例漫画\",\"path_word\":\"demo-book\",\"author\":[{\"name\":\"作者甲\",\"path_word\":\"a1\"}],\"theme\":[{\"name\":\"日常\",\"path_word\":\"shenghuo\"}],\"cover\":\"https://sd.mangafunb.fun/d/demo/cover.jpg.c800x.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/search/comic?limit=21&offset=0&q=%E7%A4%BA%E4%BE%8B&_update=true",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":1,\"limit\":21,\"offset\":0,\"list\":[{\"name\":\"示例漫画\",\"path_word\":\"demo-book\",\"author\":[{\"name\":\"作者甲\",\"path_word\":\"a1\"}],\"cover\":\"https://sd.mangafunb.fun/d/demo/cover.jpg.c800x.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic2/demo-book",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"comic\":{\"name\":\"示例漫画\",\"path_word\":\"demo-book\",\"author\":[{\"name\":\"作者甲\",\"path_word\":\"a1\"}],\"region\":{\"display\":\"日漫\"},\"theme\":[{\"name\":\"日常\",\"path_word\":\"shenghuo\"}],\"status\":{\"value\":0},\"brief\":\"轻松日常故事\",\"cover\":\"https://sd.mangafunb.fun/d/demo/cover.jpg.c800x.jpg\"},\"groups\":{\"default\":{\"path_word\":\"default\",\"name\":\"默認\",\"count\":1},\"tankobon\":{\"path_word\":\"tankobon\",\"name\":\"单行本\",\"count\":1}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic2/demo-book",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"comic\":{\"name\":\"示例漫画\",\"path_word\":\"demo-book\"},\"groups\":{\"default\":{\"path_word\":\"default\",\"name\":\"默認\",\"count\":1},\"tankobon\":{\"path_word\":\"tankobon\",\"name\":\"单行本\",\"count\":1}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/demo-book/group/default/chapters?limit=100&offset=0&_update=true",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":1,\"list\":[{\"uuid\":\"ch-001\",\"name\":\"第01话\",\"datetime_created\":\"2026-01-02\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/demo-book/group/tankobon/chapters?limit=100&offset=0&_update=true",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":1,\"list\":[{\"uuid\":\"vol-001\",\"name\":\"第01卷\",\"datetime_created\":\"2026-02-03\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/demo-book/chapter2/ch-001",
+          "headers": {
+            "accept": "application/json",
+            "platform": "1"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sd.mangafunb.fun/d/demo/p2.jpg.c800x.jpg\"},{\"url\":\"https://sd.mangafunb.fun/d/demo/p1.jpg.c800x.jpg\"}],\"words\":[1,0]}}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "demo-book",
+                "title": "示例漫画",
+                "author": "作者甲",
+                "tags": ["日常"],
+                "cover": "https://sd.mangafunb.fun/d/demo/cover.jpg.c1500x.jpg"
+              }
+            ],
+            "nextCursor": "21"
+          }
+        },
+        {
+          "method": "search",
+          "input": { "query": "示例" },
+          "expect": {
+            "items": [
+              {
+                "key": "demo-book",
+                "title": "示例漫画",
+                "author": "作者甲",
+                "cover": "https://sd.mangafunb.fun/d/demo/cover.jpg.c1500x.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": { "mangaKey": "demo-book" },
+          "expect": {
+            "key": "demo-book",
+            "title": "示例漫画",
+            "author": "作者甲",
+            "status": "ongoing",
+            "tags": ["日漫", "日常"],
+            "description": "轻松日常故事",
+            "cover": "https://sd.mangafunb.fun/d/demo/cover.jpg.c1500x.jpg"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": { "mangaKey": "demo-book" },
+          "expect": [
+            { "key": "ch-001", "title": "第01话", "scanlator": "默認", "uploadDate": 1767312000000 },
+            { "key": "vol-001", "title": "第01卷", "scanlator": "单行本", "uploadDate": 1770076800000 }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "demo-book", "chapterKey": "ch-001" },
+          "expect": [
+            "https://sd.mangafunb.fun/d/demo/p1.jpg.c1500x.jpg",
+            "https://sd.mangafunb.fun/d/demo/p2.jpg.c1500x.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}
