@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://books.example.com/shelf/popular",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<header>本周热门</header><main><div class='shelf'><a class='book' href='/book/tide?from=hot'><img src='/placeholder' data-src='../images/tide.jpg'>纸上潮汐</a><a class='book' href='/book/tide'>重复推荐</a></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://books.example.com/shelf/latest",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<main><div class='shelf'><a class='book' href='/book/sand'><img src='//books.example.com/images/sand.jpg'>沙与星</a></div></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://books.example.com/shelf/search?q=%E6%BD%AE",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<main><div class='shelf'><a class='book' href='/book/tide'>纸上<em>潮汐</em></a></div></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {"items": [{"key": "tide", "title": "纸上潮汐", "cover": "https://books.example.com/images/tide.jpg"}], "nextCursor": null}
+        },
+        {
+          "method": "latest",
+          "expect": {"items": [{"key": "sand", "title": "沙与星", "cover": "https://books.example.com/images/sand.jpg"}], "nextCursor": null}
+        },
+        {
+          "method": "search",
+          "input": {"query": "潮"},
+          "expect": {"items": [{"key": "tide", "title": "纸上潮汐"}], "nextCursor": null}
+        },
+        {
+          "method": "search",
+          "input": {"query": "  "},
+          "expect": {"items": [], "nextCursor": null}
+        }
+      ]
+    },
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://books.example.com/book/tide",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<main><h1>纸上潮汐</h1><p class='author'>小舟</p><img class='cover' src='/images/tide.jpg'><a class='chapter' data-id='c1' data-group='正篇'>初潮</a><a class='chapter' data-id='extra' data-group='番外'>拾贝</a></main>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {"mangaKey": "tide"},
+          "expect": {"key": "tide", "title": "纸上潮汐", "author": "小舟", "cover": "https://books.example.com/images/tide.jpg"}
+        }
+      ]
+    },
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://books.example.com/book/tide",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<main><h1>纸上潮汐</h1><p class='author'>小舟</p><img class='cover' src='/images/tide.jpg'><a class='chapter' data-id='c1' data-group='正篇'>初潮</a><a class='chapter' data-id='extra' data-group='番外'>拾贝</a></main>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://books.example.com/book/tide/c1",
+          "headers": {"accept": "text/html"},
+          "response": {
+            "status": 200,
+            "body": "<main><img class='page' data-src='/images/1.png' src='/placeholder'><img class='page' src='/images/2.png'><img class='page' src='https://books.example.com/images/1.png'></main><footer><img class='page' src='/images/ad.png'></footer>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "tide"},
+          "expect": [
+            {"key": "c1", "title": "初潮", "scanlator": "正篇"},
+            {"key": "extra", "title": "拾贝", "scanlator": "番外"}
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {"mangaKey": "tide", "chapterKey": "c1"},
+          "expect": ["https://books.example.com/images/1.png", "https://books.example.com/images/2.png"]
+        }
+      ]
+    },
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://books.example.com/book/tide/extra",
+          "response": {"status": 200, "body": "<main><img class='page' src='https://other.example.com/images/3.png'></main>"}
+        }
+      ],
+      "calls": [
+        {"method": "pages", "input": {"mangaKey": "tide", "chapterKey": "extra"}, "failure": "corrupt"}
+      ]
+    }
+  ]
+}

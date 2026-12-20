@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="浏览 SuperXD 第三方漫画扩展，核对签名指纹和网络权限，学习制作跨平台 .sxdmanga 图源。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<style>
+{{site.css}}
+</style>
+</head>
+<body id="top">
+{{icons.svg}}
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="SuperXD 首页"><svg aria-hidden="true"><use href="#brand"/></svg>SuperXD</a>
+  <nav aria-label="页面导航">
+    <a href="#catalogue">扩展目录</a><a href="#developer">开发指南</a><a href="#ai">AI 协作</a>
+  </nav>
+  <button class="square" id="theme" aria-label="切换深浅主题" title="切换深浅主题">
+    <svg class="icon" aria-hidden="true"><use href="#moon" class="light"/><use href="#sun" class="dark"/></svg>
+  </button>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+      <div class="eyebrow"><span></span> SuperXD 第三方仓库</div>
+      <h1 id="headline">漫画<span>扩展仓库</span></h1>
+      <p>Android / iOS / HarmonyOS 三端通用<br>安装 <code>.sxdmanga</code> 扩展，无需侧载 APK。</p>
+      <div class="actions">
+        <a id="add" class="btn primary" href="{{link}}"><svg class="icon"><use href="#plus"/></svg>一键添加到 SuperXD</a>
+        <button class="btn" data-copy="{{catalog}}"><svg class="icon"><use href="#copy"/></svg>复制仓库地址</button>
+        <button id="guide" class="text"><svg class="icon"><use href="#book"/></svg>安装指南</button>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">{{hero.svg}}</div>
+  </section>
+  <aside class="fingerprint glass" aria-label="核对 Ed25519 公钥指纹">
+    <strong><svg class="icon"><use href="#shield"/></svg>Ed25519 公钥指纹</strong>
+    <code id="fp">{{fingerprint}}</code>
+    <button class="text" data-copy="{{fingerprint}}"><svg class="icon"><use href="#copy"/></svg>复制指纹</button>
+  </aside>
+
+  <section id="catalogue" aria-labelledby="list-title">
+    <div class="bar">
+      <h2 id="list-title"><svg class="icon"><use href="#shelf"/></svg>扩展目录 <span id="count" aria-live="polite"></span></h2>
+      <form role="search" id="controls">
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" placeholder="搜索名称、ID、语言或 SHA-256" aria-label="搜索名称、ID、语言或 SHA-256"></label>
+        <label><select id="language" aria-label="语言"><option value="">全部语言</option></select><svg class="icon"><use href="#down"/></svg></label>
+        <label><select id="rating" aria-label="内容分级"><option value="">全部分级</option></select><svg class="icon"><use href="#down"/></svg></label>
+        <label><svg class="icon"><use href="#sort"/></svg><select id="sort-by" aria-label="排序">
+          <option value="name">按名称</option><option value="version">版本优先</option><option value="size">小包优先</option>
+        </select><svg class="icon"><use href="#down"/></svg></label>
+      </form>
+    </div>
+    <div class="glass directory">
+      <div class="row labels" aria-hidden="true"><span>扩展名称</span><span>语言 / 分级</span><span>版本</span><span>大小</span><span>SHA-256</span><span>操作</span></div>
+      <div id="packages"></div>
+      <div id="empty" hidden>没有匹配的扩展。<button class="text" id="reset">清空筛选</button></div>
+      <noscript>请启用 JavaScript 浏览目录和使用复制功能。</noscript>
+    </div>
+  </section>
+
+  <section id="developer" aria-labelledby="dev-title">
+    <h2 id="dev-title"><svg class="icon"><use href="#code"/></svg>开发指南</h2>
+    <div class="glass guide">
+      <div class="tabs" role="tablist" aria-label="开发步骤">
+        <button role="tab">目录结构</button><button role="tab">清单与权限</button><button role="tab">列表搜索筛选</button>
+        <button role="tab">详情章节看图</button><button role="tab">离线测试与签发</button>
+      </div>
+      <div role="tabpanel">
+        <div><h3>从一个能离线运行的示例开始</h3><p>JSON 接口选 <code>examples/rest-demo</code>，解析网页选 <code>examples/html-demo</code>。复制到 <code>sources/</code> 后更换包 ID、名称和站点规则，保留许可声明。</p></div>
+        <pre>sources/my-source/
+├── manifest.json    清单与权限
+├── index.js         QuickJS 入口
+├── LICENSE          完整许可
+├── changelog.md     &gt; Info 和 &gt; Update
+└── samples/suite.json</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>给每种请求划出最小范围</h3><p><code>apiVersion</code> 固定为 1。用包 ID 和 <code>stableId</code> 绑定书架。元数据与图片分开声明，只允许实际访问的 HTTPS 主机、路径和方法。自定义请求头按小写名称逐个授权。</p></div>
+        <pre>{
+  "origin": "https://api.example.com",
+  "pathPrefix": "/books",
+  "methods": ["GET"],
+  "purpose": "metadata"
+}</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>让筛选和翻页保留读者的选择</h3><p>用 <code>popular</code>、<code>latest</code> 和 <code>search</code> 返回书目与下一页游标。空搜索返回空列表，末页游标为 null。<code>resolveLink</code> 只从白名单作品链接提取稳定键。</p></div>
+        <pre>{
+  "id": "status", "type": "select",
+  "label": "连载状态",
+  "options": ["all", "ongoing"],
+  "optionLabels": {"all": "全部", "ongoing": "连载中"}
+}</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>沿同一作品键走到最后一页</h3><p>详情和章节同源时保持 GET 完全一致，便于宿主在一次同步内复用响应。用 <code>scanlator</code> 标记分组。图片按阅读顺序去重，检查封面和正文都命中图片权限。</p></div>
+        <pre>details   → { key: "b1", title: "星港" }
+chapters  → [{ key: "c1", title: "第 1 话",
+               scanlator: "单行本" }]
+pages     → [{ url: "https://api.example.com/images/1" }]</pre>
+      </div>
+      <div role="tabpanel" hidden>
+        <div><h3>先回放，再交给维护者签发</h3><p>用合成数据逐条核对请求与返回值。先指定 SUPERXD_DIR，再在本仓库根目录运行示例命令。维护者更新目录版本和 UTC 时间后运行 <code>bash scripts/build.sh</code>，确认验签结果，发布时仅上传 <code>dist/</code>。</p></div>
+        <pre>python3 scripts/check_structure.py
+DEMO="$PWD/examples/rest-demo"
+(cd "$SUPERXD_DIR" &amp;&amp; \
+  dart run tool/manga_runner.dart "$DEMO")</pre>
+      </div>
+    </div>
+  </section>
+  <section id="ai" aria-labelledby="ai-title">
+    <h2 id="ai-title"><svg class="icon"><use href="#stars"/></svg>AI 协作</h2>
+    <p>复制提示词，填入【】中的项目资料，交给能读取本仓库的编程助手。</p>
+    <div id="prompts"></div>
+  </section>
+</main>
+<footer class="wrap"><span>SuperXD 第三方漫画仓库 · 目录 v{{version}}</span><a href="{{catalog}}">查看签名目录 ↗</a></footer>
+
+<dialog id="install" aria-labelledby="install-title">
+  <div class="dialog-head"><h2 id="install-title">安装指南</h2><button class="square" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div class="steps">
+    <section>
+      <h3>添加签名仓库</h3>
+      <label>你的设备<select id="device"><option>Android</option><option>iOS</option><option>HarmonyOS</option></select></label>
+      <p id="instruction"></p>
+      <a class="btn primary" href="{{link}}">一键添加到 SuperXD</a>
+      <p>若未跳转，在 SuperXD 的「浏览 › 扩展」或「更多 › 扩展仓库」中，点「添加签名仓库」，粘贴下方地址和预期指纹，点「检查仓库」。</p>
+      <button data-copy="{{catalog}}" class="copy-field">{{catalog}}<svg class="icon"><use href="#copy"/></svg></button>
+    </section>
+    <section hidden>
+      <h3>从独立可信渠道核对指纹</h3>
+      <p>逐组核对应用显示的 Ed25519 公钥 SHA-256 指纹，并确认仓库地址和名称。即使链接已附指纹，也请向维护者独立确认。</p>
+      <button data-copy="{{fingerprint}}" class="copy-field">{{fingerprint}}<svg class="icon"><use href="#copy"/></svg></button>
+      <p>核对无误后点「信任并添加」。有任何不一致，请取消并联系维护者。</p>
+    </section>
+    <section hidden>
+      <h3>安装并启用扩展</h3>
+      <p>在「浏览 › 扩展」的可安装列表选择图源，核对内容分级、允许访问的域名和请求头。点「安装」并启用，再从图源中搜索作品。</p>
+      <p>三端使用同一个 .sxdmanga 包，无需安装 APK。签名可验证发布者，第三方扩展需自行判断是否信任。</p>
+    </section>
+  </div>
+  <div class="step-actions"><button class="text" id="prev">上一步</button><span id="step" aria-live="polite"></span><button class="btn primary" id="next">下一步</button></div>
+</dialog>
+<dialog id="details" aria-labelledby="detail-title">
+  <div class="dialog-head"><h2 id="detail-title"></h2><button class="square" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div id="detail-body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const packages = {{packages}};
+{{site.js}}
+</script>
+</body>
+</html>

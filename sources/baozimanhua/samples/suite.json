@@ -146,6 +146,32 @@
           ]
         }
       ]
+    },
+    {
+      "source": "baozimanhua",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/api/bzmhq/amp_comic_list?type=mouxian&region=jp&state=pub&filter=*&page=2&limit=36&language=tw&__amp_source_origin=https%3A%2F%2Ftw.webmota.com",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"next\":null,\"items\":[{\"comic_id\":\"island\",\"name\":\"小岛探险\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": { "cursor": "2", "filters": { "type": "mouxian", "region": "jp", "state": "pub" } },
+          "expect": { "items": [{ "key": "island", "title": "小岛探险" }], "nextCursor": null }
+        },
+        {
+          "method": "search",
+          "input": { "query": "" },
+          "expect": { "items": [], "nextCursor": null }
+        }
+      ]
     }
   ]
 }

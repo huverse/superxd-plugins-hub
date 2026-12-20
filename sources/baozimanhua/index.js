@@ -47,6 +47,16 @@ const readerHostOf = prefs =>
 const coverHostOf = prefs =>
   prefs && COVER_HOSTS.includes(prefs.coverHost) ? prefs.coverHost : COVER_HOSTS[0];
 
+const resolveLink = (input, state) => {
+  const url = input.url;
+  if (typeof url !== 'string' || url.length > 4096) return done(null);
+  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
+  if (!match || !SITE_HOSTS.includes(match[1].toLowerCase())) return done(null);
+  const mangaKey = match[2];
+  if (!SAFE_KEY.test(mangaKey) || mangaKey === '.' || mangaKey === '..') return done(null);
+  return done({ mangaKey });
+};
+
 const hostOf = url => {
   const m = /^https:\/\/([^\/:?#]+)/i.exec(url);
   return m ? m[1].toLowerCase() : '';
@@ -352,4 +362,5 @@ defineMangaSource({
   details,
   chapters,
   pages,
+  resolveLink,
 });

@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books?sort=popular&status=ongoing",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"books\":[{\"id\":\"b1\",\"name\":\"星港来信\"},{\"id\":\"b1\",\"name\":\"星港来信\"}],\"next\":\"p2\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books?sort=popular&status=ongoing&cursor=p2",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"books\":[{\"id\":\"b2\",\"name\":\"夜航日记\"}],\"next\":\"p2\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books?sort=latest",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"books\":[{\"id\":\"b2\",\"name\":\"夜航日记\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books?q=%E6%98%9F%E6%B8%AF",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"books\":[{\"id\":\"b1\",\"name\":\"星港来信\"}],\"next\":null}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "filters",
+          "expect": [
+            { "id": "status", "type": "select", "options": ["all", "ongoing", "completed"] }
+          ]
+        },
+        {
+          "method": "popular",
+          "input": { "filters": { "status": "ongoing" } },
+          "expect": {
+            "items": [
+              { "key": "b1", "title": "星港来信", "cover": "https://api.example.com/images/b1-cover.jpg" }
+            ],
+            "nextCursor": "p2"
+          }
+        },
+        {
+          "method": "popular",
+          "input": { "filters": { "status": "ongoing" }, "cursor": "p2" },
+          "expect": {
+            "items": [
+              { "key": "b2", "title": "夜航日记", "cover": "https://api.example.com/images/b2-cover.jpg" }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              { "key": "b2", "title": "夜航日记", "cover": "https://api.example.com/images/b2-cover.jpg" }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": { "query": "星港" },
+          "expect": {
+            "items": [
+              { "key": "b1", "title": "星港来信", "cover": "https://api.example.com/images/b1-cover.jpg" }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": { "query": "  " },
+          "expect": { "items": [], "nextCursor": null }
+        }
+      ]
+    },
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"id\":\"b1\",\"name\":\"星港来信\",\"summary\":\"一封寄往月球的信。\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1/chapters",
+          "headers": { "accept": "application/json" },
+          "response": {
+            "status": 200,
+            "body": "{\"chapters\":[{\"id\":\"c1\",\"name\":\"第 1 话\",\"group\":\"正篇\"},{\"id\":\"s1\",\"name\":\"月球邮局\",\"group\":\"番外\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1/chapters/c1",
+          "headers": { "accept": "application/json" },
+          "response": { "status": 200, "body": "{\"images\":[\"p1\",\"p2\",\"p1\"]}" }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1/chapters/s1",
+          "headers": { "accept": "application/json" },
+          "response": { "status": 200, "body": "{\"images\":[\"p3\"]}" }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": { "mangaKey": "b1" },
+          "expect": {
+            "key": "b1",
+            "title": "星港来信",
+            "cover": "https://api.example.com/images/b1-cover.jpg",
+            "description": "一封寄往月球的信。"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": { "mangaKey": "b1" },
+          "expect": [
+            { "key": "c1", "title": "第 1 话", "scanlator": "正篇" },
+            { "key": "s1", "title": "月球邮局", "scanlator": "番外" }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "b1", "chapterKey": "c1" },
+          "expect": [
+            {
+              "url": "https://api.example.com/images/p1",
+              "headers": { "Referer": "https://api.example.com/books/b1", "webp": "0" }
+            },
+            {
+              "url": "https://api.example.com/images/p2",
+              "headers": { "Referer": "https://api.example.com/books/b1", "webp": "0" }
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "b1", "chapterKey": "s1", "preferences": { "format": "webp" } },
+          "expect": [
+            {
+              "url": "https://api.example.com/images/p3",
+              "headers": { "Referer": "https://api.example.com/books/b1", "webp": "1" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "main",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1",
+          "response": { "status": 200, "body": "{\"id\":\"b2\",\"name\":\"夜航日记\",\"summary\":\"航海日志。\"}" }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.example.com/books/b1/chapters/c1",
+          "response": { "status": 200, "body": "{\"images\":[\"../private\"]}" }
+        }
+      ],
+      "calls": [
+        { "method": "details", "input": { "mangaKey": "b1" }, "failure": "corrupt" },
+        { "method": "pages", "input": { "mangaKey": "b1", "chapterKey": "c1" }, "failure": "corrupt" }
+      ]
+    }
+  ]
+}

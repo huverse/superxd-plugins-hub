@@ -1,7 +1,7 @@
 {
   "id": "community.zh.copymanga",
   "name": "拷贝漫画",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -48,6 +48,36 @@
       "purpose": "metadata"
     },
     {
+      "origin": "https://www.2025copy.com",
+      "pathPrefix": "/comic",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://mangacopy.com",
+      "pathPrefix": "/comic",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.mangacopy.com",
+      "pathPrefix": "/comic",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://copy20.com",
+      "pathPrefix": "/comic",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.copy20.com",
+      "pathPrefix": "/comic",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
       "origin": "https://mangafunb.fun",
       "pathPrefix": "/",
       "methods": ["GET"],
@@ -86,35 +116,60 @@
       "name": "拷贝漫画",
       "language": "zh",
       "rating": "teen",
-      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages"],
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
       "preferences": [
         {
           "id": "apiHost",
           "label": "API 线路",
           "type": "choice",
           "defaultValue": "api.copy4000.com",
-          "options": ["api.copy4000.com", "api.copy5000.com", "api.copy3000.com", "api.2026copy.com", "api.mangacopy.com"]
+          "options": ["api.copy4000.com", "api.copy5000.com", "api.copy3000.com", "api.2026copy.com", "api.mangacopy.com"],
+          "optionLabels": {
+            "api.copy4000.com": "主线路 copy4000",
+            "api.copy5000.com": "备用线路 copy5000",
+            "api.copy3000.com": "备用线路 copy3000",
+            "api.2026copy.com": "备用线路 2026copy",
+            "api.mangacopy.com": "备用线路 mangacopy"
+          },
+          "hint": "书目或章节加载失败时，可尝试其他线路。"
         },
         {
           "id": "resolution",
           "label": "图片分辨率",
           "type": "choice",
           "defaultValue": "1500",
-          "options": ["1500", "1200", "800"]
+          "options": ["1500", "1200", "800"],
+          "optionLabels": {
+            "1500": "高清 1500px",
+            "1200": "标准 1200px",
+            "800": "省流 800px"
+          },
+          "hint": "同时影响封面和正文图片的清晰度。"
         },
         {
           "id": "region",
           "label": "图床线路（0 大陆 / 1 海外）",
           "type": "choice",
           "defaultValue": "0",
-          "options": ["0", "1"]
+          "options": ["0", "1"],
+          "optionLabels": {
+            "0": "大陆加速线路",
+            "1": "海外线路"
+          }
         },
         {
           "id": "platform",
           "label": "平台标识",
           "type": "choice",
           "defaultValue": "1",
-          "options": ["1", "2", "3", "4", "5"]
+          "options": ["1", "2", "3", "4", "5"],
+          "optionLabels": {
+            "1": "线路 1（默认）",
+            "2": "线路 2",
+            "3": "线路 3",
+            "4": "线路 4",
+            "5": "线路 5"
+          }
         }
       ],
       "filters": [
@@ -122,25 +177,70 @@
           "id": "ordering",
           "label": "排序",
           "type": "sort",
-          "options": ["-popular", "-datetime_updated", "popular", "datetime_updated"]
+          "options": ["-popular", "-datetime_updated", "popular", "datetime_updated"],
+          "optionLabels": {
+            "-popular": "热门降序",
+            "-datetime_updated": "最新更新",
+            "popular": "热门升序",
+            "datetime_updated": "最早更新"
+          }
         },
         {
           "id": "top",
           "label": "地区",
           "type": "select",
-          "options": ["all", "japan", "korea", "west"]
+          "options": ["all", "japan", "korea", "west"],
+          "optionLabels": {
+            "all": "全部地区",
+            "japan": "日漫",
+            "korea": "韩漫",
+            "west": "欧美"
+          }
         },
         {
           "id": "theme",
           "label": "题材",
           "type": "select",
-          "options": ["all", "aiqing", "huanle", "maoxian", "qihuan", "baihe", "xiaoyuan", "kehuan", "dongfang", "danmei", "shenghuo", "gedou", "qingsong", "zhongsheng", "shenmo", "mofa", "xuanyi", "gaoxiao", "rexue", "zhichang", "zhentan", "lishi", "zhanzheng", "yishijie"]
+          "options": ["all", "aiqing", "huanle", "maoxian", "qihuan", "baihe", "xiaoyuan", "kehuan", "dongfang", "danmei", "shenghuo", "gedou", "qingsong", "zhongsheng", "shenmo", "mofa", "xuanyi", "gaoxiao", "rexue", "zhichang", "zhentan", "lishi", "zhanzheng", "yishijie"],
+          "optionLabels": {
+            "all": "全部题材",
+            "aiqing": "爱情",
+            "huanle": "欢乐",
+            "maoxian": "冒险",
+            "qihuan": "奇幻",
+            "baihe": "百合",
+            "xiaoyuan": "校园",
+            "kehuan": "科幻",
+            "dongfang": "东方",
+            "danmei": "耽美",
+            "shenghuo": "生活",
+            "gedou": "格斗",
+            "qingsong": "轻松",
+            "zhongsheng": "重生",
+            "shenmo": "神魔",
+            "mofa": "魔法",
+            "xuanyi": "悬疑",
+            "gaoxiao": "搞笑",
+            "rexue": "热血",
+            "zhichang": "职场",
+            "zhentan": "侦探",
+            "lishi": "历史",
+            "zhanzheng": "战争",
+            "yishijie": "异世界"
+          }
         },
         {
           "id": "q_type",
           "label": "搜索范围",
           "type": "select",
-          "options": ["all", "name", "author", "local"]
+          "options": ["all", "name", "author", "local"],
+          "optionLabels": {
+            "all": "全部",
+            "name": "按书名",
+            "author": "按作者",
+            "local": "按译名"
+          },
+          "hint": "输入关键词搜索时生效。"
         }
       ]
     }

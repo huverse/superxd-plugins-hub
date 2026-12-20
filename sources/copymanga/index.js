@@ -1,8 +1,12 @@
 const PAGE_SIZE = 21;
 const CHAPTER_LIMIT = 100;
 const MAX_CHAPTER_PAGES = 19;
-const MAX_CONT_BYTES = 54000;
+const MAX_CONT_BYTES = 54 * 1024;
 const ALLOWED_HOSTS = ['api.copy4000.com', 'api.copy5000.com', 'api.copy3000.com', 'api.2026copy.com', 'api.mangacopy.com'];
+const ALLOWED_LINK_HOSTS = ALLOWED_HOSTS.concat([
+  '2025copy.com', 'www.2025copy.com', 'mangacopy.com', 'www.mangacopy.com',
+  'copy20.com', 'www.copy20.com',
+]);
 const IMAGE_SUFFIXES = ['.mangafunb.fun', '.mangafuna.xyz', '.mangafunc.fun', '.mangafund.fun'];
 const IMAGE_HOSTS = ['mangafunb.fun', 'mangafuna.xyz', 'mangafunc.fun', 'mangafund.fun'];
 const SAFE_KEY = /^[a-zA-Z0-9_:.~-]{1,512}$/;
@@ -61,6 +65,13 @@ const isAllowedImage = url => {
 const applyResolution = (url, res) => {
   if (!isAllowedImage(url)) return null;
   return url.replace(/\d+(?=x\.(?:jpg|webp)$)/i, res);
+};
+
+const fitsContinuation = state => {
+  const json = JSON.stringify(state);
+  // 每个 UTF-16 单元最多占三个 UTF-8 字节，小状态无需跨宿主编码。
+  if (json.length * 3 <= MAX_CONT_BYTES) return true;
+  return json.length <= MAX_CONT_BYTES && __hexEncode(json).length <= 2 * MAX_CONT_BYTES;
 };
 
 const parseOffset = cursor => {
@@ -146,7 +157,7 @@ const browseList = isLatest => (input, state) => {
   const items = list.map(row => mapSummary(row, res)).filter(Boolean);
   const total = typeof env.results.total === 'number' ? env.results.total : 0;
   const nextOffset = state.offset + PAGE_SIZE;
-  const nextCursor = list.length > 0 && nextOffset <= total ? String(nextOffset) : null;
+  const nextCursor = list.length > 0 && nextOffset < total ? String(nextOffset) : null;
   return done({ items, nextCursor });
 };
 
@@ -266,7 +277,8 @@ const chapters = (input, state) => {
     const [gPath] = queue[0];
     const uri = apiBase(prefs) + '/comic/' + __urlEncode(key) + '/group/' + __urlEncode(gPath) +
       '/chapters?limit=' + CHAPTER_LIMIT + '&offset=0&_update=true';
-    return httpGet(uri, prefs, { step: 'page', key, queue, idx: 0, calls: 1, rows: [] });
+    const nextState = { step: 'page', key, queue, idx: 0, calls: 1, rows: [] };
+    return fitsContinuation(nextState) ? httpGet(uri, prefs, nextState) : fail('corrupt');
   }
 
   const list = Array.isArray(env.results.list) ? env.results.list : [];
@@ -298,7 +310,7 @@ const chapters = (input, state) => {
   }
 
   const nextState = { step: 'page', key, queue, idx: nextIdx, calls: state.calls + 1, rows };
-  if (JSON.stringify(nextState).length > MAX_CONT_BYTES) {
+  if (!fitsContinuation(nextState)) {
     return finalize(rows);
   }
 
@@ -337,6 +349,16 @@ const pages = (input, state) => {
   return urls.length > 0 ? done(urls) : fail('corrupt');
 };
 
+const resolveLink = (input, state) => {
+  const url = input.url;
+  if (typeof url !== 'string' || url.length > 4096) return done(null);
+  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
+  if (!match || !ALLOWED_LINK_HOSTS.includes(match[1].toLowerCase())) return done(null);
+  const mangaKey = match[2];
+  if (!SAFE_KEY.test(mangaKey) || mangaKey === '.' || mangaKey === '..') return done(null);
+  return done({ mangaKey });
+};
+
 const filters = () => done([
   { id: 'ordering', type: 'sort', options: ['-popular', '-datetime_updated', 'popular', 'datetime_updated'] },
   { id: 'top', type: 'select', options: ['all', 'japan', 'korea', 'west'] },
@@ -352,4 +374,5 @@ defineMangaSource({
   details,
   chapters,
   pages,
+  resolveLink,
 });

@@ -1,0 +1,23 @@
+{
+  "id": "com.example.html",
+  "name": "纸上潮汐 · HTML 示例",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {"origin": "https://books.example.com", "pathPrefix": "/shelf", "methods": ["GET"], "purpose": "metadata"},
+    {"origin": "https://books.example.com", "pathPrefix": "/book", "methods": ["GET"], "purpose": "metadata"},
+    {"origin": "https://books.example.com", "pathPrefix": "/images", "methods": ["GET"], "purpose": "image"}
+  ],
+  "pacing": {"requests": 4, "windowMs": 1000},
+  "sources": [
+    {
+      "stableId": "main",
+      "name": "纸上潮汐",
+      "language": "zh",
+      "rating": "everyone",
+      "capabilities": ["popular", "latest", "search", "details", "chapters", "pages", "resolveLink"]
+    }
+  ]
+}

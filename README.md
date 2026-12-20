@@ -1,30 +1,112 @@
-# SuperXD 第三方中文漫画扩展仓库（独立外部仓库）
+# SuperXD 第三方中文漫画扩展仓库
 
-本仓库独立于 SuperXD 主仓，使用 SuperXD 第三方 Ed25519 签名目录格式（`SXD1-mangaplugin`）分发跨端 `.sxdmanga` 扩展包（Android / iOS / HarmonyOS 通用）。
+本仓库是独立的外部扩展仓库。它使用 SuperXD 第三方 Ed25519 签名目录格式分发 `.sxdmanga`，同一扩展可用于 Android、iOS 和 HarmonyOS。仓库不属于 SuperXD 主仓，也不包含签名私钥。
 
-## 当前包含扩展（均已通过 QuickJS 沙箱离线回放 + 真机实网验收）
-- `community.zh.copymanga`（**拷贝漫画**）：支持热门、最新、搜索、多维度筛选（地区/题材/排序/搜索类型）、多线路切换（5 条 API 线路）、分辨率切换（1500/1200/800）、分组章节（默认/单行本/番外映射至 `scanlator`）、`words` 页序重排与远端高清封面。
-- `community.zh.baozimanhua`（**包子漫画**）：支持热门（含题材/地区/状态筛选）、最新、搜索、详情、完整章节列表、高清整话看图与无 403 封面图床自动切换（多线路主站/章节解析/图床可选）。
+## 图源源码 1.1.0
 
-## 一键构建与签发
-私钥默认存放在仓库外的 `~/.local/share/superxd-manga-repo/repo.pem`（**切勿提交私钥到 Git**）：
+两个正式图源保持 `apiVersion: 1`，所有选项都有中文标签。拷贝漫画新增五条网页域名的 `/comic` 访问声明，升级时需确认权限。链接解析本身只做本地匹配。
 
-```bash
-chmod +x scripts/build.sh
-# 首次签发（或更换域名时传 MANGA_BASE_URL + MANGA_FIRST=1）
-MANGA_BASE_URL="https://<你的域名或Pages地址>" MANGA_FIRST=1 bash scripts/build.sh
+- `community.zh.copymanga`，拷贝漫画
+  - 支持热门、最新、搜索、地区、题材、排序和搜索类型
+  - 支持五条 API 线路、三档分辨率、分组章节和 `resolveLink`
+- `community.zh.baozimanhua`，包子漫画
+  - 支持热门、最新、搜索、题材、地区、连载状态、详情、分组章节和整话阅读
+  - 支持主站、章节解析和封面图床切换，以及 `resolveLink`
+- 嬉皮漫画未收录
+  - 移动页面可以打开，但图片列表依赖高度混淆的阅读器脚本，无法确认无登录整话阅读链路
+
+可下载版本以 `dist/catalog.json` 为准。离线样本验证解析行为，实网可用性需单独检查。
+
+## 仓库目录
+
+- `sources/` 维护可签发的中文图源
+- `examples/rest-demo/` 提供合成 JSON API 起步模板
+- `examples/html-demo/` 提供合成 HTML 抓取起步模板
+- `skills/superxd-manga-source/SKILL.md` 是面向 Codex、Claude、Cursor 和 Antigravity 的 AI 编写技能
+- `scripts/check_structure.py` 检查文件、清单、安全和 changelog 结构
+- `scripts/build_portal.py` 生成单文件液态玻璃门户
+- `scripts/build.sh` 执行检查、离线回放、打包、签发、验签和门户生成
+- `.github/workflows/pr-check.yml` 在 Pull Request 中运行结构、单元和语法检查
+- `.github/workflows/pages.yml` 将 `dist/` 发布到 GitHub Pages
+
+## 编写或修改图源
+
+1. 先阅读 `AGENTS.md` 和 `skills/superxd-manga-source/SKILL.md`。
+2. 只在 `sources/<name>/` 修改 `manifest.json`、`index.js`、`LICENSE`、`changelog.md` 和 `samples/suite.json`。
+3. 保持 `.sxdmanga` 的根目录只含三个非空文件。`samples/` 仅用于离线回放，不会进入包。
+4. 给每个 `options` 填完整的中文 `optionLabels`。网络权限只声明实际需要的 HTTPS origin、路径、方法和请求头。
+5. 以稳定书键实现 `details`、`chapters`、`pages`。有可靠作品网址时再实现严格白名单的 `resolveLink`。
+6. 在 changelog 中保留独立的 `> Info` 和 `> Update` 段落。摘要不超过 160 字符，更新内容不超过 1200 字符。
+
+## 本地检查与离线回放
+
+在仓库根目录运行结构检查。它只使用 Python 标准库，不访问网络。
+
+```sh
+python3 scripts/check_structure.py
+python3 -m unittest discover -s tests
+node --check sources/copymanga/index.js
+node --check sources/baozimanhua/index.js
+node --check examples/rest-demo/index.js
+node --check examples/html-demo/index.js
+python3 scripts/build_portal.py
+node --test tests/*.test.mjs
 ```
 
-构建产物全部生成在 `dist/`：
-- `dist/catalog.json`：Ed25519 签名扩展目录
-- `dist/plugins/<sha256>.sxdmanga`：确定性扩展包
-- `dist/index.html`：带「一键添加到 SuperXD（`superxd-manga://add-repo?...`）」按钮与 SHA-256 指纹的静态主页
+`resolveLink` 是 Engine v2 新增入口，旧版 `manga_runner.dart --op` 不列出它。`tests/links.test.mjs` 在 Node 内存环境中验证四个目录的作品链接与拒绝用例。`tests/portal.test.mjs` 使用公钥复验已有签名、指纹和门户脚本。
 
-## 部署到静态 HTTPS（任选其一）
-- **GitHub Pages**：将 `dist/` 发布到任意独立仓库的 `gh-pages` 分支或 `docs/`，开启 HTTPS 即可；
-- **Cloudflare Pages / Netlify / Vercel / 个人 HTTPS 服务器**：直接托管 `dist/` 目录，无需后端。
+在仓库根目录，先将 `SUPERXD_DIR` 指向已准备好依赖的 SDK 工具目录，再运行 QuickJS 回放。
 
-## 在 SuperXD 内添加
-1. 浏览器打开你部署好的 `index.html`，点击 **「一键添加到 SuperXD」**（或在「漫画 › 浏览 › 扩展 › 添加签名仓库」粘贴 `https://<你的地址>/catalog.json`）；
-2. 核对弹窗显示的 **Ed25519 公钥指纹（SHA-256）**，点击「信任并添加」；
-3. 在「可安装」列表中点击 **拷贝漫画 / 包子漫画 → 安装 → 启用**，即可搜书、看封面、筛选章节并阅读！
+```sh
+REPO="$PWD"
+for src in "$REPO"/examples/* "$REPO"/sources/*; do
+  (cd "$SUPERXD_DIR" && dart run tool/manga_runner.dart "$src") || exit 1
+done
+```
+
+`samples/suite.json` 使用确定性合成数据，默认不访问示例域名。只有明确使用 `--live` 才连接已获授权的真实服务。
+
+## 构建、签发与门户
+
+构建前先确认维护者已经在仓库外准备好 Ed25519 私钥。私钥路径可通过 `MANGA_SIGNING_KEY` 指定。私钥、临时密钥和凭据不能进入仓库。
+
+维护者续签时沿用原公钥和 `MANGA_KEY_ID`，检查 `catalog_config.json` 中的目录版本递增，并把 `publishedAt` 更新为签发时的 UTC 时间。只有首次创建独立仓库时才设置 `MANGA_FIRST=1`。发布域名可通过 `MANGA_BASE_URL` 覆盖。
+
+```sh
+bash scripts/build.sh
+```
+
+构建脚本会按顺序执行以下动作。
+
+1. 运行 `scripts/check_structure.py`
+2. 回放所有图源和合成示例
+3. 打包 `.sxdmanga` 并生成同名 `.meta.json`
+4. 使用 `tool/manga_catalog.dart --third-party` 签发 `dist/catalog.json`
+5. 复验第三方 Ed25519 签名
+6. 运行 `scripts/build_portal.py` 生成 `dist/index.html`
+
+使用支持同名 `.meta.json` 的 Engine v2 目录工具，才能将摘要和更新说明签入目录。检查结果、实网结果和签发结果要分别记录，不能用其中一项替代另外两项。
+
+## 门户功能
+
+运行 `python3 scripts/build_portal.py` 即可用现有目录生成 `dist/index.html` 并在浏览器中预览。生成器核对本地包的大小和 SHA-256，权限来自对应包内清单。该步骤不签发目录，也不代替验签。
+
+- 亮色与暗色主题自动记忆，插画和交互全部内联
+- 一键添加到 SuperXD 的 `superxd-manga://add-repo` 链接
+- 八组 SHA-256 Ed25519 公钥指纹和一键复制
+- 按名称、ID、语言、分级和 SHA-256 即时搜索
+- 版本、大小和名称排序
+- 扩展详情、changelog、网络域名、路径、方法、请求头、完整摘要和下载入口
+- Android、iOS、HarmonyOS 安装步骤和指纹核对说明
+- 目录结构、清单权限、列表搜索、详情章节和离线签发五步开发教程
+- 新增图源、修复图源、增强功能、反爬与过盾、离线与实网测试、提交 PR 六类 AI 提示词
+
+在仓库的 Pages 设置中选择 GitHub Actions 后，推送到 main 的 dist 变动会触发部署，工作流也可手动运行。门户是零 CDN 的单文件静态页面。发布前应通过 HTTPS 托管整个 `dist/`，并从独立可信渠道公布完整指纹。
+
+## 安全边界
+
+- 只在本仓库工作，不把源码或构建产物写入 SuperXD 主仓或其他 worktree
+- 不提交 `*.pem`、`*.key`、访问令牌、Cookie、授权头或临时凭据
+- 不为登录、验证码、Cloudflare 或图片混淆实现规避逻辑
+- 不将无可靠图片链路的图源加入发布目录
+- 发布第三方目录前独立核对 URL、包 SHA-256、签名类型、公钥指纹和网络权限

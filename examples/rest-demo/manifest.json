@@ -1,0 +1,53 @@
+{
+  "id": "com.example.rest_demo",
+  "name": "星港书库（REST 离线示例）",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://api.example.com",
+      "pathPrefix": "/books",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://api.example.com",
+      "pathPrefix": "/images/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "allowedHeaders": ["webp"]
+    }
+  ],
+  "pacing": { "requests": 4, "windowMs": 1000 },
+  "sources": [
+    {
+      "stableId": "main",
+      "name": "星港书库",
+      "language": "zh",
+      "rating": "everyone",
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
+      "filters": [
+        {
+          "id": "status",
+          "label": "连载状态",
+          "type": "select",
+          "options": ["all", "ongoing", "completed"],
+          "optionLabels": { "all": "全部状态", "ongoing": "连载中", "completed": "已完结" }
+        }
+      ],
+      "preferences": [
+        {
+          "id": "format",
+          "label": "内页图片格式",
+          "type": "choice",
+          "options": ["original", "webp"],
+          "optionLabels": { "original": "原图", "webp": "省流 WebP" },
+          "defaultValue": "original",
+          "hint": "只影响漫画内页，封面始终使用原图。"
+        }
+      ]
+    }
+  ]
+}

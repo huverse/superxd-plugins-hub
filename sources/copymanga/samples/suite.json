@@ -154,6 +154,57 @@
           ]
         }
       ]
+    },
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comics?limit=21&offset=21&ordering=-datetime_updated&_update=true",
+          "headers": {"accept": "application/json"},
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":42,\"list\":[{\"name\":\"末页新作\",\"path_word\":\"last-book\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "input": {"cursor": "21"},
+          "expect": {"items": [{"key": "last-book", "title": "末页新作"}], "nextCursor": null}
+        },
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "ordering",
+              "type": "sort",
+              "options": ["-popular", "-datetime_updated", "popular", "datetime_updated"]
+            },
+            {
+              "id": "top",
+              "type": "select",
+              "options": ["all", "japan", "korea", "west"]
+            },
+            {
+              "id": "theme",
+              "type": "select",
+              "options": ["all", "aiqing", "huanle", "maoxian", "qihuan", "baihe", "xiaoyuan", "kehuan", "dongfang", "danmei", "shenghuo", "gedou", "qingsong", "zhongsheng", "shenmo", "mofa", "xuanyi", "gaoxiao", "rexue", "zhichang", "zhentan", "lishi", "zhanzheng", "yishijie"]
+            },
+            {
+              "id": "q_type",
+              "type": "select",
+              "options": ["all", "name", "author", "local"]
+            }
+          ]
+        },
+        {
+          "method": "search",
+          "input": {"query": ""},
+          "expect": {"items": [], "nextCursor": null}
+        }
+      ]
     }
   ]
 }
