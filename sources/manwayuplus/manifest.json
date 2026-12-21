@@ -1,0 +1,309 @@
+{
+  "id": "community.zh.manwayuplus",
+  "name": "漫蛙2Plus",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 20001,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.manwacx.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.manwacx.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaan.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaan.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaye.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaye.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manware.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manware.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaqi.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwaqi.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwana.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwana.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwauu.cc",
+      "pathPrefix": "/api/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwauu.cc",
+      "pathPrefix": "/api/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.manwacx.cc",
+      "pathPrefix": "/api/cate",
+      "methods": ["POST"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.manwacx.cc",
+      "pathPrefix": "/static/assets/js/base.js",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://manwari.cc",
+      "pathPrefix": "/comic/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://tu.mwzu.cc",
+      "pathPrefix": "/en_images/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://tu.mhttu.cc",
+      "pathPrefix": "/en_images/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://fm.mwtt.cc",
+      "pathPrefix": "/en_images/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://svip.mwtt.cc",
+      "pathPrefix": "/en_images/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://mg.mwre.cc",
+      "pathPrefix": "/en_images/",
+      "methods": ["GET"],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "manwayuplus",
+      "name": "漫蛙2Plus",
+      "language": "zh",
+      "rating": "adults",
+      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
+      "preferences": [
+        {
+          "id": "apiHost",
+          "label": "API 线路",
+          "type": "choice",
+          "options": ["www.manwacx.cc", "manwaan.cc", "manwaye.cc", "manware.cc", "manwaqi.cc", "manwana.cc"],
+          "optionLabels": {
+            "www.manwacx.cc": "线路一（现行主站）",
+            "manwaan.cc": "线路二",
+            "manwaye.cc": "线路三",
+            "manware.cc": "线路四",
+            "manwaqi.cc": "线路五",
+            "manwana.cc": "线路六"
+          },
+          "defaultValue": "www.manwacx.cc",
+          "hint": "用于搜索、作品和章节。旧线路可能跳转，分类和图片配置直连现行主站。"
+        },
+        {
+          "id": "imageHost",
+          "label": "正文图床",
+          "type": "choice",
+          "options": ["tu.mwzu.cc", "tu.mhttu.cc", "fm.mwtt.cc", "svip.mwtt.cc", "mg.mwre.cc"],
+          "optionLabels": {
+            "tu.mwzu.cc": "高速源",
+            "tu.mhttu.cc": "站点原图",
+            "fm.mwtt.cc": "备用源一",
+            "svip.mwtt.cc": "稳定源",
+            "mg.mwre.cc": "备用源二"
+          },
+          "defaultValue": "tu.mwzu.cc",
+          "hint": "重新打开章节后生效。稳定源或备用源二超时时，可切回高速源或站点原图。"
+        },
+        {
+          "id": "chineseVariant",
+          "label": "简繁转换",
+          "type": "choice",
+          "options": ["simplified", "traditional"],
+          "optionLabels": {
+            "simplified": "简体中文",
+            "traditional": "繁體中文"
+          },
+          "defaultValue": "simplified",
+          "hint": "转换书目与章节文字，保留原始搜索词和漫画图片。"
+        },
+        {
+          "id": "aesKey",
+          "label": "图片解密参数",
+          "type": "text",
+          "defaultValue": "",
+          "hint": "留空自动获取站点公开的 AES 密钥。手动值会作为普通偏好保存在本机，请勿填写私人密钥。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "level",
+          "label": "等级",
+          "type": "select",
+          "options": ["0", "1", "2"],
+          "optionLabels": {
+            "0": "全部等级",
+            "1": "普通",
+            "2": "VIP 无码"
+          },
+          "hint": "仅筛选分类列表中的作品等级，不改变阅读权限。"
+        },
+        {
+          "id": "typeId",
+          "label": "类型",
+          "type": "select",
+          "options": ["0", "1", "2", "3", "5", "4"],
+          "optionLabels": {
+            "0": "全部类型",
+            "1": "一般向",
+            "2": "BL 向",
+            "3": "TL 向",
+            "4": "禁漫",
+            "5": "GL 向"
+          },
+          "hint": "在热门和最新中选择作品类型。"
+        },
+        {
+          "id": "theme",
+          "label": "题材",
+          "type": "select",
+          "optionLabels": {
+            "all": "全部题材",
+            "hotblooded": "热血",
+            "xuanhuan": "玄幻",
+            "romance": "恋爱",
+            "adventure": "冒险",
+            "historical": "古风",
+            "urban": "都市",
+            "transmigration": "穿越",
+            "fantasy": "奇幻",
+            "comedy": "搞笑",
+            "shounen": "少男",
+            "action": "战斗",
+            "rebirth": "重生",
+            "counterattack": "逆袭",
+            "hilarious": "爆笑",
+            "youth": "少年",
+            "harem": "后宫",
+            "system": "系统",
+            "bl": "男生恋爱",
+            "manhwa": "韩漫",
+            "fullversion": "完整版",
+            "19plus": "19 岁以上",
+            "taiwanver": "台版"
+          },
+          "hint": "在热门和最新中选择一种题材，关键词搜索不受影响。",
+          "options": ["all", "hotblooded", "xuanhuan", "romance", "adventure", "historical", "urban", "transmigration", "fantasy", "comedy", "shounen", "action", "rebirth", "counterattack", "hilarious", "youth", "harem", "system", "bl", "manhwa", "fullversion", "19plus", "taiwanver"]
+        },
+        {
+          "id": "areaId",
+          "label": "地区",
+          "type": "select",
+          "options": ["0", "2", "3", "4", "5", "6", "1"],
+          "optionLabels": {
+            "0": "全部地区",
+            "1": "未分类",
+            "2": "韩漫",
+            "3": "日漫",
+            "4": "国漫",
+            "5": "台漫",
+            "6": "其他"
+          },
+          "hint": "按站点的地区分类筛选热门和最新。"
+        },
+        {
+          "id": "status",
+          "label": "连载状态",
+          "type": "select",
+          "options": ["-1", "0", "1"],
+          "optionLabels": {
+            "0": "连载中",
+            "1": "已完结",
+            "-1": "全部状态"
+          },
+          "hint": "在热门和最新中筛选连载或完结作品。"
+        },
+        {
+          "id": "sort",
+          "label": "排序",
+          "type": "sort",
+          "options": ["default", "0", "1", "3"],
+          "optionLabels": {
+            "0": "最近更新",
+            "1": "最新上架",
+            "3": "人气最高",
+            "default": "跟随当前列表"
+          },
+          "hint": "热门默认按人气，最新默认按更新时间。关键词搜索沿用站点顺序。"
+        }
+      ]
+    }
+  ]
+}

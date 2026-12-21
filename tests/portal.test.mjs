@@ -131,9 +131,11 @@ const checkDom = async () => {
   expect(!find('#empty').hidden, '漫画空结果');
   click('#reset');
   expect(all('#packages article').length === packages.length, '清空漫画筛选');
-  if (packages.some(item => item.id === 'community.zh.hipmh')) {
-    const logo = find('#packages [data-id="community.zh.hipmh"] .logo use');
-    expect(logo?.getAttribute('href') === '#hipmh' && logo.getBBox().width > 0, '嬉皮漫畫专属图标');
+  for (const [id, symbol] of [['community.zh.hipmh', 'hipmh'], ['community.zh.manwayuplus', 'frog']]) {
+    const item = packages.find(item => item.id === id);
+    if (!item) continue;
+    const logo = find(`#packages [data-id="${id}"] .logo use`);
+    expect(logo?.getAttribute('href') === '#' + symbol && logo.getBBox().width > 0, item.name + '专属图标');
   }
   checkGuide('', ['AGENTS.md', 'skills/superxd-manga-source/SKILL.md']);
 

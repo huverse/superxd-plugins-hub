@@ -95,6 +95,7 @@
     'community.zh.baozimanhua': 'bun',
     'community.zh.copymanga': 'cat',
     'community.zh.hipmh': 'hipmh',
+    'community.zh.manwayuplus': 'frog',
   };
   const row = item => {
     const logo = packageLogos[item.id] || 'brand';

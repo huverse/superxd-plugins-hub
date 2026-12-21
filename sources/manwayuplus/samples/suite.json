@@ -1,0 +1,1165 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "name": "热门去重、按原始页码翻页、整页末尾及切换筛选",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"title\":\" <b>銀河</b> \",\"url\":\"/comic/42\",\"pic\":\"https://tu.mhttu.cc/en_images/202601/cover/demo.jpg\",\"intro\":\"飛船與星光\",\"tags\":\"宇宙,冒險,宇宙\",\"status\":0,\"author\":\"雲\"},{\"url\":\"/comic/42\",\"title\":\"重複\"}],\"total\":72}}"
+          },
+          "body": "{\"page\":{\"page\":1,\"pageSize\":36},\"category\":\"comic\",\"sort\":3,\"comic\":{\"status\":-1,\"day\":0,\"tag\":\"\",\"level\":0,\"areaId\":0,\"typeId\":0},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"url\":\"/comic/43\",\"title\":\"星光\"}],\"total\":72}}"
+          },
+          "body": "{\"page\":{\"page\":2,\"pageSize\":36},\"category\":\"comic\",\"sort\":3,\"comic\":{\"status\":-1,\"day\":0,\"tag\":\"\",\"level\":0,\"areaId\":0,\"typeId\":0},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {},
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "银河",
+                "author": "云",
+                "description": "飞船与星光",
+                "tags": [
+                  "宇宙",
+                  "冒险"
+                ],
+                "status": "ongoing"
+              }
+            ],
+            "nextCursor": "2.f360c3991a21"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2.f360c3991a21"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "43",
+                "title": "星光"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2.f360c3991a21",
+            "filters": {
+              "theme": "romance"
+            }
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "name": "最近更新与按题材组合筛选",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[],\"total\":0}}"
+          },
+          "body": "{\"page\":{\"page\":1,\"pageSize\":36},\"category\":\"comic\",\"sort\":0,\"comic\":{\"status\":-1,\"day\":0,\"tag\":\"\",\"level\":0,\"areaId\":0,\"typeId\":0},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate/adventure",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"url\":\"/comic/51\",\"title\":\"冒险\",\"status\":1}],\"total\":1}}"
+          },
+          "body": "{\"page\":{\"page\":1,\"pageSize\":36},\"category\":\"comic\",\"sort\":1,\"comic\":{\"status\":1,\"day\":0,\"tag\":\"\",\"level\":1,\"areaId\":4,\"typeId\":1},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "input": {},
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "level": "1",
+              "typeId": "1",
+              "theme": "adventure",
+              "areaId": "4",
+              "status": "1",
+              "sort": "1"
+            },
+            "preferences": {
+              "apiHost": "manwaan.cc",
+              "chineseVariant": "traditional"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "51",
+                "title": "冒險",
+                "status": "completed"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "关键词只编码一次，跟随已授权的两次跳转，空白不发请求",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://manwaan.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7",
+          "response": {
+            "status": 301,
+            "headers": {
+              "location": "https://manwauu.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://manwauu.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7",
+          "response": {
+            "status": 301,
+            "headers": {
+              "location": "https://www.manwacx.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":42,\"title\":\"銀河\",\"description\":\"飛船\",\"cover\":\"https://tu.mhttu.cc/en_images/202601/cover/demo.jpg\"}],\"total\":21}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/search?type=mh&page=2&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[],\"total\":0}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "  星 + 海 ",
+            "preferences": {
+              "apiHost": "manwaan.cc"
+            },
+            "filters": {
+              "theme": "adventure"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "银河",
+                "description": "飞船"
+              }
+            ],
+            "nextCursor": "2.fcfc443f41ae"
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "星 + 海",
+            "cursor": "2.fcfc443f41ae"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "    "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "完整筛选和本地链接解析",
+      "source": "manwayuplus",
+      "requests": [],
+      "calls": [
+        {
+          "method": "filters",
+          "input": {},
+          "expect": [
+            {
+              "id": "level",
+              "label": "等级",
+              "type": "select",
+              "options": [
+                "0",
+                "1",
+                "2"
+              ],
+              "optionLabels": {
+                "0": "全部等级",
+                "1": "普通",
+                "2": "VIP 无码"
+              },
+              "hint": "仅筛选分类列表中的作品等级，不改变阅读权限。"
+            },
+            {
+              "id": "typeId",
+              "label": "类型",
+              "type": "select",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "5",
+                "4"
+              ],
+              "optionLabels": {
+                "0": "全部类型",
+                "1": "一般向",
+                "2": "BL 向",
+                "3": "TL 向",
+                "4": "禁漫",
+                "5": "GL 向"
+              },
+              "hint": "在热门和最新中选择作品类型。"
+            },
+            {
+              "id": "theme",
+              "label": "题材",
+              "type": "select",
+              "optionLabels": {
+                "all": "全部题材",
+                "hotblooded": "热血",
+                "xuanhuan": "玄幻",
+                "romance": "恋爱",
+                "adventure": "冒险",
+                "historical": "古风",
+                "urban": "都市",
+                "transmigration": "穿越",
+                "fantasy": "奇幻",
+                "comedy": "搞笑",
+                "shounen": "少男",
+                "action": "战斗",
+                "rebirth": "重生",
+                "counterattack": "逆袭",
+                "hilarious": "爆笑",
+                "youth": "少年",
+                "harem": "后宫",
+                "system": "系统",
+                "bl": "男生恋爱",
+                "manhwa": "韩漫",
+                "fullversion": "完整版",
+                "19plus": "19 岁以上",
+                "taiwanver": "台版"
+              },
+              "hint": "在热门和最新中选择一种题材，关键词搜索不受影响。",
+              "options": [
+                "all",
+                "hotblooded",
+                "xuanhuan",
+                "romance",
+                "adventure",
+                "historical",
+                "urban",
+                "transmigration",
+                "fantasy",
+                "comedy",
+                "shounen",
+                "action",
+                "rebirth",
+                "counterattack",
+                "hilarious",
+                "youth",
+                "harem",
+                "system",
+                "bl",
+                "manhwa",
+                "fullversion",
+                "19plus",
+                "taiwanver"
+              ]
+            },
+            {
+              "id": "areaId",
+              "label": "地区",
+              "type": "select",
+              "options": [
+                "0",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "1"
+              ],
+              "optionLabels": {
+                "0": "全部地区",
+                "1": "未分类",
+                "2": "韩漫",
+                "3": "日漫",
+                "4": "国漫",
+                "5": "台漫",
+                "6": "其他"
+              },
+              "hint": "按站点的地区分类筛选热门和最新。"
+            },
+            {
+              "id": "status",
+              "label": "连载状态",
+              "type": "select",
+              "options": [
+                "-1",
+                "0",
+                "1"
+              ],
+              "optionLabels": {
+                "0": "连载中",
+                "1": "已完结",
+                "-1": "全部状态"
+              },
+              "hint": "在热门和最新中筛选连载或完结作品。"
+            },
+            {
+              "id": "sort",
+              "label": "排序",
+              "type": "sort",
+              "options": [
+                "default",
+                "0",
+                "1",
+                "3"
+              ],
+              "optionLabels": {
+                "0": "最近更新",
+                "1": "最新上架",
+                "3": "人气最高",
+                "default": "跟随当前列表"
+              },
+              "hint": "热门默认按人气，最新默认按更新时间。关键词搜索沿用站点顺序。"
+            }
+          ]
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwari.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwaan.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwaye.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manware.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwaqi.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwana.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://manwauu.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://www.manwacx.cc/comic/42/?share=1#start"
+          },
+          "expect": {
+            "mangaKey": "42"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://www.manwacx.cc/comic/42/701"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://www.manwacx.cc.example.org/comic/42"
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "name": "独立的书目和章节接口，最新章在前，时间转为毫秒",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"id\":42,\"title\":\"銀河\",\"author\":\"雲\",\"tags\":\"宇宙,冒險\",\"status\":0,\"intro\":\"飛船與星光\",\"cover\":\"https://tu.mhttu.cc/en_images/202601/cover/demo.jpg\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/chapters",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":701,\"title\":\"第一話\",\"comicId\":42,\"sortId\":1,\"editTime\":1700000000},{\"id\":701,\"title\":\"第一話\",\"comicId\":42,\"sortId\":1,\"editTime\":1700000000},{\"id\":702,\"title\":\"番外\",\"comicId\":42,\"sortId\":1.5,\"editTime\":1700000010}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42"
+          },
+          "expect": {
+            "key": "42",
+            "title": "银河",
+            "author": "云",
+            "description": "飞船与星光",
+            "tags": [
+              "宇宙",
+              "冒险"
+            ],
+            "status": "ongoing"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42"
+          },
+          "expect": [
+            {
+              "key": "42:702",
+              "title": "番外",
+              "number": 1.5,
+              "uploadDate": 1700000010000
+            },
+            {
+              "key": "42:701",
+              "title": "第一话",
+              "number": 1,
+              "uploadDate": 1700000000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "拒绝错书、跨书章节、损坏响应及二次使用旧游标",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"id\":43,\"title\":\"月亮\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/chapters",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"id\":701,\"title\":\"第一話\",\"comicId\":43,\"sortId\":1,\"editTime\":1700000000}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"total\":0}}"
+          },
+          "body": "{\"page\":{\"page\":1,\"pageSize\":36},\"category\":\"comic\",\"sort\":3,\"comic\":{\"status\":-1,\"day\":0,\"tag\":\"\",\"level\":0,\"areaId\":0,\"typeId\":0},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "popular",
+          "input": {},
+          "failure": "corrupt"
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "月",
+            "cursor": "2.fcfc443f41ae"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "name": "交互验证和限流",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":401,\"msg\":\"请先登录\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/",
+          "response": {
+            "status": 429,
+            "body": ""
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42"
+          },
+          "failure": "NeedInteraction"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42"
+          },
+          "failure": "rateLimited"
+        }
+      ]
+    },
+    {
+      "name": "按页序合并多批图片，最后提取配置，不执行脚本",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"},{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/10.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":2,\"total\":3,\"page_size\":2}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=2&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/202612/42/0/demo_page.webp\"}],\"pagination\":{\"current_page\":2,\"total_pages\":2,\"total\":3,\"page_size\":2}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = { AES_KEY: '合成样本' }; throw Error('仅供合成测试');"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "expect": [
+            {
+              "url": "https://tu.mwzu.cc/en_images/20261/42/701/2.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            },
+            {
+              "url": "https://tu.mwzu.cc/en_images/20261/42/701/10.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            },
+            {
+              "url": "https://tu.mwzu.cc/en_images/202612/42/0/demo_page.webp",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "旧 API 线路首批跟随两次跳转，续批直连主站，使用站点原图",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://manwaan.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 301,
+            "headers": {
+              "location": "https://manwauu.cc/api/comic/image/701?page=1&page_size=9999"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://manwauu.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 301,
+            "headers": {
+              "location": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":2,\"total\":2,\"page_size\":1}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=2&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/10.jpg\"}],\"pagination\":{\"current_page\":2,\"total_pages\":2,\"total\":2,\"page_size\":1}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = { AES_KEY: \"合成样本\" };"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701",
+            "preferences": {
+              "apiHost": "manwaan.cc",
+              "imageHost": "tu.mhttu.cc"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://tu.mhttu.cc/en_images/20261/42/701/2.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            },
+            {
+              "url": "https://tu.mhttu.cc/en_images/20261/42/701/10.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "改用备用图床和手动公开参数，跳过配置，重复路径保留首次顺序",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"},{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"},{\"url\":\"https://tu.mhttu.cc/en_images/202612/42/0/demo_page.webp\"}],\"pagination\":null}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701",
+            "preferences": {
+              "imageHost": "fm.mwtt.cc",
+              "aesKey": "demo-override"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://fm.mwtt.cc/en_images/20261/42/701/2.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "demo-override",
+                "ivPrefixBytes": 16
+              }
+            },
+            {
+              "url": "https://fm.mwtt.cc/en_images/202612/42/0/demo_page.webp",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "demo-override",
+                "ivPrefixBytes": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "拒绝跨作品章键、越权主机、伪装路径和空图片",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://bad.example.org/en_images/20261/42/701/2.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/202601/99/701/1.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/202601/42/702/1.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/202601/42/701/%2e%2e/1.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "99:701"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "name": "拒绝分页重复、返回数量不符和请求超限",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":2,\"total\":2,\"page_size\":1}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=2&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":2,\"total\":2,\"page_size\":1}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":1,\"total\":2}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":8,\"total\":8}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":\"invalid\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":{\"current_page\":1,\"total_pages\":1,\"total\":2,\"page_size\":1}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":null}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "<h1>請先登入</h1>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "budgetExceeded"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "NeedInteraction"
+        }
+      ]
+    },
+    {
+      "name": "缺少公开图片参数时不使用猜测值",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"images\":[{\"url\":\"https://tu.mhttu.cc/en_images/20261/42/701/2.jpg\"}],\"pagination\":null}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = {};"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "42:701"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "name": "宿主解密合成 PNG，覆盖 UTF-8 短键补零、长键截断和明文透传",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://tu.mwzu.cc/en_images/202601/42/701/0.png",
+          "response": {
+            "status": 200,
+            "bodyBase64": "AAECAwQFBgcICQoLDA0OD0Ihn3BdlpjXYaJ8z94Uj+k0q5hB6+BlFFLJ6jdomSv+IEbEINmhOXA+/N6scZSgVBf/dZhkblnokO4BY/gbzKu+K+YSaCjdHaY9v2g2AJlh"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tu.mwzu.cc/en_images/202601/42/701/1.png",
+          "response": {
+            "status": 200,
+            "bodyBase64": "AQIDBAUGBwgJCgsMDQ4PEDbB4/MOkxtgaxLCpVisD9B9EGE49QohO/Jgphg5WZDTaKInvKf4EXXxrP69eR6OiQcHo5wH2qh5oByi7b9AqTk+Su28NEvEHhY37CTKS64k"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tu.mwzu.cc/en_images/202601/42/701/2.png",
+          "response": {
+            "status": 200,
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGPglggPPc3Css+RWWvpXwAYtQRxIME/+gAAAABJRU5ErkJggg=="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "image",
+          "input": {
+            "url": "https://tu.mwzu.cc/en_images/202601/42/701/0.png",
+            "decrypt": {
+              "algorithm": "aes-cbc",
+              "key": "合成样本",
+              "ivPrefixBytes": 16
+            }
+          },
+          "expect": {
+            "bytes": 79,
+            "sha256": "f571c340aebb2c0d1bbc60ba57b5b0e7c05a015809e1a04971ea6a75115507ee"
+          }
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://tu.mwzu.cc/en_images/202601/42/701/1.png",
+            "decrypt": {
+              "algorithm": "aes-cbc",
+              "key": "星云测试三十二字节截断示例密钥",
+              "ivPrefixBytes": 16
+            }
+          },
+          "expect": {
+            "bytes": 79,
+            "sha256": "f571c340aebb2c0d1bbc60ba57b5b0e7c05a015809e1a04971ea6a75115507ee"
+          }
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://tu.mwzu.cc/en_images/202601/42/701/2.png",
+            "decrypt": {
+              "algorithm": "aes-cbc",
+              "key": "合成样本",
+              "ivPrefixBytes": 16
+            }
+          },
+          "expect": {
+            "bytes": 79,
+            "sha256": "f571c340aebb2c0d1bbc60ba57b5b0e7c05a015809e1a04971ea6a75115507ee"
+          }
+        }
+      ]
+    }
+  ]
+}

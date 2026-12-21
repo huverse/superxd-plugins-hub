@@ -1,8 +1,14 @@
 // 在宿主规范化 URL 前验证脚本入口和清单，兼顾不支持 resolveLink 的旧版 runner。
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+
+const manwaSites = [
+  'manwari.cc', 'manwaan.cc', 'manwaye.cc', 'manware.cc', 'manwaqi.cc', 'manwana.cc',
+  'manwauu.cc', 'www.manwacx.cc',
+];
 
 const cases = [
   ['sources/copymanga', '/comic/', 'demo-book', [
@@ -13,6 +19,7 @@ const cases = [
     'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
   ]],
   ['sources/hipmh', '/works/', 'demo-book', ['m.hipmh.com', 'hipmh.com']],
+  ['sources/manwayuplus', '/comic/', '42', manwaSites],
   ['examples/rest-demo', '/books/', 'b1', ['api.example.com']],
   ['examples/html-demo', '/book/', 'tide', ['books.example.com']],
 ];
@@ -23,6 +30,7 @@ const loadSource = folder => {
   const entry = runInNewContext('let registered; const defineMangaSource = x => { registered = x };\n'
     + read('index.js') + '\nregistered', {
     __urlEncode: encodeURIComponent,
+    __sha256: text => createHash('sha256').update(text).digest('hex'),
     __hexEncode: value => Buffer.from(value).toString('hex'),
   }, { timeout: 1000 });
   return { manifest, source: manifest.sources[0], entry };
@@ -38,7 +46,7 @@ for (const [folder, path, key, sites] of cases) {
       const result = entry.resolveLink({ source: source.stableId, url }, null);
       assert.deepEqual(JSON.parse(JSON.stringify(result)), { type: 'Done', value }, String(url));
     };
-    for (const host of [...sites, ...api]) {
+    for (const host of new Set([...sites, ...api])) {
       const origin = 'https://' + host;
       assert.ok(manifest.network.some(r => r.origin === origin && r.purpose === 'metadata'));
       check(origin + path + key, { mangaKey: key });
@@ -51,9 +59,18 @@ for (const [folder, path, key, sites] of cases) {
         check(origin + path + bad, null);
       }
       if (folder.startsWith('sources/')) {
-        const longest = 'x'.repeat(512);
+        const longest = source.stableId === 'manwayuplus' ? '2147483647' : 'x'.repeat(512);
         check(origin + ':443' + path + longest, { mangaKey: longest });
         check((origin + path + key + '?ref=').padEnd(4097, 'x'), null);
+      }
+      if (source.stableId === 'manwayuplus') {
+        for (const bad of ['0', '01', '-1', '+1', '1.5', '2147483648', '42/1', '42/../1', '%34%32',
+          '42%2F1', '42\n', '42?ref=\u0000']) {
+          check(origin + path + bad, null);
+        }
+        check('https://@' + host + path + key, null);
+        check('https://fake.' + host + path + key, null);
+        check(origin + '/api/comic/' + key + '/', null);
       }
       if (source.stableId === 'hipmh') {
         check(origin + ':443/zh/works/bToxMjM-demo-book/?from=share#read', { mangaKey: 'bToxMjM' });
@@ -69,6 +86,70 @@ for (const [folder, path, key, sites] of cases) {
     for (const other of [null, 1, {}, '普通搜索词']) check(other, null);
   });
 }
+
+test('漫蛙2Plus 分类直连主站，作品接口跟随线路，图床权限仅用于正文', () => {
+  const { manifest, source, entry } = loadSource('sources/manwayuplus');
+  const apiHosts = source.preferences.find(field => field.id === 'apiHost').options;
+  const imageHosts = source.preferences.find(field => field.id === 'imageHost').options;
+  const imageRules = manifest.network.filter(rule => rule.purpose === 'image');
+  assert.equal(apiHosts.length, 6);
+  assert.deepEqual(new Set(imageRules.map(rule => rule.origin)), new Set(imageHosts.map(host => 'https://' + host)));
+  const filters = entry.filters({ source: source.stableId, preferences: {} }, null);
+  assert.deepEqual(structuredClone(filters), { type: 'Done', value: source.filters });
+  for (const rule of manifest.network) {
+    assert.ok(!rule.includeSubdomains);
+    assert.deepEqual(rule.allowedHeaders ?? [], []);
+    if (rule.purpose === 'image') {
+      assert.equal(rule.pathPrefix, '/en_images/');
+      assert.deepEqual(rule.methods, ['GET']);
+    } else {
+      assert.ok(manwaSites.some(host => rule.origin === 'https://' + host));
+    }
+  }
+  const check = (operation, input, method, uri) => {
+    const result = entry[operation]({ source: source.stableId, ...input }, null);
+    assert.equal(result.type, 'NeedHttp');
+    assert.equal(result.plan.method, method);
+    assert.equal(result.plan.uri, uri);
+    for (const header of Object.keys(result.plan.headers ?? {})) {
+      assert.doesNotMatch(header, /cookie|authorization/i);
+    }
+  };
+  for (const apiHost of [undefined, ...apiHosts]) {
+    const input = { preferences: { apiHost }, mangaKey: '42' };
+    const host = apiHost ?? 'www.manwacx.cc';
+    const book = 'https://' + host + '/api/comic/42/';
+    check('details', input, 'GET', book);
+    check('chapters', input, 'GET', book + 'chapters');
+    check('popular', input, 'POST', 'https://www.manwacx.cc/api/cate');
+  }
+  const input = { mangaKey: '42', chapterKey: '42:701' };
+  const api = 'https://www.manwacx.cc/api/comic/image/701?page=1&page_size=9999';
+  const path = '/en_images/202601/42/701/demo.webp';
+  const body = JSON.stringify({ code: 200, data: { images: [{ url: 'https://tu.mhttu.cc' + path }] } });
+  for (const imageHost of [...imageHosts, 'untrusted.example.org']) {
+    const preferences = { apiHost: 'untrusted.example.org', imageHost, aesKey: 'demo' };
+    const first = entry.pages({ ...input, preferences }, null);
+    assert.equal(first.plan.uri, api);
+    assert.ok(!JSON.stringify(first).includes(preferences.aesKey));
+    const response = { status: 200, uri: api, body };
+    const result = entry.pages({ ...input, preferences, response }, first.continuation);
+    const host = imageHosts.includes(imageHost) ? imageHost : 'tu.mwzu.cc';
+    assert.deepEqual(structuredClone(result.value), [{
+      url: 'https://' + host + path, decrypt: { algorithm: 'aes-cbc', key: 'demo', ivPrefixBytes: 16 },
+    }]);
+  }
+});
+
+test('漫蛙2Plus 保留紧邻链接的书名，简介截到 4096 字符', () => {
+  const { entry } = loadSource('sources/manwayuplus');
+  const input = { mangaKey: '42' };
+  const data = { id: 42, title: '星河https://example.org/', intro: '海'.repeat(16384) };
+  const response = { status: 200, body: JSON.stringify({ code: 200, data }) };
+  const result = entry.details({ ...input, response }, entry.details(input, null).continuation);
+  assert.equal(result.value.title, '星河');
+  assert.equal(result.value.description, '海'.repeat(4096));
+});
 
 test('嬉皮漫畫详情与章节共用首个 GET，筛选定义与清单一致', () => {
   const { source, entry } = loadSource('sources/hipmh');

@@ -10,7 +10,7 @@
 
 ## 图源源码
 
-三个正式图源保持 `apiVersion: 1`，所有选项都有中文标签。拷贝漫画新增五条网页域名的 `/comic` 访问声明，升级时需确认权限。作品链接在本地解析，作者和分类链接按需请求目录。
+四个正式图源保持 `apiVersion: 1`，所有选项都有中文标签。拷贝漫画新增五条网页域名的 `/comic` 访问声明，升级时需确认权限。作品链接在本地解析，作者和分类链接按需请求目录。
 
 - `community.zh.copymanga`，拷贝漫画
   - 支持热门、最新、搜索、地区、题材、排序和搜索类型
@@ -22,6 +22,10 @@
   - 支持人气榜、全站更新、关键词搜索、分类排序和分页章节目录
   - 支持两条阅读线路、书目与章节文字简繁转换，以及 `m.hipmh.com` 和 `hipmh.com` 作品链接
   - 参照 [Kotlin 扩展的公开协议](https://github.com/LittleSurvival/copymanga-copy20/tree/main/src/zh/hipmh) 直接解析图片列表，无需执行远端阅读器脚本。章节接口每页最多 50 项，若超出引擎的 19 页或续页状态预算，会明确报错，避免保存不完整的目录。
+- `community.zh.manwayuplus`，漫蛙2Plus（含成人内容）
+  - 支持热门、最新、关键词搜索、等级、类型、题材、地区、连载状态、排序和书目简繁转换。可粘贴[上游扩展](https://github.com/LittleSurvival/copymanga-copy20/tree/main/src/zh/manwayuplus)的六个旧域名及现行主站、跳转域的 HTTPS 作品链接，仅接受 `/comic/正整数`。
+  - 分类 POST 直连 `www.manwacx.cc`，避免旧线路 301 跳转丢失请求体。搜索、详情、章节和正文列表可选六条 API 线路。详情与章节分别请求两个独立接口。正文按站点分页顺序合并，超过宿主请求或续页状态上限会报错。
+  - 正文可选高速源、站点原图、稳定源和两条备用源。需使用支持声明式 AES-CBC 图片解密的宿主。默认只读取站点公开配置中的字符串，不执行远端脚本。手动填写的 `aesKey` 会作为普通偏好保存在本机，只适用于站点公开参数。封面也已加密，当前宿主只支持正文解密，暂不显示封面。
 
 可下载版本以 `dist/catalog.json` 为准。离线样本验证解析行为，实网可用性需单独检查。
 
@@ -56,13 +60,15 @@ python3 scripts/check_structure.py
 python3 -m unittest discover -s tests
 node --check sources/copymanga/index.js
 node --check sources/baozimanhua/index.js
+node --check sources/hipmh/index.js
+node --check sources/manwayuplus/index.js
 node --check examples/rest-demo/index.js
 node --check examples/html-demo/index.js
 python3 scripts/build_portal.py
 node --test tests/*.test.mjs
 ```
 
-`resolveLink` 是 Engine v2 新增入口，旧版 `manga_runner.dart --op` 不列出它。`tests/links.test.mjs` 在 Node 内存环境中验证四个目录的作品链接与拒绝用例。`tests/portal.test.mjs` 使用公钥复验已有签名、指纹和门户脚本。
+`resolveLink` 是 Engine v2 新增入口，旧版 `manga_runner.dart --op` 不列出它。`tests/links.test.mjs` 在 Node 内存环境中验证四个图源和两个示例的作品链接与拒绝用例。`tests/portal.test.mjs` 使用公钥复验已有签名、指纹和门户脚本。漫蛙2Plus 的套件需要支持 `resolveLink` 和 `decrypt` 的 runner，使用合成 PNG 验证解密、明文透传和图片摘要。
 
 在仓库根目录，先将 `SUPERXD_DIR` 指向已准备好依赖的 SDK 工具目录，再运行 QuickJS 回放。
 
