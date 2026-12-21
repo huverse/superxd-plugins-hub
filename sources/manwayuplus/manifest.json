@@ -1,7 +1,7 @@
 {
   "id": "community.zh.manwayuplus",
   "name": "漫蛙2Plus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minAppBuild": 20001,
   "license": "MIT",
@@ -169,7 +169,7 @@
         },
         {
           "id": "imageHost",
-          "label": "正文图床",
+          "label": "图片图床",
           "type": "choice",
           "options": ["tu.mwzu.cc", "tu.mhttu.cc", "fm.mwtt.cc", "svip.mwtt.cc", "mg.mwre.cc"],
           "optionLabels": {
@@ -180,7 +180,7 @@
             "mg.mwre.cc": "备用源二"
           },
           "defaultValue": "tu.mwzu.cc",
-          "hint": "重新打开章节后生效。稳定源或备用源二超时时，可切回高速源或站点原图。"
+          "hint": "用于封面和正文图。稳定源或备用源二超时时，可切回高速源或站点原图。"
         },
         {
           "id": "chineseVariant",

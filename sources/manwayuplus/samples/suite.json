@@ -18,6 +18,14 @@
           }
         },
         {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = { AES_KEY: '合成样本' };"
+          }
+        },
+        {
           "method": "POST",
           "url": "https://www.manwacx.cc/api/cate",
           "response": {
@@ -45,7 +53,15 @@
                   "宇宙",
                   "冒险"
                 ],
-                "status": "ongoing"
+                "status": "ongoing",
+                "cover": {
+                  "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+                  "decrypt": {
+                    "algorithm": "aes-cbc",
+                    "key": "合成样本",
+                    "ivPrefixBytes": 16
+                  }
+                }
               }
             ],
             "nextCursor": "2.f360c3991a21"
@@ -179,6 +195,14 @@
         },
         {
           "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = { AES_KEY: '合成样本' };"
+          }
+        },
+        {
+          "method": "GET",
           "url": "https://www.manwacx.cc/api/search?type=mh&page=2&pageSize=20&keyword=%E6%98%9F+%2B+%E6%B5%B7",
           "response": {
             "status": 200,
@@ -203,7 +227,15 @@
               {
                 "key": "42",
                 "title": "银河",
-                "description": "飞船"
+                "description": "飞船",
+                "cover": {
+                  "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+                  "decrypt": {
+                    "algorithm": "aes-cbc",
+                    "key": "合成样本",
+                    "ivPrefixBytes": 16
+                  }
+                }
               }
             ],
             "nextCursor": "2.fcfc443f41ae"
@@ -497,6 +529,14 @@
         },
         {
           "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = { AES_KEY: '合成样本' };"
+          }
+        },
+        {
+          "method": "GET",
           "url": "https://www.manwacx.cc/api/comic/42/chapters",
           "response": {
             "status": 200,
@@ -519,7 +559,15 @@
               "宇宙",
               "冒险"
             ],
-            "status": "ongoing"
+            "status": "ongoing",
+            "cover": {
+              "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "合成样本",
+                "ivPrefixBytes": 16
+              }
+            }
           }
         },
         {
@@ -1158,6 +1206,105 @@
             "bytes": 79,
             "sha256": "f571c340aebb2c0d1bbc60ba57b5b0e7c05a015809e1a04971ea6a75115507ee"
           }
+        }
+      ]
+    },
+    {
+      "name": "封面归并至所选 HTTPS 图床、手动密钥跳过配置、非法路径忽略与配置降级",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://www.manwacx.cc/api/cate",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"list\":[{\"url\":\"/comic/61\",\"title\":\"星图\",\"pic\":\"https://198.51.100.10:5367/en_images/20255/cover/94407.jpg\"},{\"url\":\"/comic/62\",\"title\":\"无图\",\"pic\":\"https://tu.mhttu.cc/en_images/202601/cover/%2e%2e/1.jpg\"}],\"total\":2}}"
+          },
+          "body": "{\"page\":{\"page\":1,\"pageSize\":36},\"category\":\"comic\",\"sort\":3,\"comic\":{\"status\":-1,\"day\":0,\"tag\":\"\",\"level\":0,\"areaId\":0,\"typeId\":0},\"video\":{\"year\":0,\"typeId\":0,\"typeId1\":0,\"area\":\"\",\"lang\":\"\",\"status\":-1,\"day\":0,\"level\":0},\"novel\":{\"status\":-1,\"day\":0,\"sortId\":0,\"level\":0}}",
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/61/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"id\":61,\"title\":\"星图\",\"cover\":\"/en_images/202612/cover/demo.webp\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "const reader = {};"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/61/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"msg\":\"ok\",\"data\":{\"id\":61,\"title\":\"星图\",\"cover\":\"/en_images/202612/cover/demo.webp\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/static/assets/js/base.js",
+          "response": {
+            "status": 200,
+            "body": "<h1>請先登入</h1>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "imageHost": "tu.mhttu.cc",
+              "aesKey": "demo-override"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "61",
+                "title": "星图",
+                "cover": {
+                  "url": "https://tu.mhttu.cc/en_images/20255/cover/94407.jpg",
+                  "decrypt": {
+                    "algorithm": "aes-cbc",
+                    "key": "demo-override",
+                    "ivPrefixBytes": 16
+                  }
+                }
+              },
+              {
+                "key": "62",
+                "title": "无图"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "61"
+          },
+          "expect": {
+            "key": "61",
+            "title": "星图"
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "61"
+          },
+          "failure": "NeedInteraction"
         }
       ]
     }

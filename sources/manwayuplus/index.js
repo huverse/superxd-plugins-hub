@@ -88,7 +88,37 @@ const resolveLink = ({ url }) => {
     ? { mangaKey: match[2] } : null);
 };
 
-// pic 与 cover 同为 /en_images/ 密文。宿主仅对正文执行 decrypt，不能把密文当封面。
+const imageBase = input => 'https://' +
+  (IMAGE_HOSTS.includes(input.preferences?.imageHost) ? input.preferences.imageHost : IMAGE_HOSTS[0]) + '/en_images/';
+
+const utf8Bytes = text => {
+  let bytes = 0;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code >= 0xd800 && code <= 0xdbff ? (i++, 4) : 3;
+  }
+  return bytes;
+};
+
+// 只提取并校验 /en_images/ 封面相对路径，固定落回白名单 HTTPS 图床。
+const coverPath = raw => {
+  if (typeof raw !== 'string' || raw.length > 512 || /[\s\\\x00-\x1f\x7f]/.test(raw)) return null;
+  return /^(?:https?:\/\/[a-zA-Z0-9.-]+(?::\d{1,5})?)?\/en_images\/(\d{4,8}\/cover\/[\w-]{1,128}\.(?:jpe?g|webp|png|gif))$/i
+    .exec(raw)?.[1] ?? null;
+};
+
+const readConfigKey = input => {
+  const { status, body, uri } = input.response;
+  if (status !== 200) return { error: responseError(input, status, '') };
+  if (uri !== MAIN + '/static/assets/js/base.js') return { error: fail('restricted') };
+  const key = /\bAES_KEY\s*:\s*(['"])([^'"\\\x00-\x1f\x7f]{1,256})\1/.exec(body)?.[2];
+  return key ? { key } : { error: responseError(input, 0, body.slice(0, 2048)) };
+};
+
+const attachCover = (input, item, path, key) => path && key && key.trim()
+  ? { ...item, cover: { url: imageBase(input) + path, decrypt: { algorithm: 'aes-cbc', key, ivPrefixBytes: 16 } } }
+  : item;
+
 const book = (row, variant) => {
   if (!row || (row.id != null && !Number.isInteger(row.id))) return null;
   const pathKey = typeof row.url === 'string' && /^\/comic\/(\d+)\/?$/.exec(row.url)?.[1];
@@ -104,7 +134,7 @@ const book = (row, variant) => {
   if (description) item.description = description;
   if (tags.length) item.tags = [...new Set(tags)].slice(0, 64);
   if (row.status === 0 || row.status === 1) item.status = row.status === 0 ? 'ongoing' : 'completed';
-  return item;
+  return { item, cover: coverPath(row.cover ?? row.pic) };
 };
 
 const categoryPlan = (page, values) => ({
@@ -150,18 +180,39 @@ const list = mode => (input, state) => {
     }
     return { type: 'NeedHttp', plan: categoryPlan(page, values), continuation };
   }
+  if (state.step === 'config') {
+    const config = readConfigKey(input);
+    if (config.key) {
+      return done({
+        items: state.items.map((item, i) => attachCover(input, item, state.covers[i], config.key)),
+        nextCursor: state.nextCursor,
+      });
+    }
+    if (config.error.type === 'NeedInteraction' || config.error.code === 'restricted') return config.error;
+    return done({ items: state.items, nextCursor: state.nextCursor });
+  }
   return readApi(input, data => {
     const size = mode === 'search' ? 20 : 36;
     if (!Array.isArray(data.list) || data.list.length > size ||
         !Number.isSafeInteger(data.total) || data.total < data.list.length) return fail();
     const unique = new Map();
     for (const row of data.list) {
-      const item = book(row, input.preferences?.chineseVariant);
-      if (!item) return fail();
-      if (!unique.has(item.key)) unique.set(item.key, item);
+      const entry = book(row, input.preferences?.chineseVariant);
+      if (!entry) return fail();
+      if (!unique.has(entry.item.key)) unique.set(entry.item.key, entry);
     }
+    const entries = [...unique.values()];
+    const items = entries.map(entry => entry.item);
+    const covers = entries.map(entry => entry.cover);
     const nextCursor = unique.size && state.page * size < data.total ? (state.page + 1) + '.' + state.scope : null;
-    return done({ items: [...unique.values()], nextCursor });
+    if (!covers.some(Boolean)) return done({ items, nextCursor });
+    const override = input.preferences?.aesKey;
+    if (override?.trim()) {
+      return done({ items: items.map((item, i) => attachCover(input, item, covers[i], override)), nextCursor });
+    }
+    const next = { step: 'config', items, covers, nextCursor };
+    if (utf8Bytes(JSON.stringify(next)) > 58 * 1024) return done({ items, nextCursor });
+    return get(MAIN + '/static/assets/js/base.js', next);
   });
 };
 
@@ -173,10 +224,24 @@ const readComic = (input, state, suffix, consume) => {
     : readApi(input, consume);
 };
 
-const details = (input, state) => readComic(input, state, '', data => {
-  const item = book(data, input.preferences?.chineseVariant);
-  return item?.key === input.mangaKey ? done(item) : fail();
-});
+const details = (input, state) => {
+  if (state?.step === 'config') {
+    const config = readConfigKey(input);
+    if (config.key) return done(attachCover(input, state.item, state.cover, config.key));
+    if (config.error.type === 'NeedInteraction' || config.error.code === 'restricted') return config.error;
+    return done(state.item);
+  }
+  return readComic(input, state, '', data => {
+    const entry = book(data, input.preferences?.chineseVariant);
+    if (entry?.item.key !== input.mangaKey) return fail();
+    if (!entry.cover) return done(entry.item);
+    const override = input.preferences?.aesKey;
+    if (override?.trim()) return done(attachCover(input, entry.item, entry.cover, override));
+    const next = { step: 'config', item: entry.item, cover: entry.cover };
+    if (utf8Bytes(JSON.stringify(next)) > 58 * 1024) return done(entry.item);
+    return get(MAIN + '/static/assets/js/base.js', next);
+  });
+};
 
 const chapters = (input, state) => readComic(input, state, 'chapters', data => {
   if (!Array.isArray(data.list) || !data.list.length || data.list.length > 10000) return fail();
@@ -203,8 +268,7 @@ const imagePath = (raw, mangaKey, chapterId) => {
 
 const finishPages = (input, paths, key) => {
   if (!key || !key.trim()) return fail();
-  const host = input.preferences?.imageHost;
-  const base = 'https://' + (IMAGE_HOSTS.includes(host) ? host : IMAGE_HOSTS[0]) + '/en_images/';
+  const base = imageBase(input);
   const decrypt = { algorithm: 'aes-cbc', key, ivPrefixBytes: 16 };
   return done(paths.map(path => ({ url: base + path, decrypt })));
 };
@@ -221,11 +285,8 @@ const pages = (input, state) => {
 
   // 最后一步仅读取公开配置中的字符串，不执行脚本，也不把密钥放进 continuation。
   if (state.step === 'config') {
-    const { status, body, uri } = input.response;
-    if (status !== 200) return responseError(input, status, '');
-    if (uri !== MAIN + '/static/assets/js/base.js') return fail('restricted');
-    const key = /\bAES_KEY\s*:\s*(['"])([^'"\\\x00-\x1f\x7f]{1,256})\1/.exec(body)?.[2];
-    return key ? finishPages(input, state.paths, key) : responseError(input, 0, body.slice(0, 2048));
+    const config = readConfigKey(input);
+    return config.key ? finishPages(input, state.paths, config.key) : config.error;
   }
 
   return readApi(input, data => {
