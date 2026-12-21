@@ -1,7 +1,7 @@
 {
   "id": "community.zh.baozimanhua",
   "name": "包子漫画",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -9,50 +9,66 @@
     {
       "origin": "https://tw.webmota.com",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://www.baozimh.com",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://tw.twmanga.com",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://appgb-vdkr.baozimh.com",
       "pathPrefix": "/baozimhapp",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://appgb1-vdkr.baozimh.com",
       "pathPrefix": "/baozimhapp",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://appgb2-vdkr.baozimh.com",
       "pathPrefix": "/baozimhapp",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://baozicdn.com",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image",
       "includeSubdomains": true
     },
     {
       "origin": "https://bzcdn.net",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image",
       "includeSubdomains": true
     }
@@ -67,14 +83,27 @@
       "name": "包子漫画",
       "language": "zh",
       "rating": "teen",
-      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink"
+      ],
       "preferences": [
         {
           "id": "siteHost",
           "label": "主站线路",
           "type": "choice",
           "defaultValue": "tw.webmota.com",
-          "options": ["tw.webmota.com", "www.baozimh.com", "tw.twmanga.com"],
+          "options": [
+            "tw.webmota.com",
+            "www.baozimh.com",
+            "tw.twmanga.com"
+          ],
           "optionLabels": {
             "tw.webmota.com": "主线路 webmota（默认）",
             "www.baozimh.com": "备用线路 baozimh",
@@ -87,7 +116,11 @@
           "label": "章节解析线路",
           "type": "choice",
           "defaultValue": "appgb-vdkr.baozimh.com",
-          "options": ["appgb-vdkr.baozimh.com", "appgb1-vdkr.baozimh.com", "appgb2-vdkr.baozimh.com"],
+          "options": [
+            "appgb-vdkr.baozimh.com",
+            "appgb1-vdkr.baozimh.com",
+            "appgb2-vdkr.baozimh.com"
+          ],
           "optionLabels": {
             "appgb-vdkr.baozimh.com": "解析线路 1（默认）",
             "appgb1-vdkr.baozimh.com": "解析线路 2",
@@ -100,7 +133,11 @@
           "label": "封面图床线路",
           "type": "choice",
           "defaultValue": "s1.baozicdn.com",
-          "options": ["s1.baozicdn.com", "s.baozicdn.com", "s1.bzcdn.net"],
+          "options": [
+            "s1.baozicdn.com",
+            "s.baozicdn.com",
+            "s1.bzcdn.net"
+          ],
           "optionLabels": {
             "s1.baozicdn.com": "主图床 s1.baozicdn（默认）",
             "s.baozicdn.com": "备用图床 s.baozicdn",
@@ -114,7 +151,34 @@
           "id": "type",
           "label": "题材",
           "type": "select",
-          "options": ["all", "lianai", "chunai", "gufeng", "yineng", "xuanyi", "juqing", "kehuan", "qihuan", "xuanhuan", "chuanyue", "mouxian", "tuili", "wuxia", "gedou", "zhanzheng", "rexie", "gaoxiao", "danuzhu", "dushi", "zongcai", "hougong", "richang", "hanman", "shaonian", "qita"],
+          "options": [
+            "all",
+            "lianai",
+            "chunai",
+            "gufeng",
+            "yineng",
+            "xuanyi",
+            "juqing",
+            "kehuan",
+            "qihuan",
+            "xuanhuan",
+            "chuanyue",
+            "mouxian",
+            "tuili",
+            "wuxia",
+            "gedou",
+            "zhanzheng",
+            "rexie",
+            "gaoxiao",
+            "danuzhu",
+            "dushi",
+            "zongcai",
+            "hougong",
+            "richang",
+            "hanman",
+            "shaonian",
+            "qita"
+          ],
           "optionLabels": {
             "all": "全部题材",
             "lianai": "恋爱",
@@ -148,7 +212,13 @@
           "id": "region",
           "label": "地区",
           "type": "select",
-          "options": ["all", "cn", "jp", "kr", "en"],
+          "options": [
+            "all",
+            "cn",
+            "jp",
+            "kr",
+            "en"
+          ],
           "optionLabels": {
             "all": "全部地区",
             "cn": "国漫",
@@ -161,12 +231,156 @@
           "id": "state",
           "label": "状态",
           "type": "select",
-          "options": ["all", "serial", "pub"],
+          "options": [
+            "all",
+            "serial",
+            "pub"
+          ],
           "optionLabels": {
             "all": "全部状态",
             "serial": "连载中",
             "pub": "已完结"
           }
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "tw.webmota.com",
+              "probeUri": "https://tw.webmota.com/list/new",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "www.baozimh.com",
+              "probeUri": "https://www.baozimh.com/list/new",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "tw.twmanga.com",
+              "probeUri": "https://tw.twmanga.com/list/new",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            }
+          ]
+        },
+        {
+          "prefId": "readerHost",
+          "label": "章节解析线路",
+          "kind": "reader",
+          "options": [
+            {
+              "value": "appgb-vdkr.baozimh.com",
+              "probeUri": "https://appgb-vdkr.baozimh.com/baozimhapp/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "appgb1-vdkr.baozimh.com",
+              "probeUri": "https://appgb1-vdkr.baozimh.com/baozimhapp/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "appgb2-vdkr.baozimh.com",
+              "probeUri": "https://appgb2-vdkr.baozimh.com/baozimhapp/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            }
+          ]
+        },
+        {
+          "prefId": "coverHost",
+          "label": "封面图床线路",
+          "kind": "image",
+          "options": [
+            {
+              "value": "s1.baozicdn.com",
+              "probeUri": "https://s1.baozicdn.com/scomic/probe.jpg",
+              "method": "GET",
+              "purpose": "image",
+              "expectedStatuses": [
+                200,
+                204,
+                301,
+                302,
+                303,
+                307,
+                308,
+                404
+              ],
+              "headers": {
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "s.baozicdn.com",
+              "probeUri": "https://s.baozicdn.com/scomic/probe.jpg",
+              "method": "GET",
+              "purpose": "image",
+              "expectedStatuses": [
+                200,
+                204,
+                301,
+                302,
+                303,
+                307,
+                308,
+                404
+              ],
+              "headers": {
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "s1.bzcdn.net",
+              "probeUri": "https://s1.bzcdn.net/scomic/probe.jpg",
+              "method": "GET",
+              "purpose": "image",
+              "expectedStatuses": [
+                200,
+                204,
+                301,
+                302,
+                303,
+                307,
+                308,
+                404
+              ],
+              "headers": {
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            }
+          ]
         }
       ]
     }

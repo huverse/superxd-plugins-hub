@@ -34,10 +34,22 @@ test('单文件门户使用已发布包，内联脚本可编译', () => {
   const items = JSON.parse(scripts[0][1].match(/const packages = (.+);/)[1]);
   const plugins = JSON.parse(payload).plugins.filter(p => !p.withdrawn);
   assert.equal(items.length, plugins.length);
+  assert.doesNotMatch(page, /<symbol id="(?:bun|cat|hipmh?|frog)"/);
   for (const plugin of plugins) {
     const item = items.find(row => row.id === plugin.id);
     for (const field of ['version', 'sha256', 'size', 'url']) assert.equal(item[field], plugin[field]);
     assert.ok(item.network.length && item.ratings.length && item.languages.length);
+    const match = item.iconData.match(/^data:image\/(png|webp);base64,([a-zA-Z0-9+/]+=*)$/);
+    assert.ok(match, plugin.id);
+    const bytes = Buffer.from(match[2], 'base64');
+    assert.ok(bytes.length > 0 && bytes.length <= 128 * 1024);
+    if (plugin.iconUrl || plugin.iconSha256) {
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      const path = 'icons/' + digest + '.' + match[1];
+      assert.equal(plugin.iconSha256, digest);
+      assert.equal(plugin.iconUrl, new URL('../' + path, plugin.url).href);
+      assert.deepEqual(readFileSync(new URL('../dist/' + path, import.meta.url)), bytes);
+    }
   }
 });
 
@@ -124,6 +136,7 @@ const checkDom = async () => {
   click('#packages [data-detail]');
   expect(find('#details').open && find('#details a[download]').href === comic.url &&
     find('#details').textContent.includes(comic.network[0].origin), '漫画包和权限');
+  expect(find('#details img.logo')?.src === comic.iconData, '详情图标');
   click('#details [data-copy]');
   expect(copied === comic.sha256, '漫画完整摘要');
   click('#details .square');
@@ -131,11 +144,15 @@ const checkDom = async () => {
   expect(!find('#empty').hidden, '漫画空结果');
   click('#reset');
   expect(all('#packages article').length === packages.length, '清空漫画筛选');
-  for (const [id, symbol] of [['community.zh.hipmh', 'hipmh'], ['community.zh.manwayuplus', 'frog']]) {
-    const item = packages.find(item => item.id === id);
-    if (!item) continue;
-    const logo = find(`#packages [data-id="${id}"] .logo use`);
-    expect(logo?.getAttribute('href') === '#' + symbol && logo.getBBox().width > 0, item.name + '专属图标');
+  for (const item of packages) {
+    const article = all('#packages article').find(row => row.dataset.id === item.id);
+    const logo = article.querySelector('img.logo');
+    expect(logo?.src === item.iconData && logo.alt === '', item.name + '图标与内联数据不符');
+    await logo.decode();
+    const style = getComputedStyle(logo);
+    expect(logo.naturalWidth > 0 && logo.naturalWidth <= 1024 && logo.naturalHeight > 0 &&
+      logo.naturalHeight <= 1024 && parseFloat(style.borderRadius) > 0 &&
+      parseFloat(style.borderWidth) > 0 && style.objectFit === 'contain', item.name + '图标显示');
   }
   checkGuide('', ['AGENTS.md', 'skills/superxd-manga-source/SKILL.md']);
 

@@ -4,9 +4,10 @@ import json
 import shutil
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
-from scripts.check_structure import check_repository, load_portal, parse_changelog
+from scripts.check_structure import ICON_LIMIT, check_repository, load_portal, parse_changelog, validate_icon
 from scripts.portal_data import read_json
 
 
@@ -32,8 +33,48 @@ class StructureTests(RepositoryFixture):
         super().setUp()
         self.package = self.root / "sources" / "demo"
         shutil.copytree(self.repo / "examples" / "rest-demo", self.package, symlinks=True)
+        self.icon = self.package / "icon.png"
+        shutil.copyfile(self.repo / "sources" / "copymanga" / "icon.png", self.icon)
         self.assertEqual(check_repository(self.root), [])
         self.manifest = self.package / "manifest.json"
+
+    def test_source_icon(self):
+        original = self.icon.read_bytes()
+        self.icon.unlink()
+        self.assertIn("icon.png", "\n".join(check_repository(self.root)))
+        self.icon.symlink_to(self.manifest)
+        self.assertIn("符号链接", "\n".join(check_repository(self.root)))
+        self.icon.unlink()
+        oversized = bytearray(original)
+        oversized[16:20] = (1025).to_bytes(4, "big")
+        oversized[29:33] = zlib.crc32(oversized[12:29]).to_bytes(4, "big")
+        for data in (b"", b"!" + original[1:], original[:-1], original[:100] + b"0" + original[101:],
+                     oversized, original.ljust(ICON_LIMIT + 1, b"\0")):
+            with self.subTest(length=len(data)):
+                self.icon.write_bytes(data)
+                self.assertIn("图标", "\n".join(check_repository(self.root)))
+        self.icon.write_bytes(original)
+        (self.package / "icon.webp").write_bytes(original)
+        self.assertIn("仅有一个", "\n".join(check_repository(self.root)))
+        self.icon.unlink()
+        self.assertIn("WebP", "\n".join(check_repository(self.root)))
+
+    def test_webp_header_and_size(self):
+        data = b"RIFF\x12\0\0\0WEBPVP8L\x05\0\0\0\x2f\0\0\0\0\0"
+        validate_icon("icon.webp", data)
+        for invalid in (data[:-1], data + b"\0", data.replace(b"VP8L", b"????"),
+                        data[:21] + b"\0\x04" + data[23:]):
+            with self.assertRaises(ValueError):
+                validate_icon("icon.webp", invalid)
+
+    def test_static_icons_only(self):
+        png = self.icon.read_bytes()
+        animation = b"acTL" + (2).to_bytes(4, "big") + bytes(4)
+        chunk = (8).to_bytes(4, "big") + animation + zlib.crc32(animation).to_bytes(4, "big")
+        with self.assertRaisesRegex(ValueError, "静态图片"):
+            validate_icon("icon.png", png[:33] + chunk + png[33:])
+        with self.assertRaisesRegex(ValueError, "静态图片"):
+            validate_icon("icon.webp", b"RIFF" + (12).to_bytes(4, "little") + b"WEBPANIM" + bytes(4))
 
     def test_manifest(self):
         original = self.manifest.read_text(encoding="utf-8")

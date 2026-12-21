@@ -1501,6 +1501,60 @@
           "failure": "corrupt"
         }
       ]
+    },
+    {
+      "source": "hipmh",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://hipapi1.s3file.top/v1/mangas?sort=updated&page=1&per_page=18",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"items\":[{\"mid\":\"one\",\"title\":\"A1 皇后白发与游戏🎨\",\"cover_image_url\":\"tx/relative.webp\"},{\"mid\":\"two\",\"title\":\"B2 后台\",\"cover_image_url\":\"//invalid.example/a.webp\"},{\"mid\":\"three\",\"title\":\"C3 风铃\",\"cover_image_url\":\"https://cover.s3imgs.top/tx/%2E%2e/a.webp\"},{\"mid\":\"four\",\"title\":\"D4 头发\",\"cover_image_url\":\"/tx/a.webp?ref=test\"},{\"mid\":\"five\",\"title\":\"E5 复制\",\"cover_image_url\":\"/tx/%252f/a.webp\"},{\"mid\":\"six\",\"title\":\"F6 台风\",\"cover_image_url\":\"/tx/ok.webp\"}],\"page\":1,\"total_pages\":1}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "input": {
+            "preferences": {
+              "chineseVariant": "traditional"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "one",
+                "title": "A1 皇后白髮與遊戲🎨",
+                "cover": "https://cover.s3imgs.top/tx/relative.webp"
+              },
+              {
+                "key": "two",
+                "title": "B2 後台"
+              },
+              {
+                "key": "three",
+                "title": "C3 風鈴"
+              },
+              {
+                "key": "four",
+                "title": "D4 頭髮"
+              },
+              {
+                "key": "five",
+                "title": "E5 複製"
+              },
+              {
+                "key": "six",
+                "title": "F6 颱風",
+                "cover": "https://cover.s3imgs.top/tx/ok.webp"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
     }
   ]
 }

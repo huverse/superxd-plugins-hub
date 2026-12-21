@@ -5,19 +5,20 @@ import argparse
 import base64
 import hashlib
 import html
+import io
 import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import quote, urlsplit
-from zipfile import BadZipFile, ZipFile
+from urllib.parse import quote, urljoin
+from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 if __package__:
-    from .check_structure import load_portal, parse_changelog
-    from .portal_data import loads_json, read_json
+    from .check_structure import ICON_LIMIT, ICON_NAMES, load_portal, parse_changelog, read_source_icon, validate_icon
+    from .portal_data import https, loads_json, read_json
 else:
-    from check_structure import load_portal, parse_changelog
-    from portal_data import loads_json, read_json
+    from check_structure import ICON_LIMIT, ICON_NAMES, load_portal, parse_changelog, read_source_icon, validate_icon
+    from portal_data import https, loads_json, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/portal"
@@ -54,51 +55,102 @@ def metadata(source):
     return {"summary": info, "changelog": update}
 
 
-def published_manifest(plugin, dist):
+def packed_icon(pkg):
+    names = pkg.namelist()
+    if (names[:3] != ["manifest.json", "index.js", "LICENSE"]
+            or (len(names) > 3 and (len(names) != 4 or names[3] not in ICON_NAMES))
+            or pkg.getinfo("manifest.json").file_size > 65536):
+        raise ValueError("扩展包结构不符")
+    if len(names) == 3:
+        return None
+    info = pkg.getinfo(names[3])
+    if info.file_size > ICON_LIMIT or info.compress_type not in (ZIP_STORED, ZIP_DEFLATED):
+        raise ValueError("包内图标大小或压缩方式无效")
+    data = pkg.read(info)
+    validate_icon(info.filename, data)
+    return info.filename, data
+
+
+def package_bytes(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("扩展包须为普通文件")
+    with path.open("rb") as package:
+        data = package.read(1024 * 1024 + 1)
+    if len(data) > 1024 * 1024:
+        raise ValueError("扩展包超过 1 MiB")
+    return data
+
+
+def check_packed_icon(source, path):
+    # 签发前挡住仍会忽略图标的旧版 SDK，并绑定本次实际检查的包摘要。
+    data = package_bytes(path)
+    with ZipFile(io.BytesIO(data)) as pkg:
+        if packed_icon(pkg) != read_source_icon(source, required=True):
+            raise ValueError("扩展包与源码图标不符，请核对打包工具")
+    return hashlib.sha256(data).hexdigest()
+
+
+def published_plugin(plugin, dist):
     # 预览时源码可能领先于目录。权限以下载包为准，绝不执行包内代码。
     sha = plugin["sha256"]
     if not re.fullmatch("[0-9a-f]{64}", sha):
         raise ValueError("目录含无效 SHA-256")
     path = dist / "plugins" / (sha + ".sxdmanga")
-    if path.is_symlink() or path.stat().st_size != plugin["size"] or plugin["size"] > 1024 * 1024:
+    data = package_bytes(path)
+    if len(data) != plugin["size"]:
         raise ValueError(f"{path.name} 文件或大小不符")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+    if hashlib.sha256(data).hexdigest() != sha:
         raise ValueError(f"{path.name} 摘要不符")
-    with ZipFile(path) as pkg:
-        if pkg.namelist() != ["manifest.json", "index.js", "LICENSE"] or pkg.getinfo("manifest.json").file_size > 65536:
-            raise ValueError(f"{path.name} 包结构不符")
+    with ZipFile(io.BytesIO(data)) as pkg:
+        icon = packed_icon(pkg)
         manifest = loads_json(pkg.read("manifest.json"))
     if any(manifest[k] != plugin[k] for k in ("id", "version")):
         raise ValueError(f"{path.name} 标识或版本与目录不一致")
-    return manifest
+    return manifest, icon
 
 
-def https(url):
-    parsed = urlsplit(url)
-    if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.port == 0
-            or any(c in url for c in "\\?#") or re.search(r"[\x00-\x20\x7f]", url)):
-        raise ValueError("目录和包地址须为无凭据、查询参数或片段的 HTTPS 地址")
-    return url
+def portal_icon(plugin, dist, icon, source, require_icons):
+    if icon is None:
+        if require_icons or "iconUrl" in plugin or "iconSha256" in plugin:
+            raise ValueError("扩展包缺少图标")
+        # 旧目录预览只用同标识的本机资源，绝不伪造签名字段或联网取图。
+        icon = read_source_icon(source, required=False) if source else None
+        if icon is None:
+            return None
+    else:
+        name, data = icon
+        digest = hashlib.sha256(data).hexdigest()
+        filename = digest + Path(name).suffix
+        expected_url = urljoin(https(plugin["url"]), "../icons/" + filename)
+        if plugin.get("iconSha256") != digest or plugin.get("iconUrl") != expected_url:
+            raise ValueError("图标地址或摘要与目录不符")
+        path = dist / "icons" / filename
+        if (path.parent.is_symlink() or path.is_symlink() or not path.is_file()
+                or path.stat().st_size != len(data) or path.read_bytes() != data):
+            raise ValueError("发布图标与扩展包不符")
+    name, data = icon
+    return f"data:image/{name.split('.')[1]};base64," + base64.b64encode(data).decode("ascii")
 
 
-def entries(catalog, dist):
+def entries(catalog, dist, *, require_icons=False):
     sources = {}
     for source in sorted((ROOT / "sources").iterdir()):
         if source.is_symlink() or (source / "manifest.json").is_symlink():
             raise ValueError("图源或清单不能是符号链接")
         if source.is_dir():
             manifest = read_json(source / "manifest.json")
-            sources[manifest["id"]] = (manifest["version"], metadata(source))
+            sources[manifest["id"]] = (manifest["version"], metadata(source), source)
 
     result = []
     for plugin in catalog["plugins"]:
         if plugin.get("withdrawn"):
             continue
-        manifest = published_manifest(plugin, dist)
-        version, notes = sources.get(plugin["id"], (None, {}))
+        manifest, icon = published_plugin(plugin, dist)
+        version, notes, source = sources.get(plugin["id"], (None, {}, None))
         package = {k: plugin[k] for k in ("id", "name", "version", "size", "sha256")}
         package.update(
             url=https(plugin["url"]),
+            iconData=portal_icon(plugin, dist, icon, source, require_icons),
             languages=plugin.get("languages") or sorted({s["language"].lower() for s in manifest["sources"]}),
             ratings=sorted({s["rating"] for s in manifest["sources"]}),
             network=manifest["network"],
@@ -110,11 +162,11 @@ def entries(catalog, dist):
     return result
 
 
-def build_portal(base_url=None):
+def build_portal(base_url=None, *, require_icons=False):
     config = read_json(ROOT / "catalog_config.json")
     registry, snapshots = load_portal(ROOT)
     dist = ROOT / "dist"
-    if any((dist / name).is_symlink() for name in ("catalog.json", "index.html", "plugins")):
+    if any((dist / name).is_symlink() for name in ("catalog.json", "index.html", "plugins", "icons")):
         raise ValueError("发布产物不能是符号链接")
     catalog, fingerprint = read_catalog(dist / "catalog.json")
     url = https((base_url or config["baseUrl"]).rstrip("/") + "/catalog.json")
@@ -136,7 +188,7 @@ def build_portal(base_url=None):
         "link": html.escape(link),
         "fingerprint": " ".join(re.findall(r".{8}", fingerprint)),
         "version": str(int(catalog["version"])),
-        "packages": inline_json(entries(catalog, dist)),
+        "packages": inline_json(entries(catalog, dist, require_icons=require_icons)),
     }
     for file in ("site.css", "site.js", "hero.svg", "icons.svg", "hero-edu.svg",
                  "hero-ecosystem.svg", "edu-guide.html"):
@@ -154,6 +206,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default=os.getenv("MANGA_BASE_URL"))
     parser.add_argument("--metadata", metavar="目录名", help="仅为指定图源生成同名 .meta.json")
+    parser.add_argument("--require-icons", action="store_true", help="正式签发要求包和发布目录均包含图标")
     args = parser.parse_args()
     if (ROOT / "sources").is_symlink() or (ROOT / "dist").is_symlink():
         raise ValueError("图源与发布目录不能是符号链接")
@@ -165,10 +218,13 @@ def main():
         if (ROOT / "build").is_symlink() or target.parent.is_symlink() or target.is_symlink():
             raise ValueError("构建路径不能是符号链接")
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(metadata(source), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        fields = metadata(source)
+        if args.require_icons:
+            fields["sha256"] = check_packed_icon(source, target.parent / (source.name + ".sxdmanga"))
+        target.write_text(json.dumps(fields, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"已生成 {target.name}")
     else:
-        build_portal(args.base_url)
+        build_portal(args.base_url, require_icons=args.require_icons)
 
 
 if __name__ == "__main__":

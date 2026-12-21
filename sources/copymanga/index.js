@@ -9,14 +9,14 @@ const ALLOWED_LINK_HOSTS = ALLOWED_HOSTS.concat([
 ]);
 const IMAGE_SUFFIXES = ['.mangafunb.fun', '.mangafuna.xyz', '.mangafunc.fun', '.mangafund.fun'];
 const IMAGE_HOSTS = ['mangafunb.fun', 'mangafuna.xyz', 'mangafunc.fun', 'mangafund.fun'];
-const SAFE_KEY = /^[a-zA-Z0-9_:.~-]{1,512}$/;
+const SAFE_KEY = /^(?!\.{1,2}$)[a-zA-Z0-9_:.~-]{1,512}$/;
 
 const done = value => ({ type: 'Done', value });
 const fail = code => ({ type: 'Fail', code });
 
 const clean = (value, maxLen, keepNewlines) => {
   if (typeof value !== 'string') return '';
-  let text = value.replace(/<[^>]+>/g, ' ');
+  let text = value.replace(/<[^<>]+>/g, ' ');
   text = keepNewlines
     ? text.replace(/\r\n?/g, '\n').replace(/[\x00-\x09\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, '')
     : text.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ');
@@ -51,7 +51,7 @@ const resolutionOf = prefs =>
     : '1500';
 
 const hostOf = url => {
-  const m = /^https:\/\/([^\/:?#]+)/i.exec(url);
+  const m = /^https:\/\/([a-z0-9.-]+)(?::443)?(?:[/?]|$)/i.exec(url);
   return m ? m[1].toLowerCase() : '';
 };
 
@@ -64,14 +64,28 @@ const isAllowedImage = url => {
 
 const applyResolution = (url, res) => {
   if (!isAllowedImage(url)) return null;
-  return url.replace(/\d+(?=x\.(?:jpg|webp)$)/i, res);
+  return url.replace(/(\D)\d+(x\.(?:jpg|webp))$/i, (_, prefix, extension) => prefix + res + extension);
+};
+
+const utf8Bytes = text => {
+  let bytes = 0;
+  for (let index = 0; index < text.length; index++) {
+    const code = text.charCodeAt(index);
+    if (code >= 0xd800 && code <= 0xdbff && (text.charCodeAt(index + 1) & 0xfc00) === 0xdc00) {
+      bytes += 4;
+      index++;
+    } else {
+      bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : 3;
+    }
+  }
+  return bytes;
 };
 
 const fitsContinuation = state => {
   const json = JSON.stringify(state);
-  // 每个 UTF-16 单元最多占三个 UTF-8 字节，小状态无需跨宿主编码。
+  // 每个 UTF-16 单元最多占三个 UTF-8 字节，小状态无需逐字计数。
   if (json.length * 3 <= MAX_CONT_BYTES) return true;
-  return json.length <= MAX_CONT_BYTES && __hexEncode(json).length <= 2 * MAX_CONT_BYTES;
+  return json.length <= MAX_CONT_BYTES && utf8Bytes(json) <= MAX_CONT_BYTES;
 };
 
 const parseOffset = cursor => {
@@ -98,30 +112,42 @@ const mapStatus = value => {
   return undefined;
 };
 
+const namesOf = (items, count, maxLength, maxCombined = Infinity) => {
+  const names = [];
+  let length = 0;
+  if (Array.isArray(items)) {
+    for (const item of items) {
+      const name = clean(item?.name, maxLength, false);
+      if (!name) continue;
+      length += (names.length ? 2 : 0) + name.length;
+      names.push(name);
+      if (names.length === count || length >= maxCombined) break;
+    }
+  }
+  return names;
+};
+
 const mapSummary = (raw, res) => {
   const key = raw && typeof raw.path_word === 'string' ? raw.path_word.trim() : '';
   const title = clean(raw && raw.name, 256, false);
   if (!SAFE_KEY.test(key) || !title) return null;
-  const authors = Array.isArray(raw.author)
-    ? raw.author.map(a => clean(a && a.name, 80, false)).filter(Boolean)
-    : [];
-  const tags = Array.isArray(raw.theme)
-    ? raw.theme.map(t => clean(t && t.name, 48, false)).filter(Boolean)
-    : [];
+  const authors = namesOf(raw.author, Infinity, 80, 256);
+  const tags = namesOf(raw.theme, 32, 48);
   const cover = applyResolution(raw.cover, res);
   const item = { key, title };
   if (authors.length > 0) item.author = authors.join(', ').slice(0, 256);
-  if (tags.length > 0) item.tags = tags.slice(0, 32);
+  if (tags.length > 0) item.tags = tags;
   if (cover) item.cover = cover;
   return item;
 };
 
-const parseDateMs = text => {
+const DAY_MS = 86400000;
+const parseDateDays = text => {
   if (typeof text !== 'string') return 0;
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(text.trim());
   if (!m) return 0;
   const ms = Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
-  return Number.isFinite(ms) && ms > 0 ? ms : 0;
+  return Number.isFinite(ms) && ms > 0 ? ms / DAY_MS : 0;
 };
 
 const httpGet = (uri, prefs, continuation) => ({
@@ -152,7 +178,8 @@ const browseList = isLatest => (input, state) => {
   if (!env) return fail('corrupt');
   if (env.rateLimited) return fail('rateLimited');
   if (env.badStatus) return fail('network');
-  const list = Array.isArray(env.results.list) ? env.results.list : [];
+  const list = env.results.list;
+  if (!Array.isArray(list) || list.length > 500) return fail('corrupt');
   const res = resolutionOf(prefs);
   const items = list.map(row => mapSummary(row, res)).filter(Boolean);
   const total = typeof env.results.total === 'number' ? env.results.total : 0;
@@ -178,7 +205,8 @@ const search = (input, state) => {
   if (!env) return fail('corrupt');
   if (env.rateLimited) return fail('rateLimited');
   if (env.badStatus) return fail('network');
-  const list = Array.isArray(env.results.list) ? env.results.list : [];
+  const list = env.results.list;
+  if (!Array.isArray(list) || list.length > 500) return fail('corrupt');
   const res = resolutionOf(prefs);
   const items = list.map(row => mapSummary(row, res)).filter(Boolean);
   const total = typeof env.results.total === 'number' ? env.results.total : 0;
@@ -202,9 +230,7 @@ const details = (input, state) => {
   if (!comic || typeof comic !== 'object') return fail('corrupt');
   const title = clean(comic.name, 256, false);
   if (!title) return fail('corrupt');
-  const authors = Array.isArray(comic.author)
-    ? comic.author.map(a => clean(a && a.name, 80, false)).filter(Boolean)
-    : [];
+  const authors = namesOf(comic.author, Infinity, 80, 256);
   const tags = [];
   if (comic.region && comic.region.display) {
     const r = clean(comic.region.display, 48, false);
@@ -212,6 +238,7 @@ const details = (input, state) => {
   }
   if (Array.isArray(comic.theme)) {
     for (const t of comic.theme) {
+      if (tags.length === 64) break;
       const name = clean(t && t.name, 48, false);
       if (name && !tags.includes(name)) tags.push(name);
     }
@@ -222,7 +249,7 @@ const details = (input, state) => {
   const item = { key: state.key, title };
   if (authors.length > 0) item.author = authors.join(', ').slice(0, 256);
   if (status) item.status = status;
-  if (tags.length > 0) item.tags = tags.slice(0, 64);
+  if (tags.length > 0) item.tags = tags;
   if (description) item.description = description;
   if (cover) item.cover = cover;
   return done(item);
@@ -242,26 +269,13 @@ const chapters = (input, state) => {
   if (env.rateLimited) return fail('rateLimited');
   if (env.badStatus) return fail('network');
 
-  const finalize = rows => {
-    const out = [];
-    const seen = Object.create(null);
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      if (!r || !SAFE_KEY.test(r[0]) || seen[r[0]]) continue;
-      seen[r[0]] = true;
-      const entry = { key: r[0], title: r[1] };
-      if (r[2]) entry.scanlator = r[2];
-      if (r[3] > 0) entry.uploadDate = r[3];
-      out.push(entry);
-    }
-    return out.length > 0 ? done(out) : fail('corrupt');
-  };
-
   if (state.step === 'groups') {
     const rawGroups = env.results.groups;
     const queue = [];
     if (rawGroups && typeof rawGroups === 'object') {
       const keys = Object.keys(rawGroups);
+      // 每组最短的 ["a","b",0] 也需 11 字节，过大的分组表无需排序。
+      if (keys.length * 11 > MAX_CONT_BYTES) return fail('corrupt');
       keys.sort((a, b) => (a === 'default' ? -1 : b === 'default' ? 1 : a.localeCompare(b)));
       for (const k of keys) {
         const g = rawGroups[k];
@@ -277,42 +291,59 @@ const chapters = (input, state) => {
     const [gPath] = queue[0];
     const uri = apiBase(prefs) + '/comic/' + __urlEncode(key) + '/group/' + __urlEncode(gPath) +
       '/chapters?limit=' + CHAPTER_LIMIT + '&offset=0&_update=true';
-    const nextState = { step: 'page', key, queue, idx: 0, calls: 1, rows: [] };
+    const nextState = { step: 'page', key, queue, idx: 0, pages: [] };
     return fitsContinuation(nextState) ? httpGet(uri, prefs, nextState) : fail('corrupt');
   }
 
-  const list = Array.isArray(env.results.list) ? env.results.list : [];
-  const total = typeof env.results.total === 'number' ? env.results.total : 0;
-  const rows = Array.isArray(state.rows) ? state.rows : [];
-  const queue = state.queue;
-  const idx = state.idx;
+  const { list, total, offset } = env.results;
+  const { queue, idx, pages } = state;
   const cur = queue[idx];
-  const groupName = cur[1];
+  if (!Array.isArray(list) || !list.length || list.length > CHAPTER_LIMIT ||
+      !Number.isSafeInteger(total) || total < cur[2] + list.length ||
+      (offset !== undefined && offset !== cur[2]) ||
+      (cur[2] > 0 && cur[3] !== total)) return fail('corrupt');
 
-  for (let i = 0; i < list.length; i++) {
-    const c = list[i];
-    const cid = c && typeof c.uuid === 'string' ? c.uuid.trim() : '';
-    const cname = clean(c && c.name, 200, false);
-    if (!SAFE_KEY.test(cid) || !cname) continue;
-    rows.push([cid, cname, groupName, parseDateMs(c.datetime_created) + i]);
+  // 分组名只存一份，日期只存 UTC 日数，末步按原页内序号还原毫秒值。
+  const rows = [];
+  for (const chapter of list) {
+    const chapterKey = typeof chapter?.uuid === 'string' ? chapter.uuid.trim() : '';
+    const title = clean(chapter?.name, 200, false);
+    if (!SAFE_KEY.test(chapterKey) || !title) return fail('corrupt');
+    rows.push([chapterKey, title, parseDateDays(chapter.datetime_created)]);
   }
+  pages.push([idx, rows]);
 
-  const nextOffset = cur[2] + CHAPTER_LIMIT;
+  const nextOffset = cur[2] + list.length;
   let nextIdx = idx;
-  if (list.length > 0 && nextOffset < total) {
-    queue[idx] = [cur[0], cur[1], nextOffset];
+  if (nextOffset < total) {
+    queue[idx] = [cur[0], cur[1], nextOffset, total];
   } else {
     nextIdx = idx + 1;
   }
 
-  if (nextIdx >= queue.length || state.calls >= MAX_CHAPTER_PAGES) {
-    return finalize(rows);
+  if (nextIdx >= queue.length) {
+    const chapters = [];
+    const groups = new Map();
+    for (const [group, entries] of pages) {
+      for (let index = 0; index < entries.length; index++) {
+        const [chapterKey, title, days] = entries[index];
+        // 同一分组内重复说明翻页异常。跨组复用同一章键时沿用首次出现的位置。
+        if (groups.get(chapterKey) === group) return fail('corrupt');
+        const duplicate = groups.has(chapterKey);
+        groups.set(chapterKey, group);
+        if (duplicate) continue;
+        const entry = { key: chapterKey, title, scanlator: queue[group][1] };
+        const uploadDate = days * DAY_MS + index;
+        if (uploadDate > 0) entry.uploadDate = uploadDate;
+        chapters.push(entry);
+      }
+    }
+    return done(chapters);
   }
 
-  const nextState = { step: 'page', key, queue, idx: nextIdx, calls: state.calls + 1, rows };
-  if (!fitsContinuation(nextState)) {
-    return finalize(rows);
-  }
+  // 不把被请求次数或续页容量截断的章节表作为完整目录交给宿主。
+  const nextState = { step: 'page', key, queue, idx: nextIdx, pages };
+  if (pages.length >= MAX_CHAPTER_PAGES || !fitsContinuation(nextState)) return fail('corrupt');
 
   const target = queue[nextIdx];
   const uri = apiBase(prefs) + '/comic/' + __urlEncode(key) + '/group/' + __urlEncode(target[0]) +
@@ -334,7 +365,7 @@ const pages = (input, state) => {
   if (env.rateLimited) return fail('rateLimited');
   if (env.badStatus) return fail('network');
   const chapter = env.results.chapter;
-  if (!chapter || !Array.isArray(chapter.contents) || chapter.contents.length === 0) return fail('corrupt');
+  if (!Array.isArray(chapter?.contents) || !chapter.contents.length || chapter.contents.length >= 10000) return fail('corrupt');
   const contents = chapter.contents;
   const words = Array.isArray(chapter.words) && chapter.words.length === contents.length ? chapter.words : null;
   const ordered = words
@@ -355,7 +386,7 @@ const resolveLink = (input, state) => {
   const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
   if (!match || !ALLOWED_LINK_HOSTS.includes(match[1].toLowerCase())) return done(null);
   const mangaKey = match[2];
-  if (!SAFE_KEY.test(mangaKey) || mangaKey === '.' || mangaKey === '..') return done(null);
+  if (!SAFE_KEY.test(mangaKey)) return done(null);
   return done({ mangaKey });
 };
 

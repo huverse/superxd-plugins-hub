@@ -91,19 +91,15 @@
   uniqueValues('languages').forEach(value => language?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(languageName[value] || value)}</option>`));
   uniqueValues('ratings').forEach(value => rating?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(ratingName[value] || value)}</option>`));
 
-  const packageLogos = {
-    'community.zh.baozimanhua': 'bun',
-    'community.zh.copymanga': 'cat',
-    'community.zh.hipmh': 'hipmh',
-    'community.zh.manwayuplus': 'frog',
-  };
+  const packageLogo = item => item.iconData
+    ? `<img class="logo" width="43" height="43" src="${esc(item.iconData)}" alt="">`
+    : '<svg class="logo icon" aria-hidden="true"><use href="#book"></use></svg>';
   const row = item => {
-    const logo = packageLogos[item.id] || 'brand';
     const lang = (item.languages || []).map(value => `<span class="badge">${esc(languageName[value] || value)}</span>`).join('');
     const rates = (item.ratings || []).map(value => `<span class="badge rating">${esc(ratingName[value] || value)}</span>`).join('');
     const shortHash = text(item.sha256).slice(0, 12) + (text(item.sha256).length > 12 ? '…' : '');
     return `<article class="row" data-id="${esc(item.id)}">
-      <div class="identity"><svg class="logo" aria-hidden="true"><use href="#${logo}"></use></svg><div><strong>${esc(item.name)}</strong><span class="sub">${esc(item.id)}</span></div></div>
+      <div class="identity">${packageLogo(item)}<div><strong>${esc(item.name)}</strong><span class="sub">${esc(item.id)}</span></div></div>
       <div class="badges">${lang}${rates}</div>
       <div class="version">v${esc(item.version)}</div>
       <div class="size">${esc(bytes(item.size))}</div>
@@ -147,7 +143,7 @@
     if (!item) return;
     const preview = item.notesVersion && item.notesVersion !== item.version
       ? ` · 源码 v${esc(item.notesVersion)}（尚未发布）` : '';
-    openDetails(item, `<div class="detail-meta">${(item.languages || []).map(value => `<span class="badge">${esc(languageName[value] || value)}</span>`).join('')}${(item.ratings || []).map(value => `<span class="badge rating">${esc(ratingName[value] || value)}</span>`).join('')}<span class="badge">${esc(bytes(item.size))}</span></div>
+    openDetails(item, `<div class="detail-meta">${packageLogo(item)}${(item.languages || []).map(value => `<span class="badge">${esc(languageName[value] || value)}</span>`).join('')}${(item.ratings || []).map(value => `<span class="badge rating">${esc(ratingName[value] || value)}</span>`).join('')}<span class="badge">${esc(bytes(item.size))}</span></div>
       <h3>图源简介 · Info</h3><p>${esc(item.summary || '此扩展未提供摘要。')}</p>
       <h3>更新记录 · Update${preview}</h3><p>${esc(item.changelog || '此扩展未提供更新说明。')}</p>
       <h3>声明的网络域名与请求头</h3><div class="network">${networkMarkup(item.network)}</div>
@@ -306,7 +302,7 @@
     selectTab(0);
   });
   const promptGroups = [
-    ['新增图源', 'book', ['请在本仓库新增【网站】的 SuperXD .sxdmanga 图源。先确认公开可访问且无需绕过登录或验证码，按现有 SDK 实现 manifest.json、index.js、LICENSE、changelog.md 和 samples/suite.json，完成离线回放后报告证据。', '把【网站】接入为中文图源，支持 popular、latest、search、filters、details、chapters、pages 和 resolveLink。网络权限仅列实际 HTTPS 路径，请给出兼容当前 Engine 与 Engine v2 的实现和样本。']],
+    ['新增图源', 'book', ['请在本仓库新增【网站】的 SuperXD .sxdmanga 图源。先确认公开可访问且无需绕过登录或验证码，按现有 SDK 实现 manifest.json、index.js、LICENSE、官方图标 icon.png 或 icon.webp、changelog.md 和 samples/suite.json，完成离线回放后报告证据。', '把【网站】接入为中文图源，支持 popular、latest、search、filters、details、chapters、pages 和 resolveLink。网络权限仅列实际 HTTPS 路径，请给出兼容当前 Engine 与 Engine v2 的实现和样本。']],
     ['修复图源', 'shield', ['检查【图源 ID】从列表、搜索到图片的失败步骤。先用 samples/suite.json 重现，再修复最小范围，补一个回归场景和 node --check 结果，禁止把真实凭据写入脚本。', '【作品链接】从搜索能打开但从书架失败。核对 SAFE_KEY、旧收藏键、章节分页和图片去重，给出修复依据并离线复验。']],
     ['增强功能', 'stars', ['给【图源 ID】添加【筛选或偏好】。为每个 option 提供自然中文 optionLabels 和 hint，保留旧默认值，确认 network、游标和 continuation 预算后补离线场景。', '为【图源 ID】增加 resolveLink 粘贴网址直达作品。只接受清单白名单域名、拒绝凭据和冒充域名，验证 SAFE_KEY，并让旧 Engine 的其他入口完全不变。']],
     ['反爬与过盾', 'shield', ['【网站】出现 Cloudflare 或人工验证。请先确认站点是否允许访问，优先 NeedInteraction 和受限 WebView 桥接，不执行、解码或规避混淆脚本，也不保存会话凭据。无法稳定读取图片时请明确跳过。']],

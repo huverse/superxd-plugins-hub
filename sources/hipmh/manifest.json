@@ -1,7 +1,7 @@
 {
   "id": "community.zh.hipmh",
   "name": "嬉皮漫畫",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -9,73 +9,97 @@
     {
       "origin": "https://m.hipmh.com",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://hipmh.com",
       "pathPrefix": "/works/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://hipapi1.s3file.top",
       "pathPrefix": "/v1/search",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://hipapi1.s3file.top",
       "pathPrefix": "/v1/mangas",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://hipapi1.s3file.top",
       "pathPrefix": "/v1/manga/chapters",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://hipapi1.s3file.top",
       "pathPrefix": "/v2/chapter",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://reader.hipmh.top",
       "pathPrefix": "/chapter/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "metadata"
     },
     {
       "origin": "https://cover.s3imgs.top",
       "pathPrefix": "/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image"
     },
     {
       "origin": "https://hip-tx-1.s3imgs.top",
       "pathPrefix": "/i/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image"
     },
     {
       "origin": "https://hip-cf-1.s3imgs.top",
       "pathPrefix": "/i/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image"
     },
     {
       "origin": "https://hip-tx-s1.s3imgs.top",
       "pathPrefix": "/i/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image"
     },
     {
       "origin": "https://hip-cf-s1.s3imgs.top",
       "pathPrefix": "/i/",
-      "methods": ["GET"],
+      "methods": [
+        "GET"
+      ],
       "purpose": "image"
     }
   ],
@@ -89,13 +113,25 @@
       "name": "嬉皮漫畫",
       "language": "zh",
       "rating": "adults",
-      "capabilities": ["popular", "latest", "search", "filters", "details", "chapters", "pages", "resolveLink"],
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink"
+      ],
       "preferences": [
         {
           "id": "readingLine",
           "label": "阅读线路",
           "type": "choice",
-          "options": ["line1", "line2"],
+          "options": [
+            "line1",
+            "line2"
+          ],
           "optionLabels": {
             "line1": "线路 1",
             "line2": "线路 2"
@@ -107,7 +143,10 @@
           "id": "chineseVariant",
           "label": "简繁转换",
           "type": "choice",
-          "options": ["simplified", "traditional"],
+          "options": [
+            "simplified",
+            "traditional"
+          ],
           "optionLabels": {
             "simplified": "简体中文",
             "traditional": "繁體中文"
@@ -121,7 +160,37 @@
           "id": "browse",
           "label": "榜单与分类",
           "type": "select",
-          "options": ["/popularity", "/weekly", "/", "/#recent", "/new-releases", "/completed", "/random", "/category/cn", "/category/ko", "/category/jp", "/genre/xi-tong", "/genre/xuan-huan", "/genre/chuan-yue", "/genre/da-nv-zhu", "/genre/ni-xi", "/genre/wu-xia", "/genre/chong-sheng", "/genre/dong-zuo", "/genre/mao-xian", "/genre/fu-chou", "/genre/yi-neng", "/genre/ju-qing", "/genre/gong-dou", "/tag/gao-fen-han-man", "/tag/gao-fen-guo-man", "/tag/ren-qi-bang-xin-shang-bang", "/tag/wan-jie-bang-xin-shang-bang", "/status/ongoing", "/status/completed"],
+          "options": [
+            "/popularity",
+            "/weekly",
+            "/",
+            "/#recent",
+            "/new-releases",
+            "/completed",
+            "/random",
+            "/category/cn",
+            "/category/ko",
+            "/category/jp",
+            "/genre/xi-tong",
+            "/genre/xuan-huan",
+            "/genre/chuan-yue",
+            "/genre/da-nv-zhu",
+            "/genre/ni-xi",
+            "/genre/wu-xia",
+            "/genre/chong-sheng",
+            "/genre/dong-zuo",
+            "/genre/mao-xian",
+            "/genre/fu-chou",
+            "/genre/yi-neng",
+            "/genre/ju-qing",
+            "/genre/gong-dou",
+            "/tag/gao-fen-han-man",
+            "/tag/gao-fen-guo-man",
+            "/tag/ren-qi-bang-xin-shang-bang",
+            "/tag/wan-jie-bang-xin-shang-bang",
+            "/status/ongoing",
+            "/status/completed"
+          ],
           "optionLabels": {
             "/popularity": "人气榜",
             "/weekly": "本周热门",
@@ -159,13 +228,66 @@
           "id": "sort",
           "label": "分类排序",
           "type": "sort",
-          "options": ["updated", "popular", "latest"],
+          "options": [
+            "updated",
+            "popular",
+            "latest"
+          ],
           "optionLabels": {
             "updated": "最近更新",
             "popular": "人气最高",
             "latest": "最新上架"
           },
           "hint": "仅用于分类、题材、标签和连载状态，榜单沿用站点排名。"
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "readingLine",
+          "label": "阅读线路",
+          "kind": "image",
+          "options": [
+            {
+              "value": "line1",
+              "probeUri": "https://hip-tx-1.s3imgs.top/i/",
+              "method": "GET",
+              "purpose": "image",
+              "headers": {
+                "referer": "https://reader.hipmh.top/",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              },
+              "expectedStatuses": [
+                200,
+                204,
+                301,
+                302,
+                303,
+                307,
+                308,
+                404
+              ]
+            },
+            {
+              "value": "line2",
+              "probeUri": "https://hip-cf-1.s3imgs.top/i/",
+              "method": "GET",
+              "purpose": "image",
+              "headers": {
+                "referer": "https://reader.hipmh.top/",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              },
+              "expectedStatuses": [
+                200,
+                204,
+                301,
+                302,
+                303,
+                307,
+                308,
+                404
+              ]
+            }
+          ]
         }
       ]
     }

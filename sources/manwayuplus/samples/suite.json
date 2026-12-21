@@ -1307,6 +1307,32 @@
           "failure": "NeedInteraction"
         }
       ]
+    },
+    {
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/63/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"id\":63,\"title\":\"A1 原著乾坤與頭髮🎨\",\"intro\":\"新遊戲与鐘聲\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "63"
+          },
+          "expect": {
+            "key": "63",
+            "title": "A1 原著乾坤与头发🎨",
+            "description": "新游戏与钟声"
+          }
+        }
+      ]
     }
   ]
 }

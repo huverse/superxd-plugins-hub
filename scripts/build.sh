@@ -26,7 +26,7 @@ export PUB_HOSTED_URL="${PUB_HOSTED_URL:-https://pub.dev}"
 
 PKG_DIR="$REPO_DIR/build/packages"
 # 仅清理已生成的包和旁文件，避免将已下架的旧包重新签入目录。
-if [[ -L "$REPO_DIR/build" || -L "$PKG_DIR" || -L "$REPO_DIR/dist" ]]; then
+if [[ -L "$REPO_DIR/build" || -L "$PKG_DIR" || -L "$REPO_DIR/dist" || -L "$REPO_DIR/dist/icons" || -L "$REPO_DIR/dist/plugins" ]]; then
   echo "构建目录不能是符号链接。" >&2
   exit 1
 fi
@@ -46,7 +46,7 @@ for src in "$REPO_DIR"/sources/*; do
   echo "=== 离线回放并打包 $name ==="
   dart run tool/manga_runner.dart "$src"
   dart run tool/manga_plugin_pack.dart "$src" "$PKG_DIR/$name.sxdmanga"
-  python3 "$REPO_DIR/scripts/build_portal.py" --metadata "$name"
+  python3 "$REPO_DIR/scripts/build_portal.py" --metadata "$name" --require-icons
 done
 
 echo "=== 签发第三方目录 ==="
@@ -68,9 +68,10 @@ if [ -n "$BASE_URL" ]; then
   CATALOG_ARGS+=(--base-url "$BASE_URL")
 fi
 
+# 同一目录工具从包提取图标，先写 dist/icons/<sha256>.<ext>，再发布带摘要和地址的目录。
 dart run "${CATALOG_ARGS[@]}"
 
 echo "=== 复验第三方目录 ==="
 dart run tool/content_signing.dart check-manga "$REPO_DIR/dist/catalog.json" --third-party
 
-python3 "$REPO_DIR/scripts/build_portal.py" --base-url "$BASE_URL"
+python3 "$REPO_DIR/scripts/build_portal.py" --base-url "$BASE_URL" --require-icons

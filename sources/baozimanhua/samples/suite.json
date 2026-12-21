@@ -172,6 +172,39 @@
           "expect": { "items": [], "nextCursor": null }
         }
       ]
+    },
+    {
+      "source": "baozimanhua",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/comic/paged",
+          "response": {
+            "status": 200,
+            "body": "<HEAD><a href=\"?section_slot=1&chapter_slot=4\">占位</a></HEAD><div id=\"chapter-items\"><script><a href=\"?section_slot=0&chapter_slot=9\">占位</a></script><a href=\"?section_slot=0&amp;chapter_slot=1\"><span>第一话 &amp; 序</span></a><a href=\"?section_slot=0&chapter_slot=1\">重复</a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://tw.webmota.com/comic/broken",
+          "response": {
+            "status": 200,
+            "body": "<a href=\"?section_slot=0&chapter_slot=1\">缺失闭合<a href=\"?section_slot=0&chapter_slot=2\">下一话</a>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "paged"},
+          "expect": [{"key": "0_1", "title": "第一话 & 序"}]
+        },
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "broken"},
+          "failure": "corrupt"
+        }
+      ]
     }
   ]
 }

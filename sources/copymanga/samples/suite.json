@@ -205,6 +205,75 @@
           "expect": {"items": [], "nextCursor": null}
         }
       ]
+    },
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic2/paged",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"groups\":{\"default\":{\"name\":\"正篇\",\"count\":3}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=0&_update=true",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":3,\"offset\":0,\"list\":[{\"uuid\":\"a\",\"name\":\"启程🌙\",\"datetime_created\":\"2026-01-02\"},{\"uuid\":\"b\",\"name\":\"次日\",\"datetime_created\":\"2026-01-02\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=2&_update=true",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":3,\"offset\":2,\"list\":[{\"uuid\":\"c\",\"name\":\"归来\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic2/broken",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"groups\":{}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=0&_update=true",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":2,\"list\":[{\"uuid\":\"a\",\"name\":\"首章\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy4000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=1&_update=true",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":2,\"offset\":1,\"list\":[]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "paged"},
+          "expect": [
+            {"key": "a", "title": "启程🌙", "scanlator": "正篇", "uploadDate": 1767312000000},
+            {"key": "b", "title": "次日", "scanlator": "正篇", "uploadDate": 1767312000001},
+            {"key": "c", "title": "归来", "scanlator": "正篇"}
+          ]
+        },
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "broken"},
+          "failure": "corrupt"
+        }
+      ]
     }
   ]
 }

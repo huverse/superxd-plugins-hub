@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +19,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("manifest.json", "index.js", "LICENSE", "changelog.md", "samples/suite.json")
+ICON_NAMES = ("icon.png", "icon.webp")
+ICON_LIMIT = 128 * 1024
 SEMVER = re.compile(
     r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
@@ -162,6 +166,80 @@ def _check_manifest(manifest: Any, path: Path, seen_ids: set[str], seen_pairs: s
                 _check_option(item, where, group, errors)
 
 
+def validate_icon(name: str, data: bytes) -> None:
+    if not 0 < len(data) <= ICON_LIMIT:
+        raise ValueError("图标须非空且不超过 128 KiB")
+    if name == "icon.png":
+        if (not data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+                or not data.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82")):
+            raise ValueError("PNG 图标头尾无效")
+        width, height = struct.unpack_from(">II", data, 16)
+        offset, has_pixels = 8, False
+        while offset < len(data):
+            size = int.from_bytes(data[offset:offset + 4], "big")
+            end = offset + 8 + size
+            chunk = data[offset + 4:offset + 8]
+            if (end + 4 > len(data) or zlib.crc32(data[offset + 4:end]) != int.from_bytes(data[end:end + 4], "big")
+                    or (chunk == b"IEND" and end + 4 != len(data))):
+                raise ValueError("PNG 图标数据块或校验和无效")
+            if chunk == b"acTL" and int.from_bytes(data[offset + 8:offset + 12], "big") > 1:
+                raise ValueError("图标须为静态图片")
+            if chunk == b"IDAT" and size > 0:
+                has_pixels = True
+            offset = end + 4
+        if not has_pixels:
+            raise ValueError("PNG 图标缺少图像数据")
+    elif name == "icon.webp":
+        if (data[:4] != b"RIFF" or data[8:12] != b"WEBP"
+                or int.from_bytes(data[4:8], "little") != len(data) - 8):
+            raise ValueError("WebP 图标头或长度无效")
+        offset, has_pixels = 12, False
+        while offset < len(data):
+            chunk = data[offset:offset + 4]
+            chunk_size = int.from_bytes(data[offset + 4:offset + 8], "little")
+            if chunk in (b"ANIM", b"ANMF"):
+                raise ValueError("图标须为静态图片")
+            if chunk in (b"VP8L", b"VP8 ") and chunk_size > 0:
+                has_pixels = True
+            offset += 8 + chunk_size + (chunk_size & 1)
+            if offset > len(data):
+                raise ValueError("WebP 图标数据块越界")
+        if not has_pixels:
+            raise ValueError("WebP 图标缺少图像数据")
+        kind = data[12:16]
+        if kind == b"VP8X" and len(data) >= 30:
+            if data[20] & 2:
+                raise ValueError("图标须为静态图片")
+            width = int.from_bytes(data[24:27], "little") + 1
+            height = int.from_bytes(data[27:30], "little") + 1
+        elif kind == b"VP8L" and len(data) >= 25 and data[20] == 0x2f:
+            bits = int.from_bytes(data[21:25], "little")
+            width, height = (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
+        elif kind == b"VP8 " and len(data) >= 30 and data[23:26] == b"\x9d\x01\x2a":
+            width, height = (value & 0x3fff for value in struct.unpack_from("<HH", data, 26))
+        else:
+            raise ValueError("WebP 图标缺少有效尺寸")
+    else:
+        raise ValueError("图标仅支持 icon.png 或 icon.webp")
+    if not (1 <= width <= 1024 and 1 <= height <= 1024):
+        raise ValueError("图标尺寸须在 1 至 1024 像素内")
+
+
+def read_source_icon(source: Path, *, required: bool) -> tuple[str, bytes] | None:
+    paths = [source / name for name in ICON_NAMES if (source / name).exists() or (source / name).is_symlink()]
+    if not paths and not required:
+        return None
+    if len(paths) != 1:
+        raise ValueError("图源须有且仅有一个 icon.png 或 icon.webp")
+    path = paths[0]
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("图标须为普通文件，不能是符号链接")
+    with path.open("rb") as icon:
+        data = icon.read(ICON_LIMIT + 1)
+    validate_icon(path.name, data)
+    return path.name, data
+
+
 def _read_package(package: Path, errors: list[str]) -> dict[str, str]:
     """遍历一次，拒绝符号链接和密钥文件，不读取它们的内容。"""
     texts = {}
@@ -178,6 +256,11 @@ def _read_package(package: Path, errors: list[str]) -> dict[str, str]:
             errors.append(_error(path, "仅允许普通文件"))
             continue
         relative = path.relative_to(package).as_posix()
+        if relative in ICON_NAMES:
+            continue
+        if relative.lower().startswith("icon."):
+            errors.append(_error(path, "图标仅支持 icon.png 或 icon.webp"))
+            continue
         try:
             if path.stat().st_size == 0:
                 errors.append(_error(path, "文件不能为空"))
@@ -248,6 +331,10 @@ def check_repository(root: Path | str = ROOT) -> list[str]:
                 errors.append(_error(package, "图源目录须为可见普通目录"))
                 continue
             texts = _read_package(package, errors)
+            try:
+                read_source_icon(package, required=family == "sources")
+            except (ValueError, OSError) as exc:
+                errors.append(_error(package, str(exc)))
             if "changelog.md" in texts:
                 try:
                     parse_changelog(texts["changelog.md"])

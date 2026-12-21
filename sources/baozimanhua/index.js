@@ -4,7 +4,7 @@ const READER_HOSTS = ['appgb-vdkr.baozimh.com', 'appgb1-vdkr.baozimh.com', 'appg
 const COVER_HOSTS = ['s1.baozicdn.com', 's.baozicdn.com', 's1.bzcdn.net'];
 const IMAGE_HOSTS = ['baozicdn.com', 'bzcdn.net'];
 const IMAGE_SUFFIXES = ['.baozicdn.com', '.bzcdn.net'];
-const SAFE_KEY = /^[a-zA-Z0-9_:.~-]{1,512}$/;
+const SAFE_KEY = /^(?!\.{1,2}$)[a-zA-Z0-9_:.~-]{1,512}$/;
 const CHAPTER_KEY = /^(\d+)_(\d+)$/;
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
 
@@ -12,7 +12,7 @@ const done = value => ({ type: 'Done', value });
 const fail = code => ({ type: 'Fail', code });
 
 const decodeEntities = text =>
-  text
+  !text.includes('&') ? text : text
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
@@ -30,7 +30,7 @@ const decodeEntities = text =>
 
 const clean = (value, maxLen, keepNewlines) => {
   if (typeof value !== 'string') return '';
-  let text = decodeEntities(value.replace(/<[^>]+>/g, ' '));
+  let text = decodeEntities(value.includes('<') ? value.replace(/<[^<>]+>/g, ' ') : value);
   text = keepNewlines
     ? text.replace(/\r\n?/g, '\n').replace(/[\x00-\x09\x0b-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, '')
     : text.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ');
@@ -53,12 +53,12 @@ const resolveLink = (input, state) => {
   const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
   if (!match || !SITE_HOSTS.includes(match[1].toLowerCase())) return done(null);
   const mangaKey = match[2];
-  if (!SAFE_KEY.test(mangaKey) || mangaKey === '.' || mangaKey === '..') return done(null);
+  if (!SAFE_KEY.test(mangaKey)) return done(null);
   return done({ mangaKey });
 };
 
 const hostOf = url => {
-  const m = /^https:\/\/([^\/:?#]+)/i.exec(url);
+  const m = /^https:\/\/([a-z0-9.-]+)(?::443)?(?:[/?]|$)/i.exec(url);
   return m ? m[1].toLowerCase() : '';
 };
 
@@ -115,19 +115,35 @@ const checkHttp = input => {
   return null;
 };
 
-const stripHeadNoise = html =>
-  html
-    .replace(/<head\b[\s\S]*?<\/head>/gi, '')
-    .replace(/<style\b[\s\S]*?<\/style>/gi, '')
-    .replace(/<script\b[\s\S]*?<\/script>/gi, '');
+// 跳过整个页头、脚本和样式。缺少闭合标签时停止，避免从每个起点重扫余下全文。
+const stripHeadNoise = html => {
+  const start = /<(head|style|script)\b/gi;
+  const ends = { head: /<\/head\s*>/gi, style: /<\/style\s*>/gi, script: /<\/script\s*>/gi };
+  const parts = [];
+  let cursor = 0;
+  let match;
+  while ((match = start.exec(html)) !== null) {
+    if (match.index > cursor) parts.push(html.slice(cursor, match.index));
+    const end = ends[match[1].toLowerCase()];
+    end.lastIndex = start.lastIndex;
+    if (!end.test(html)) return parts.join('');
+    cursor = start.lastIndex = end.lastIndex;
+  }
+  if (!cursor) return html;
+  parts.push(html.slice(cursor));
+  return parts.join('');
+};
 
 const parseCards = (html, prefs) => {
   const body = stripHeadNoise(html);
-  const parts = body.split(/<div\s+class="comics-card\b/i);
+  const cards = /<div\s+class="comics-card\b/gi;
   const items = [];
   const seen = Object.create(null);
-  for (let i = 1; i < parts.length; i++) {
-    const chunk = parts[i].slice(0, 3000);
+  let card = cards.exec(body);
+  while (card) {
+    const start = cards.lastIndex;
+    card = cards.exec(body);
+    const chunk = body.slice(start, Math.min(start + 3000, card ? card.index : body.length));
     const linkM = /href="\/comic\/([a-zA-Z0-9_:.~-]+)(?:[/?#"]|$)/i.exec(chunk);
     if (!linkM || !SAFE_KEY.test(linkM[1])) continue;
     const key = linkM[1];
@@ -152,13 +168,15 @@ const parseCards = (html, prefs) => {
     const tabRe = /<span[^>]*class="[^"]*\btab\b[^"]*"[^>]*>([\s\S]*?)<\/span>/gi;
     let tm;
     while ((tm = tabRe.exec(chunk)) !== null) {
+      if (tags.length === 32) break;
       const name = clean(tm[1], 48, false);
       if (name && !tags.includes(name)) tags.push(name);
     }
-    if (tags.length > 0) item.tags = tags.slice(0, 32);
+    if (tags.length > 0) item.tags = tags;
     items.push(item);
+    if (items.length > 500) return fail('corrupt');
   }
-  return items;
+  return done({ items, nextCursor: null });
 };
 
 const popular = (input, state) => {
@@ -182,7 +200,7 @@ const popular = (input, state) => {
   const err = checkHttp(input);
   if (err) return fail(err);
   const parsed = JSON.parse(input.response.body);
-  if (!parsed || !Array.isArray(parsed.items)) return fail('corrupt');
+  if (!Array.isArray(parsed?.items) || parsed.items.length > 500) return fail('corrupt');
   const items = [];
   for (const raw of parsed.items) {
     const key = raw && typeof raw.comic_id === 'string' ? raw.comic_id.trim() : '';
@@ -196,11 +214,12 @@ const popular = (input, state) => {
     const tags = [];
     if (Array.isArray(raw.type_names)) {
       for (const t of raw.type_names) {
+        if (tags.length === 32) break;
         const name = clean(t, 48, false);
         if (name && !tags.includes(name)) tags.push(name);
       }
     }
-    if (tags.length > 0) item.tags = tags.slice(0, 32);
+    if (tags.length > 0) item.tags = tags;
     items.push(item);
   }
   const nextCursor = parsed.next && items.length > 0 ? String(state.page + 1) : null;
@@ -215,7 +234,7 @@ const latest = (input, state) => {
   }
   const err = checkHttp(input);
   if (err) return fail(err);
-  return done({ items: parseCards(input.response.body, prefs), nextCursor: null });
+  return parseCards(input.response.body, prefs);
 };
 
 const search = (input, state) => {
@@ -228,7 +247,7 @@ const search = (input, state) => {
   }
   const err = checkHttp(input);
   if (err) return fail(err);
-  return done({ items: parseCards(input.response.body, prefs), nextCursor: null });
+  return parseCards(input.response.body, prefs);
 };
 
 const mapStatus = tags => {
@@ -251,7 +270,9 @@ const details = (input, state) => {
   if (err) return fail(err);
   const body = stripHeadNoise(input.response.body);
   const cut = body.indexOf('id="chapter-items"');
-  const headSlice = cut > 0 ? body.slice(0, cut) : body.slice(0, 32000);
+  const detail = body.indexOf('class="comics-detail');
+  const start = detail > 0 ? Math.max(0, body.lastIndexOf('<', detail)) : 0;
+  const headSlice = body.slice(start, cut > start ? Math.min(cut, start + 32000) : start + 32000);
   const root = __domParse(headSlice);
   const titleNode = __domSelectOne(root, 'h1.comics-detail__title') || __domSelectOne(root, 'h1');
   const title = clean(titleNode !== null ? __domText(titleNode) : '', 256, false);
@@ -269,7 +290,7 @@ const details = (input, state) => {
   }
   const tagNodes = __domSelect(root, '.tag-list span.tag');
   const rawTags = [];
-  for (const t of tagNodes) {
+  for (const t of tagNodes.slice(0, 128)) {
     const name = clean(__domText(t), 48, false);
     if (name && !rawTags.includes(name)) rawTags.push(name);
   }
@@ -297,22 +318,29 @@ const chapters = (input, state) => {
   if (err) return fail(err);
   const body = stripHeadNoise(input.response.body);
   const idx = body.indexOf('id="chapter-items"');
-  const slice = idx >= 0 ? body.slice(idx) : body;
-  const re = /<a\b[^>]*href="[^"]*section_slot=(\d+)&(?:amp;)?chapter_slot=(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+  const re = /<a\b[^<>]*href="[^"<>]*section_slot=(\d+)&(?:amp;)?chapter_slot=(\d+)[^"<>]*"[^<>]*>/gi;
+  re.lastIndex = Math.max(0, idx);
+  const boundary = /<a\b|<\/a>/gi;
   const rows = [];
   const seen = Object.create(null);
   let m;
-  while ((m = re.exec(slice)) !== null) {
+  while ((m = re.exec(body)) !== null) {
+    // 不跨过下一个链接取标题，残缺锚点也只扫描一次。
+    boundary.lastIndex = re.lastIndex;
+    const end = boundary.exec(body);
+    if (!end || end[0][1] !== '/') return fail('corrupt');
     const sec = parseInt(m[1], 10);
     const ch = parseInt(m[2], 10);
+    if (!Number.isSafeInteger(sec) || !Number.isSafeInteger(ch)) return fail('corrupt');
     const ckey = sec + '_' + ch;
     if (seen[ckey]) continue;
-    const title = clean(m[3], 200, false);
+    const title = clean(body.slice(re.lastIndex, end.index), 200, false);
     if (!title) continue;
     seen[ckey] = true;
     const entry = { key: ckey, title };
     if (sec > 0) entry.scanlator = '分卷 ' + sec;
     rows.push({ sec, ch, entry });
+    if (rows.length > 10000) return fail('corrupt');
   }
   if (rows.length === 0) return fail('corrupt');
   rows.sort((a, b) => (a.sec !== b.sec ? a.sec - b.sec : a.ch - b.ch));
@@ -334,7 +362,7 @@ const pages = (input, state) => {
   const body = stripHeadNoise(input.response.body);
   const urls = [];
   const seen = Object.create(null);
-  const re = /<img\b[^>]*class="[^"]*comic-contain__item[^"]*"[^>]*>/gi;
+  const re = /<img\b[^<>]*class="[^"<>]*comic-contain__item[^"<>]*"[^<>]*>/gi;
   let m;
   while ((m = re.exec(body)) !== null) {
     const tag = m[0];
@@ -344,6 +372,7 @@ const pages = (input, state) => {
     if (!raw || seen[raw] || !isAllowedImage(raw)) continue;
     seen[raw] = true;
     urls.push(raw);
+    if (urls.length >= 10000) return fail('corrupt');
   }
   return urls.length > 0 ? done(urls) : fail('corrupt');
 };

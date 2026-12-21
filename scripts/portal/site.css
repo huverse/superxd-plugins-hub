@@ -90,7 +90,8 @@ h2 .icon { color: var(--brand); width: 1.02em; height: 1.02em; }
 .row:last-child { border-bottom: 0; }
 .labels { min-height: 42px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; background: rgba(91,112,190,.04); }
 .row .identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
-.row .identity .logo { width: 43px; height: 43px; flex: 0 0 auto; border-radius: 12px; }
+.logo { width: 43px; height: 43px; flex: 0 0 auto; border-radius: 11px; }
+img.logo { border: 1px solid var(--line); object-fit: contain; background: var(--surface); }
 .row .identity > div { min-width: 0; }
 .row .identity strong { display: block; overflow-wrap: anywhere; font-size: 16px; }
 .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; margin-top: 1px; }
@@ -136,7 +137,7 @@ dialog::backdrop { background: rgba(10,18,49,.55); backdrop-filter: blur(5px); }
 .copy-field .icon { flex: 0 0 auto; }
 .step-actions { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 12px 17px; } #step { color: var(--muted); font-size: 12px; }
 #detail-body { padding: 17px 22px 23px; overflow: auto; } #detail-body h3 { font-size: 14px; margin: 17px 0 6px; } #detail-body h3:first-child { margin-top: 0; } #detail-body p { color: var(--muted); margin: 3px 0; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.detail-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; } .network { display: grid; gap: 8px; } .network-entry { padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--faint); } .network-entry code { overflow-wrap: anywhere; font-size: 12px; color: var(--brand); } .network-entry small { display: block; color: var(--muted); font-size: 12px; }
+.detail-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; } .network { display: grid; gap: 8px; } .network-entry { padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--faint); } .network-entry code { overflow-wrap: anywhere; font-size: 12px; color: var(--brand); } .network-entry small { display: block; color: var(--muted); font-size: 12px; }
 .detail-download { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
 #toast { position: fixed; z-index: 20; left: 50%; bottom: 28px; transform: translate(-50%, 18px); opacity: 0; padding: 10px 17px; border-radius: 99px; color: white; background: #202b55; box-shadow: 0 9px 25px rgba(0,0,0,.2); font-size: 13px; transition: opacity .22s, transform .22s; pointer-events: none; } #toast.show { opacity: 1; transform: translate(-50%, 0); }
 body.dark .btn.primary { background: #455ae1; border-color: #556aed; }
