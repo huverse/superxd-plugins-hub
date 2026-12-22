@@ -1,0 +1,1149 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/rank/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a><a class='swiper-card-item-img' href='/manga-12/' title='重复'></a><a class='top-card-img' href='https://invalid.example/' title='广告'></a><a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a><a class='top-card-img' href='/manga-35/' title='孤岛'><img src='https://cover.tuku.cc.invalid.example/35.jpg'></a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/rank/?t=1",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "12",
+                "title": "海 & 星",
+                "cover": {
+                  "url": "https://cover7.tuku.cc/12.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              },
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              },
+              {
+                "key": "35",
+                "title": "孤岛"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "browse": "rank1"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/update/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a><a class='swiper-card-item-img' href='/manga-12/' title='重复'></a><a class='top-card-img' href='https://invalid.example/' title='广告'></a><a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/update/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a><a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a><a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/update/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "12",
+                "title": "海 & 星",
+                "cover": {
+                  "url": "https://cover7.tuku.cc/12.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              },
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "update-23"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "update-23"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/search?title=%E6%B5%B7+%2B+%E6%98%9F&page=1",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a><li class='page-item cp'><a href='#' data-index='2'>2</a></li>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/search?title=%E6%B5%B7+%2B+%E6%98%9F&page=2",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a><li class='page-item cp'><a href='#' data-index='2'>2</a></li>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/search?title=X&page=1",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='search-card'><p class='empty'>当前没有数据</p></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "  "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 海 + 星 ",
+            "filters": {
+              "browse": "rank1"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "12",
+                "title": "海 & 星",
+                "cover": {
+                  "url": "https://cover7.tuku.cc/12.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": "2-bfe3fb853c91"
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "海 + 星",
+            "cursor": "2-bfe3fb853c91"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "X",
+            "cursor": "2-bfe3fb853c91"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/comics-region2-tag1-status2-order2/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='top-card-img' href='/manga-12/' title='海 &amp; 星'><img data-original='//cover7.tuku.cc/12.jpg' src='waiting.jpg'></a><div class='page-item cp'><a data-index='2'>2</a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/comics-region2-tag1-status2-order2-p2/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='swiper-card-item-img' href='/manga-23/' title='风铃'><img src='http://cover3.tuku.cc/23.jpg'></a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/comics/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='search-card'><p class='empty'>当前没有数据</p></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "region": "region2",
+              "genre": "tag1",
+              "status": "status2",
+              "sort": "order2"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "12",
+                "title": "海 & 星",
+                "cover": {
+                  "url": "https://cover7.tuku.cc/12.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": "2-9f48f4992d6c"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "region": "region2",
+              "genre": "tag1",
+              "status": "status2",
+              "sort": "order2"
+            },
+            "cursor": "2-9f48f4992d6c"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "23",
+                "title": "风铃",
+                "cover": {
+                  "url": "https://cover3.tuku.cc/23.jpg",
+                  "headers": {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                    "Referer": "https://www.tuku.cc/"
+                  }
+                }
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "browse": "comics"
+            },
+            "cursor": "2-9f48f4992d6c"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a href='/manga-12/' class='manga-cover'><img src='https://cover7.tuku.cc/12.jpg'></a><div class='manga-info-wrap'><h1>海 &amp; 星</h1><p><span>作者：</span><a href='/search?title=A'>云</a></p><p><span>状态：</span>连载中</p><h2><a>冒险</a></h2><p class='multi-ellipsis'>海上<br>起雾。</p></div><div class='manga-chapter-wrap'><div><a class='block manga-chapter-item' href='/chapter70/'><p class='title-text'><span>第123卷</span><span>(19p)</span></p></a></div></div><div class='manga-chapter-wrap'><a class='block manga-chapter-item' href='/chapter71/'><p class='title-text'><span>第451卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter72/'><p class='title-text'><span>第452453卷 星海</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter73/'><p class='title-text'><span>第454卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter74/'><p class='title-text'><span>第455456卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter75/'><p class='title-text'><span>第458卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter76/'><p class='title-text'><span>第459卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter77/'><p class='title-text'><span>第461卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter78/'><p class='title-text'><span>第462463卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter70/'><p class='title-text'><span>重复</span><span>(19p)</span></p></a></div><a class='block manga-chapter-item' href='/chapter90/'><p class='title-text'><span>推荐</span><span>(19p)</span></p></a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a href='/manga-12/' class='manga-cover'><img src='https://cover7.tuku.cc/12.jpg'></a><div class='manga-info-wrap'><h1>海 &amp; 星</h1><p><span>作者：</span><a href='/search?title=A'>云</a></p><p><span>状态：</span>连载中</p><h2><a>冒险</a></h2><p class='multi-ellipsis'>海上<br>起雾。</p></div><div class='manga-chapter-wrap'><div><a class='block manga-chapter-item' href='/chapter70/'><p class='title-text'><span>第123卷</span><span>(19p)</span></p></a></div></div><div class='manga-chapter-wrap'><a class='block manga-chapter-item' href='/chapter71/'><p class='title-text'><span>第451卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter72/'><p class='title-text'><span>第452453卷 星海</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter73/'><p class='title-text'><span>第454卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter74/'><p class='title-text'><span>第455456卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter75/'><p class='title-text'><span>第458卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter76/'><p class='title-text'><span>第459卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter77/'><p class='title-text'><span>第461卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter78/'><p class='title-text'><span>第462463卷</span><span>(19p)</span></p></a><a class='block manga-chapter-item' href='/chapter70/'><p class='title-text'><span>重复</span><span>(19p)</span></p></a></div><a class='block manga-chapter-item' href='/chapter90/'><p class='title-text'><span>推荐</span><span>(19p)</span></p></a>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "12"
+          },
+          "expect": {
+            "key": "12",
+            "title": "海 & 星",
+            "cover": {
+              "url": "https://cover7.tuku.cc/12.jpg",
+              "headers": {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "Referer": "https://www.tuku.cc/"
+              }
+            },
+            "author": "云",
+            "status": "ongoing",
+            "tags": [
+              "冒险"
+            ],
+            "description": "海上起雾。"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "12"
+          },
+          "expect": [
+            {
+              "key": "78",
+              "title": "第462463卷"
+            },
+            {
+              "key": "77",
+              "title": "第461卷"
+            },
+            {
+              "key": "76",
+              "title": "第459卷"
+            },
+            {
+              "key": "75",
+              "title": "第458卷"
+            },
+            {
+              "key": "74",
+              "title": "第455456卷"
+            },
+            {
+              "key": "73",
+              "title": "第454卷"
+            },
+            {
+              "key": "72",
+              "title": "第452-453卷 星海"
+            },
+            {
+              "key": "71",
+              "title": "第451卷"
+            },
+            {
+              "key": "70",
+              "title": "第123卷"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&amp;type=1'><img class='no-drag' src='loading.jpg' data-original='https://image2.tuku.cc/a.png'><img class='no-drag' src='loading.jpg' data-original='https://image2.tuku.cc/a.png'></div><div class='read-footer'></div></div><img class='no-drag' data-original='https://invalid.example/ad.png'>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://image1.tuku.cc/z.png?cid=3&type=1",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQ1vcHAADqAJLrPWP+AAAAAElFTkSuQmCC"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "expect": [
+            {
+              "url": "https://image1.tuku.cc/z.png?cid=3&type=1",
+              "headers": {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "Referer": "https://www.tuku.cc/"
+              }
+            },
+            {
+              "url": "https://image2.tuku.cc/a.png",
+              "headers": {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+                "Referer": "https://www.tuku.cc/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://image1.tuku.cc/z.png?cid=3&type=1"
+          },
+          "expect": {
+            "bytes": 69,
+            "sha256": "291040f1e784e2cc6f525f40264dcb6b22d675679c99cfb7ca3050fed03f0001"
+          }
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc.invalid.example/2.jpg'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc:8443/3.png'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://fake@image1.tuku.cc/b.png'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://tuku.cc/b.png'></div><div class='read-footer'></div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/../b.png'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/%252f/b.png'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original='file:///x.png'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'><img class='no-drag' src='loading.jpg' data-original=''></div><div class='read-footer'></div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-71/'>退出阅读</a><div class='swiper-item'><img class='no-drag' src='loading.jpg' data-original='https://image1.tuku.cc/z.png?cid=3&type=1'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/chapter70/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='read-view'><a href='/manga-12/'>退出阅读</a><div class='swiper-item'></div><div class='read-footer'></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<h1>缺少信息</h1>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='manga-chapter-wrap'></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "70"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "12"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "12"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/rank/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<h1>异常页面</h1>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/search?title=X&page=1",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "X"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "12",
+            "chapterKey": "abc"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": ".."
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='manga-chapter-wrap'><a class='block manga-chapter-item' href='/chapter7/'><p class='title-text'><span>第1话</span><span>(19p)</span></p></a><a class='manga-chapter-item' href='/chapter8/'></a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/update/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<p>异常</p>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "12"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "update-12"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [],
+      "calls": [
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "browse",
+              "label": "榜单与分类",
+              "type": "select",
+              "optionLabels": {
+                "rank": "人气榜",
+                "rank1": "完结榜",
+                "rank2": "少年榜",
+                "rank3": "少女榜",
+                "rank4": "热血榜",
+                "rank5": "恋爱榜",
+                "rank6": "日韩榜",
+                "comics": "全部漫画"
+              },
+              "hint": "在热门中浏览榜单或全部漫画。设置分类条件后自动切换到分类列表，关键词搜索独立生效。",
+              "options": [
+                "rank",
+                "rank1",
+                "rank2",
+                "rank3",
+                "rank4",
+                "rank5",
+                "rank6",
+                "comics"
+              ]
+            },
+            {
+              "id": "region",
+              "label": "地区",
+              "type": "select",
+              "optionLabels": {
+                "all": "全部地区",
+                "region1": "港台",
+                "region2": "日本",
+                "region3": "韩国",
+                "region4": "大陆",
+                "region5": "欧美"
+              },
+              "hint": "按地区浏览分类，可与题材、进度和排序组合。",
+              "options": [
+                "all",
+                "region1",
+                "region2",
+                "region3",
+                "region4",
+                "region5"
+              ]
+            },
+            {
+              "id": "genre",
+              "label": "题材",
+              "type": "select",
+              "optionLabels": {
+                "all": "全部题材",
+                "tag1": "热血",
+                "tag2": "恋爱",
+                "tag4": "百合",
+                "tag5": "彩虹",
+                "tag6": "冒险",
+                "tag9": "后宫",
+                "tag10": "治愈",
+                "tag16": "悬疑",
+                "tag18": "搞笑",
+                "tag19": "奇幻",
+                "tag24": "历史",
+                "tag31": "古风",
+                "tag33": "都市"
+              },
+              "hint": "选择题材后按站点分类浏览。",
+              "options": [
+                "all",
+                "tag1",
+                "tag2",
+                "tag4",
+                "tag5",
+                "tag6",
+                "tag9",
+                "tag10",
+                "tag16",
+                "tag18",
+                "tag19",
+                "tag24",
+                "tag31",
+                "tag33"
+              ]
+            },
+            {
+              "id": "status",
+              "label": "连载进度",
+              "type": "select",
+              "optionLabels": {
+                "all": "全部进度",
+                "status1": "连载中",
+                "status2": "已完结"
+              },
+              "hint": "仅筛选分类列表中的连载进度。",
+              "options": [
+                "all",
+                "status1",
+                "status2"
+              ]
+            },
+            {
+              "id": "sort",
+              "label": "分类排序",
+              "type": "sort",
+              "optionLabels": {
+                "popular": "人气热门",
+                "order2": "最近更新",
+                "order18": "新品上架"
+              },
+              "hint": "选择更新或上架时间时自动进入分类列表。",
+              "options": [
+                "popular",
+                "order2",
+                "order18"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class='manga-info-wrap'><h1>海星</h1><p><span>状态：</span>已完结</p></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/manga-12/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 200,
+            "body": "<a class='manga-cover' href='/manga-22/'></a><div class='manga-info-wrap'><h1>另一部</h1></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "12"
+          },
+          "expect": {
+            "key": "12",
+            "title": "海星",
+            "status": "completed"
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "12"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "tuku",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.tuku.cc/rank/",
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+            "Referer": "https://www.tuku.cc/"
+          },
+          "response": {
+            "status": 429,
+            "body": ""
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "failure": "rateLimited"
+        }
+      ]
+    }
+  ]
+}

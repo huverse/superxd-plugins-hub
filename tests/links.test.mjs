@@ -212,3 +212,75 @@ test('拷贝漫画按 UTF-8 字节数限制续页状态', () => {
   assert.equal(plan('a'.repeat(55)).type, 'NeedHttp');
   assert.equal(plan('章'.repeat(55)).type, 'Fail');
 });
+
+const extraLinkCases = [
+  ['sources/tuku', ['https://www.tuku.cc/manga-50781/', 'https://www.tuku.cc:443/manga-50781/?ref=1#top'], '50781', [
+    'http://www.tuku.cc/manga-50781/', 'https://www.tuku.cc/manga-0/', 'https://www.tuku.cc/manga-50781/chapter1',
+    'https://evil.tuku.cc/manga-50781/', 'https://user@www.tuku.cc/manga-50781/',
+  ]],
+  ['sources/manhuazhijia', ['https://www.manhuazhijia.cc/comic/demo-book', 'https://www.manhuazhijia.cc:443/comic/demo-book/?ref=1#read'], 'demo-book', [
+    'http://www.manhuazhijia.cc/comic/demo-book', 'https://www.manhuazhijia.cc/chapter/1',
+    'https://www.manhuazhijia.cc/comic/demo/extra', 'https://www.manhuazhijia.cc/comic/..',
+  ]],
+  ['sources/komiic', ['https://komiic.com/comic/1696', 'https://komiic.cc:443/comic/1696/?ref=1#top'], '1696', [
+    'http://komiic.com/comic/1696', 'https://komiic.com/comic/0', 'https://komiic.com/comic/1696/chapter/1',
+    'https://evil.komiic.com/comic/1696', 'https://komiic.com:8443/comic/1696',
+  ]],
+  ['sources/mangadex', [
+    'https://mangadex.org/title/77bee52c-d2d6-44ad-a33a-1734c1fe696a',
+    'https://mangadex.org:443/title/77BEE52C-D2D6-44AD-A33A-1734C1FE696A/demo-slug?ref=1#top',
+  ], '77bee52c-d2d6-44ad-a33a-1734c1fe696a', [
+    'http://mangadex.org/title/77bee52c-d2d6-44ad-a33a-1734c1fe696a',
+    'https://mangadex.org/title/not-a-uuid', 'https://api.mangadex.org/title/77bee52c-d2d6-44ad-a33a-1734c1fe696a',
+  ]],
+  ['sources/goda', [
+    'https://m.g-mh.org/manga/demo-book', 'https://g-mh.org/manga/demo-book/',
+    'https://baozimh.org/manga/demo-book', 'https://godamh.com/manga/demo-book',
+    'https://bzmh.org:443/manga/demo-book/?ref=1#top',
+  ], 'demo-book', [
+    'http://m.g-mh.org/manga/demo-book', 'https://m.g-mh.org/manga/demo-book/1',
+    'https://evil.g-mh.org/manga/demo-book', 'https://m.g-mh.org/manga/..',
+  ]],
+  ['sources/dumanwu', ['https://www.dumanwu.com/XuVuQkf/', 'https://m.dumanwu.com:443/XuVuQkf/?ref=1#top'], 'XuVuQkf', [
+    'http://www.dumanwu.com/XuVuQkf/', 'https://www.dumanwu.com/rank/1', 'https://www.dumanwu.com/short/',
+    'https://www.dumanwu1.com/XuVuQkf/',
+  ]],
+  ['sources/mangabz', [
+    'https://www.mangabz.com/73bz/', 'https://www.xmanhua.com/73xm/', 'https://www.yymanhua.com:443/73yy/?ref=1#top',
+  ], '73bz', [
+    'http://www.mangabz.com/73bz/', 'https://www.mangabz.com/73xm/', 'https://www.xmanhua.com/73bz/',
+    'https://www.mangabz.com/m10344/',
+  ]],
+  ['sources/dm5', ['https://www.dm5.com/manhua-demo-book/', 'https://www.dm5.cn:443/manhua-demo-book/?ref=1#top'], 'demo-book', [
+    'http://www.dm5.com/manhua-demo-book/', 'https://www.dm5.com/manhua-rank/', 'https://www.dm5.com/manhua-list/',
+    'https://www.dm5.com/m1871545/',
+  ]],
+  ['sources/dongman', [
+    'https://www.dongmanmanhua.cn/LOVE/demo/list?title_no=2892',
+    'https://m.dongmanmanhua.cn:443/episodeList?titleNo=2892#top',
+  ], '2892', [
+    'http://www.dongmanmanhua.cn/LOVE/demo/list?title_no=2892',
+    'https://www.dongmanmanhua.cn/LOVE/demo/list?title_no=0',
+    'https://evil.dongmanmanhua.cn/episodeList?titleNo=2892',
+  ]],
+  ['sources/manben', ['https://www.manben.com/mh-demo/', 'https://www.manben.com:443/mh-demo/?ref=1#top'], 'mh-demo', [
+    'http://www.manben.com/mh-demo/', 'https://www.manben.com/mh-list/', 'https://www.manben.com/mh-ranklist/',
+    'https://www.manben.com/m1419281/',
+  ]],
+];
+
+for (const [folder, validUrls, expectedKey, badUrls] of extraLinkCases) {
+  test(folder + ' 作品链接白名单与拒绝用例', () => {
+    const { source, entry } = loadSource(folder);
+    assert.ok(source.capabilities.includes('resolveLink'));
+    for (const name of source.capabilities) assert.equal(typeof entry[name], 'function', name);
+    for (const url of validUrls) {
+      const result = entry.resolveLink({ source: source.stableId, url }, null);
+      assert.deepEqual(JSON.parse(JSON.stringify(result)), { type: 'Done', value: { mangaKey: expectedKey } }, url);
+    }
+    for (const url of [...badUrls, null, 1, {}, '普通搜索词', validUrls[0].padEnd(4097, 'x')]) {
+      const result = entry.resolveLink({ source: source.stableId, url }, null);
+      assert.deepEqual(JSON.parse(JSON.stringify(result)), { type: 'Done', value: null }, String(url));
+    }
+  });
+}

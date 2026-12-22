@@ -10,22 +10,22 @@
 
 ## 图源源码
 
-四个正式图源保持 `apiVersion: 1`，所有选项都有中文标签。拷贝漫画新增五条网页域名的 `/comic` 访问声明，升级时需确认权限。作品链接在本地解析，作者和分类链接按需请求目录。
+全部 14 个正式图源均保持 `apiVersion: 1`，配备真实原站图标、完整中文 `optionLabels` 与严格白名单 `resolveLink`。
 
-- `community.zh.copymanga`，拷贝漫画
-  - 支持热门、最新、搜索、地区、题材、排序和搜索类型
-  - 支持五条 API 线路、三档分辨率、分组章节和 `resolveLink`
-- `community.zh.baozimanhua`，包子漫画
-  - 支持热门、最新、搜索、题材、地区、连载状态、详情、分组章节和整话阅读
-  - 支持主站、章节解析和封面图床切换，以及 `resolveLink`
-- `community.zh.hipmh`，嬉皮漫畫（含成人内容）
-  - 支持人气榜、全站更新、关键词搜索、分类排序和分页章节目录
-  - 支持两条阅读线路、书目与章节文字简繁转换，以及 `m.hipmh.com` 和 `hipmh.com` 作品链接
-  - 参照 [Kotlin 扩展的公开协议](https://github.com/LittleSurvival/copymanga-copy20/tree/main/src/zh/hipmh) 直接解析图片列表，无需执行远端阅读器脚本。章节接口每页最多 50 项，若超出引擎的 19 页或续页状态预算，会明确报错，避免保存不完整的目录。
-- `community.zh.manwayuplus`，漫蛙2Plus（含成人内容）
-  - 支持热门、最新、关键词搜索、等级、类型、题材、地区、连载状态、排序和书目简繁转换。可粘贴[上游扩展](https://github.com/LittleSurvival/copymanga-copy20/tree/main/src/zh/manwayuplus)的六个旧域名及现行主站、跳转域的 HTTPS 作品链接，仅接受 `/comic/正整数`。
-  - 分类 POST 直连 `www.manwacx.cc`，避免旧线路 301 跳转丢失请求体。搜索、详情、章节和正文列表可选六条 API 线路。详情与章节分别请求两个独立接口。正文按站点分页顺序合并，超过宿主请求或续页状态上限会报错。
-  - 正文可选高速源、站点原图、稳定源和两条备用源。需使用支持声明式 AES-CBC 图片解密的宿主。默认只读取站点公开配置中的字符串，不执行远端脚本。手动填写的 `aesKey` 会作为普通偏好保存在本机，只适用于站点公开参数。封面也已加密，当前宿主只支持正文解密，暂不显示封面。
+- `community.zh.copymanga`，拷贝漫画 — 5 条 API 线路、3 档分辨率、分组章节与筛选
+- `community.zh.baozimanhua`，包子漫画 — 3 条主站线路、3 条章节解析线路、3 条封面图床与分组章节
+- `community.zh.hipmh`，嬉皮漫畫（含成人内容）— 2 条阅读线路、简繁转换、分类排序与分页章节
+- `community.zh.manwayuplus`，漫蛙2Plus（含成人内容）— 6 条 API 线路、5 条图床、声明式 AES-CBC 解密与简繁转换
+- `community.zh.tuku`，图库漫画（含成人内容）— 7 榜单、多维分类筛选、桌面布局解析与合卷连写修正
+- `community.zh.manhuazhijia`，漫画之家 — 人气榜、最近更新、搜索与题材/地区分类翻页
+- `community.zh.komiic`，Komiic（含成人内容）— `komiic.com` / `komiic.cc` 双线路测速、GraphQL 71 分类与连载/单行本分组
+- `community.zh.mangadex`，MangaDex — 简繁中文模式、原图/省流切换、内容分级、多维筛选与 MangaDex@Home
+- `community.zh.goda`，咕哒漫画 — 5 条主站线路、2 条图片线路测速、30 题材与连载状态筛选
+- `community.zh.dumanwu`，读漫屋 — 桌面站/移动站双线路测速、6 榜单 16 分类与纯 JS 整话解析
+- `community.zh.mangabz`，Mangabz — 统一支持漫画巴士、X 漫画与 YY 漫画 3 条线路测速，共用书键与按页取图
+- `community.zh.dm5`，动漫屋 — `www.dm5.com` / `www.dm5.cn` 双线路测速、分组公开目录与按页取图
+- `community.zh.dongman`，咚漫漫画 — 排行榜、本周更新、搜索与公开免费条漫阅读
+- `community.zh.manben`，漫本 — 热门、最新、题材与状态筛选、分组目录与按页取图
 
 可下载版本以 `dist/catalog.json` 为准。离线样本验证解析行为，实网可用性需单独检查。
 

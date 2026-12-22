@@ -1,0 +1,211 @@
+{
+  "id": "community.zh.dm5",
+  "name": "动漫屋",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.dm5.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dm5.cn",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dm5.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://www.dm5.cn",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cdndm5.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image",
+      "includeSubdomains": true
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "dm5",
+      "name": "动漫屋",
+      "language": "zh",
+      "rating": "mature",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveImage",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "defaultValue": "www.dm5.com",
+          "options": [
+            "www.dm5.com",
+            "www.dm5.cn"
+          ],
+          "optionLabels": {
+            "www.dm5.com": "动漫屋主站（默认）",
+            "www.dm5.cn": "动漫屋备用站"
+          },
+          "hint": "列表、搜索或阅读无法加载时，可切换主站。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "genre",
+          "label": "题材",
+          "type": "select",
+          "options": [
+            "0",
+            "31",
+            "26",
+            "1",
+            "3",
+            "27",
+            "2",
+            "8",
+            "25",
+            "12",
+            "17",
+            "33",
+            "37",
+            "14",
+            "15",
+            "29",
+            "20",
+            "4",
+            "30",
+            "34",
+            "36",
+            "40",
+            "61"
+          ],
+          "optionLabels": {
+            "0": "全部题材",
+            "31": "热血",
+            "26": "恋爱",
+            "1": "校园",
+            "3": "百合",
+            "27": "彩虹",
+            "2": "冒险",
+            "8": "后宫",
+            "25": "科幻",
+            "12": "战争",
+            "17": "悬疑",
+            "33": "推理",
+            "37": "搞笑",
+            "14": "奇幻",
+            "15": "魔法",
+            "29": "恐怖",
+            "20": "神鬼",
+            "4": "历史",
+            "30": "同人",
+            "34": "运动",
+            "36": "绅士",
+            "40": "机甲",
+            "61": "限制级"
+          }
+        },
+        {
+          "id": "status",
+          "label": "状态",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2"
+          ],
+          "optionLabels": {
+            "0": "全部状态",
+            "1": "连载中",
+            "2": "已完结"
+          }
+        },
+        {
+          "id": "sort",
+          "label": "排序",
+          "type": "sort",
+          "options": [
+            "10",
+            "2",
+            "18"
+          ],
+          "optionLabels": {
+            "10": "热门人气",
+            "2": "最近更新",
+            "18": "新品上架"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "www.dm5.com",
+              "probeUri": "https://www.dm5.com/manhua-list/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              },
+              "expectedStatuses": [
+                200
+              ]
+            },
+            {
+              "value": "www.dm5.cn",
+              "probeUri": "https://www.dm5.cn/manhua-list/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              },
+              "expectedStatuses": [
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

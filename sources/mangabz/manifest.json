@@ -1,0 +1,276 @@
+{
+  "id": "community.zh.mangabz",
+  "name": "Mangabz",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.mangabz.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.mangabz.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover.mangabz.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover1.mangabz.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://image.mangabz.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://www.xmanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.xmanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover.xmanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover1.xmanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://image.xmanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://www.yymanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.yymanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover.yymanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://cover1.yymanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://image.yymanhua.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "mangabz",
+      "name": "Mangabz",
+      "language": "zh",
+      "rating": "mature",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveImage",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "defaultValue": "www.mangabz.com",
+          "options": [
+            "www.mangabz.com",
+            "www.xmanhua.com",
+            "www.yymanhua.com"
+          ],
+          "optionLabels": {
+            "www.mangabz.com": "漫画巴士（默认）",
+            "www.xmanhua.com": "X 漫画",
+            "www.yymanhua.com": "YY 漫画"
+          },
+          "hint": "切换后，书目、章节与图片使用对应站点。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "genre",
+          "label": "题材",
+          "type": "select",
+          "options": [
+            "0",
+            "31",
+            "26",
+            "1",
+            "2",
+            "25",
+            "11",
+            "17",
+            "15",
+            "34"
+          ],
+          "optionLabels": {
+            "0": "全部题材",
+            "1": "校园",
+            "2": "冒险",
+            "11": "生活",
+            "15": "魔法",
+            "17": "悬疑",
+            "25": "科幻",
+            "26": "恋爱",
+            "31": "热血",
+            "34": "运动"
+          }
+        },
+        {
+          "id": "status",
+          "label": "状态",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2"
+          ],
+          "optionLabels": {
+            "0": "全部状态",
+            "1": "连载中",
+            "2": "已完结"
+          }
+        },
+        {
+          "id": "sort",
+          "label": "排序",
+          "type": "sort",
+          "options": [
+            "10",
+            "2"
+          ],
+          "optionLabels": {
+            "2": "最近更新",
+            "10": "人气排行"
+          }
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "www.mangabz.com",
+              "probeUri": "https://www.mangabz.com/manga-list-0-0-10-p1/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              },
+              "expectedStatuses": [
+                200
+              ]
+            },
+            {
+              "value": "www.xmanhua.com",
+              "probeUri": "https://www.xmanhua.com/manga-list-0-0-10-p1/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              },
+              "expectedStatuses": [
+                200
+              ]
+            },
+            {
+              "value": "www.yymanhua.com",
+              "probeUri": "https://www.yymanhua.com/manga-list-0-0-10-p1/",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              },
+              "expectedStatuses": [
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

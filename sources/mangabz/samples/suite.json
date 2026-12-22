@@ -1,0 +1,621 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/manga-list-0-0-10-p1/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"mh-list\"><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div></ul><div class=\"page-pagination\"><a href=\"/manga-list-0-0-10-p2/\">&gt;</a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/manga-list-0-0-2-p1/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"mh-list\"><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div></ul>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/search?title=%E7%A4%BA%E4%BE%8B%2B&page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"mh-list\"><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42bz/\">示例 &amp; 星</a></h2></div></ul><div class=\"page-pagination\"><a href=\"/search?title=test&amp;page=2\">&gt;</a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/42bz/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<img class=\"detail-info-cover\" src=\"https://cover.mangabz.com/1/42/test.jpg\"><p class=\"detail-info-title\">示例 &amp; 星</p><p class=\"detail-info-tip\"><span>作者：<a>甲</a><a>乙</a></span><span>狀態：<span>連載中</span></span><span>題材：<span class=\"item\">冒險</span></span></p><p class=\"detail-info-content\">简介<a>[+展開]</a><span>全文<a>[-折疊]</a></span></p>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/42bz/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div id=\"chapterlistload\"><a class=\"detail-list-form-item\" href=\"/m8/\">第2話 <span>（1P）</span></a><a class=\"detail-list-form-item hide\" href=\"/m7/\">第1話 &amp; 序 <span>（2P）</span></a><a class=\"detail-list-form-item\" href=\"/m7/\">重复</a></div><a href=\"/m9/\">推荐</a>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "42bz",
+                "title": "示例 & 星",
+                "cover": "https://cover.mangabz.com/1/42/test.jpg"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "42bz",
+                "title": "示例 & 星",
+                "cover": "https://cover.mangabz.com/1/42/test.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 示例+ "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42bz",
+                "title": "示例 & 星",
+                "cover": "https://cover.mangabz.com/1/42/test.jpg"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42bz"
+          },
+          "expect": {
+            "key": "42bz",
+            "title": "示例 & 星",
+            "cover": "https://cover.mangabz.com/1/42/test.jpg",
+            "author": "甲、乙",
+            "tags": [
+              "冒險"
+            ],
+            "status": "ongoing",
+            "description": "简介全文"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42bz"
+          },
+          "expect": [
+            {
+              "key": "m7",
+              "title": "第1話 & 序"
+            },
+            {
+              "key": "m8",
+              "title": "第2話"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.xmanhua.com/manga-list-31-2-2-p2/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"mh-list\"><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover8.xmanhua.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42xm/\">示例 &amp; 星</a></h2></div><div class=\"mh-item\"><img class=\"mh-cover\" src=\"https://cover8.xmanhua.com/1/42/test.jpg\"><h2 class=\"title\"><a href=\"/42xm/\">示例 &amp; 星</a></h2></div></ul>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.xmanhua.com/42xm/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div id=\"chapterlistload\"><a class=\"detail-list-form-item\" href=\"/m8/\">第2話 <span>（1P）</span></a><a class=\"detail-list-form-item hide\" href=\"/m7/\">第1話 &amp; 序 <span>（2P）</span></a><a class=\"detail-list-form-item\" href=\"/m7/\">重复</a></div><a href=\"/m9/\">推荐</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/search?title=test&page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"mh-list\"></ul>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "www.xmanhua.com"
+            },
+            "cursor": "2",
+            "filters": {
+              "genre": "31",
+              "status": "2",
+              "sort": "2"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42bz",
+                "title": "示例 & 星",
+                "cover": "https://cover1.xmanhua.com/1/42/test.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42bz",
+            "preferences": {
+              "siteHost": "www.xmanhua.com"
+            }
+          },
+          "expect": [
+            {
+              "key": "m7",
+              "title": "第1話 & 序"
+            },
+            {
+              "key": "m8",
+              "title": "第2話"
+            }
+          ]
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "test"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "  "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "var MANGABZ_MID=42;var MANGABZ_CID=7;var MANGABZ_IMAGE_COUNT=2;var MANGABZ_VIEWSIGN_DT=\"2000-01-01 00:00:00\";var MANGABZ_VIEWSIGN=\"00000000000000000000000000000000\";"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+          "headers": {
+            "referer": "https://www.mangabz.com/m7/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "}('0 1=7;0 2=\\'3\\';0 4=\"https://image.mangabz.com/8/42/7\";0 5=[\"/first.png\",\"/next.png\"];',6,6,'var|cid|key|00000000000000000000000000000000|pix|pvalue'.split('|'),0,{})"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://image.mangabz.com/8/42/7/first.png?cid=7&key=00000000000000000000000000000000&uk=",
+          "headers": {
+            "referer": "https://www.mangabz.com/m7/"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGOsvnScgYGBgYGBiQEGECwAOlwCGmiF2C0AAAAASUVORK5CYII="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "m7",
+            "preferences": {
+              "siteHost": "www.mangabz.com"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.mangabz.com/m7/"
+              }
+            },
+            {
+              "url": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=2&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.mangabz.com/m7/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000"
+          },
+          "expect": {
+            "bytes": 80,
+            "sha256": "c1a9e23b0c90695843e501c79453c92ffd41842d89bda2a4393d532bb4a27de0"
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.xmanhua.com/m7/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "var XMANHUA_MID=42;var XMANHUA_CID=7;var XMANHUA_IMAGE_COUNT=2;var XMANHUA_VIEWSIGN_DT=\"2000-01-01 00:00:00\";var XMANHUA_VIEWSIGN=\"00000000000000000000000000000000\";"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.xmanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+          "headers": {
+            "referer": "https://www.xmanhua.com/m7/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "}('0 1=7;0 2=\\'3\\';0 4=\"https://image.xmanhua.com/8/42/7\";0 5=[\"/first.png\",\"/next.png\"];',6,6,'var|cid|key|00000000000000000000000000000000|pix|pvalue'.split('|'),0,{})"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://image.xmanhua.com/8/42/7/first.png?cid=7&key=00000000000000000000000000000000&uk=",
+          "headers": {
+            "referer": "https://www.xmanhua.com/m7/"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGOsvnScgYGBgYGBiQEGECwAOlwCGmiF2C0AAAAASUVORK5CYII="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "m7",
+            "preferences": {
+              "siteHost": "www.xmanhua.com"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://www.xmanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.xmanhua.com/m7/"
+              }
+            },
+            {
+              "url": "https://www.xmanhua.com/m7/chapterimage.ashx?cid=7&page=2&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.xmanhua.com/m7/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.xmanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000"
+          },
+          "expect": {
+            "bytes": 80,
+            "sha256": "c1a9e23b0c90695843e501c79453c92ffd41842d89bda2a4393d532bb4a27de0"
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.yymanhua.com/m7/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "var YYMANHUA_MID=42;var YYMANHUA_CID=7;var YYMANHUA_IMAGE_COUNT=2;var YYMANHUA_VIEWSIGN_DT=\"2000-01-01 00:00:00\";var YYMANHUA_VIEWSIGN=\"00000000000000000000000000000000\";"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.yymanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+          "headers": {
+            "referer": "https://www.yymanhua.com/m7/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "}('0 1=7;0 2=\\'3\\';0 4=\"https://image.yymanhua.com/8/42/7\";0 5=[\"/first.png\",\"/next.png\"];',6,6,'var|cid|key|00000000000000000000000000000000|pix|pvalue'.split('|'),0,{})"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://image.yymanhua.com/8/42/7/first.png?cid=7&key=00000000000000000000000000000000&uk=",
+          "headers": {
+            "referer": "https://www.yymanhua.com/m7/"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAMAAAADCAIAAADZSiLoAAAAF0lEQVR4nGOsvnScgYGBgYGBiQEGECwAOlwCGmiF2C0AAAAASUVORK5CYII="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "m7",
+            "preferences": {
+              "siteHost": "www.yymanhua.com"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://www.yymanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.yymanhua.com/m7/"
+              }
+            },
+            {
+              "url": "https://www.yymanhua.com/m7/chapterimage.ashx?cid=7&page=2&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+              "headers": {
+                "Referer": "https://www.yymanhua.com/m7/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.yymanhua.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000"
+          },
+          "expect": {
+            "bytes": 80,
+            "sha256": "c1a9e23b0c90695843e501c79453c92ffd41842d89bda2a4393d532bb4a27de0"
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangabz",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/manga-list-0-0-10-p1/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div>出错</div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "var MANGABZ_MID=43;var MANGABZ_CID=7;var MANGABZ_IMAGE_COUNT=2;var MANGABZ_VIEWSIGN_DT=\"2000-01-01 00:00:00\";var MANGABZ_VIEWSIGN=\"00000000000000000000000000000000\";"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "var MANGABZ_MID=42;var MANGABZ_CID=7;var MANGABZ_IMAGE_COUNT=0;var MANGABZ_VIEWSIGN_DT=\"2000-01-01 00:00:00\";var MANGABZ_VIEWSIGN=\"00000000000000000000000000000000\";"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+          "headers": {
+            "referer": "https://www.mangabz.com/m7/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "}('0 1=7;0 2=\\'3\\';0 4=\"https://image.mangabz.invalid.com/8/42/7\";0 5=[\"/first.png\",\"/next.png\"];',6,6,'var|cid|key|00000000000000000000000000000000|pix|pvalue'.split('|'),0,{})"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=2&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000",
+          "headers": {
+            "referer": "https://www.mangabz.com/m7/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "broken"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.mangabz.com/42bz/",
+          "response": {
+            "status": 200,
+            "body": "<div id=\"chapterlistload\"><a class=\"detail-list-form-item\" href=\"/m7/\">残缺<a class=\"detail-list-form-item\" href=\"/m8/\">下一话</a></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "m7"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "m7"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=1&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.mangabz.com/m7/chapterimage.ashx?cid=7&page=2&key=&_cid=7&_mid=42&_dt=2000-01-01+00%3A00%3A00&_sign=00000000000000000000000000000000"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.mangabz.com/m7/"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "m7"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42bz",
+            "chapterKey": "invalid"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "1&2"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42bz"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    }
+  ]
+}

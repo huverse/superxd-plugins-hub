@@ -1,0 +1,341 @@
+{
+  "id": "community.zh.komiic",
+  "name": "Komiic",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://komiic.com",
+      "pathPrefix": "/api/query",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://komiic.cc",
+      "pathPrefix": "/api/query",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://komiic.com",
+      "pathPrefix": "/comic/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://komiic.cc",
+      "pathPrefix": "/comic/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://komiic.com",
+      "pathPrefix": "/api/image/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://komiic.cc",
+      "pathPrefix": "/api/image/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://public.komiic.com",
+      "pathPrefix": "/comics/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 5,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "komiic",
+      "name": "Komiic",
+      "language": "zh",
+      "rating": "adults",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveImage",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "options": [
+            "komiic.com",
+            "komiic.cc"
+          ],
+          "optionLabels": {
+            "komiic.com": "主线路 komiic.com",
+            "komiic.cc": "备用线路 komiic.cc"
+          },
+          "hint": "书目、章节和正文图片均使用所选线路。",
+          "defaultValue": "komiic.com"
+        }
+      ],
+      "filters": [
+        {
+          "id": "orderBy",
+          "label": "排序",
+          "type": "sort",
+          "options": [
+            "MONTH_VIEWS",
+            "VIEWS",
+            "DATE_UPDATED",
+            "FAVORITE_COUNT"
+          ],
+          "optionLabels": {
+            "MONTH_VIEWS": "本月人气",
+            "VIEWS": "总浏览量",
+            "DATE_UPDATED": "最近更新",
+            "FAVORITE_COUNT": "收藏最多"
+          },
+          "hint": "仅对浏览列表生效。月榜不支持分类，选定分类后改按总浏览量排序。"
+        },
+        {
+          "id": "status",
+          "label": "连载状态",
+          "type": "select",
+          "options": [
+            "all",
+            "ONGOING",
+            "END"
+          ],
+          "optionLabels": {
+            "all": "全部状态",
+            "ONGOING": "连载中",
+            "END": "已完结"
+          },
+          "hint": "筛选浏览列表中的连载或完结作品。"
+        },
+        {
+          "id": "category",
+          "label": "题材",
+          "type": "select",
+          "options": [
+            "1",
+            "5",
+            "97",
+            "58",
+            "8",
+            "13",
+            "64",
+            "54",
+            "59",
+            "35",
+            "11",
+            "12",
+            "57",
+            "17",
+            "36",
+            "277",
+            "7",
+            "23",
+            "25",
+            "93",
+            "9",
+            "48",
+            "60",
+            "3",
+            "87",
+            "55",
+            "42",
+            "114",
+            "22"
+          ],
+          "optionLabels": {
+            "1": "爱情",
+            "5": "搞笑",
+            "97": "剧情",
+            "58": "戏剧",
+            "8": "冒险",
+            "13": "格斗",
+            "64": "动作",
+            "54": "战斗",
+            "59": "生存",
+            "35": "武侠",
+            "11": "魔幻",
+            "12": "魔法",
+            "57": "黑暗奇幻",
+            "17": "科幻",
+            "36": "机战",
+            "277": "赛博朋克",
+            "7": "悬疑",
+            "23": "推理",
+            "25": "侦探",
+            "93": "犯罪",
+            "9": "恐怖",
+            "48": "惊悚",
+            "60": "策略",
+            "3": "神鬼",
+            "87": "心理",
+            "55": "复仇",
+            "42": "黑道",
+            "114": "赌博",
+            "22": "竞技"
+          },
+          "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+        },
+        {
+          "id": "theme",
+          "label": "背景与关系",
+          "type": "select",
+          "options": [
+            "4",
+            "10",
+            "6",
+            "78",
+            "276",
+            "47",
+            "56",
+            "88",
+            "31",
+            "61",
+            "32",
+            "255",
+            "33",
+            "27",
+            "85",
+            "37",
+            "34",
+            "40",
+            "92",
+            "247",
+            "70",
+            "26",
+            "2",
+            "18",
+            "16"
+          ],
+          "optionLabels": {
+            "4": "校园",
+            "10": "职场",
+            "6": "生活",
+            "78": "日常",
+            "276": "家庭",
+            "47": "异世界",
+            "56": "转生",
+            "88": "穿越",
+            "31": "社会",
+            "61": "政治",
+            "32": "历史",
+            "255": "宫廷",
+            "33": "战争",
+            "27": "美食",
+            "85": "医疗",
+            "37": "音乐",
+            "34": "舞蹈",
+            "40": "体育",
+            "92": "友情",
+            "247": "亲情",
+            "70": "性别转换",
+            "26": "伪娘",
+            "2": "后宫",
+            "18": "百合",
+            "16": "耽美"
+          },
+          "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+        },
+        {
+          "id": "style",
+          "label": "风格与受众",
+          "type": "select",
+          "options": [
+            "164",
+            "81",
+            "21",
+            "15",
+            "184",
+            "19",
+            "129",
+            "20",
+            "62",
+            "86",
+            "113",
+            "246",
+            "123",
+            "14",
+            "51",
+            "28",
+            "24"
+          ],
+          "optionLabels": {
+            "164": "同人",
+            "81": "青春",
+            "21": "热血",
+            "15": "励志",
+            "184": "成长",
+            "19": "治愈",
+            "129": "温馨",
+            "20": "萌系",
+            "62": "黑暗",
+            "86": "致郁",
+            "113": "少女",
+            "246": "青年",
+            "123": "女性向",
+            "14": "宅男",
+            "51": "成人",
+            "28": "四格",
+            "24": "杂志"
+          },
+          "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "komiic.com",
+              "probeUri": "https://komiic.com/comic/1",
+              "method": "GET",
+              "purpose": "metadata",
+              "expectedStatuses": [
+                200
+              ]
+            },
+            {
+              "value": "komiic.cc",
+              "probeUri": "https://komiic.cc/comic/1",
+              "method": "GET",
+              "purpose": "metadata",
+              "expectedStatuses": [
+                200
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

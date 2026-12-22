@@ -1,0 +1,631 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "goda",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/hots",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/demo-1\"><img class=\"card\" src=\"https://c-nc-1.6wm.top/manga/demo-1/cover.webp\"><h3 class=\"cardtitle\">星与海</h3></a><a href=\"/manga/demo-1\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">重复</h3></a></div><a href=\"/hots/page/2\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/dayup",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/demo-2\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">启程 &amp; 归来</h3></a></div><a href=\"/dayup/page/1\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/s/%E6%98%9F%2B%E6%B5%B7?page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/demo-1\"><img class=\"card\" src=\"https://c-nc-1.6wm.top/manga/demo-1/cover.webp\"><h3 class=\"cardtitle\">星与海</h3></a></div><a href=\"/s/星+海?page=2\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/manga/demo-1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"星与海\",\"creativeWorkStatus\":\"連載中\",\"author\":[{\"name\":\"林甲\"},{\"name\":\"林乙\"}],\"image\":\"https://c-nc-1.6wm.top/manga/demo-1/cover.webp\",\"description\":\"合成简介\",\"genre\":[\"冒险\",\"冒险\"]}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/manga/demo-1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"星与海\",\"creativeWorkStatus\":\"連載中\",\"author\":[{\"name\":\"林甲\"},{\"name\":\"林乙\"}],\"image\":\"https://c-nc-1.6wm.top/manga/demo-1/cover.webp\",\"description\":\"合成简介\",\"genre\":[\"冒险\",\"冒险\"]}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/manga/get?mid=9&mode=all",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://m.g-mh.org",
+            "referer": "https://m.g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"id\":\"9\",\"slug\":\"demo-1\",\"chapters\":[{\"id\":\"25\",\"attributes\":{\"title\":\"序章\"}},{\"id\":\"25\",\"attributes\":{\"title\":\"重复\"}},{\"id\":\"26\",\"attributes\":{\"title\":\"第一话\"}}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/v2/chapter/getinfo?m=9&c=25",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://m.g-mh.org",
+            "referer": "https://m.g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"info\":{\"id\":\"25\",\"mid\":\"9\",\"slug\":\"demo-1\",\"images\":{\"line\":2,\"images\":\"J7r5nJOL0N_JaK2knRTw3BOGsM2wqzfAqJ3UagKwrwCkDx3G2l0RbxpQPknyXMmDPJ0h7JazrB0LW9mB_wtjOW4skRGwpR2xcw3lny3G3BjMpNXw3U39mQXHokaMpHjnQ\"}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://c-nd2-1.6wm.top/scomic/demo-1/0/1.webp",
+          "headers": {
+            "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "demo-1",
+                "title": "星与海",
+                "cover": {
+                  "url": "https://c-nc-1.6wm.top/manga/demo-1/cover.webp",
+                  "headers": {
+                    "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+                  }
+                }
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "demo-2",
+                "title": "启程 & 归来"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 星+海 "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "demo-1",
+                "title": "星与海",
+                "cover": {
+                  "url": "https://c-nc-1.6wm.top/manga/demo-1/cover.webp",
+                  "headers": {
+                    "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+                  }
+                }
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "demo-1"
+          },
+          "expect": {
+            "key": "demo-1",
+            "title": "星与海",
+            "cover": {
+              "url": "https://c-nc-1.6wm.top/manga/demo-1/cover.webp",
+              "headers": {
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            "author": "林甲、林乙",
+            "status": "ongoing",
+            "tags": [
+              "冒险"
+            ],
+            "description": "合成简介"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "demo-1"
+          },
+          "expect": [
+            {
+              "key": "9_25",
+              "title": "序章"
+            },
+            {
+              "key": "9_26",
+              "title": "第一话"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "9_25"
+          },
+          "expect": [
+            "https://c-nd2-1.6wm.top/scomic/demo-1/0/1.webp",
+            "https://c-nd2-1.6wm.top/scomic/demo-1/0/2.webp"
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://c-nd2-1.6wm.top/scomic/demo-1/0/1.webp"
+          },
+          "expect": {
+            "bytes": 68,
+            "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+          }
+        }
+      ]
+    },
+    {
+      "source": "goda",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga-tag/rexue",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/sample-1\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程1</h3></a><a href=\"/manga/sample-2\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程2</h3></a><a href=\"/manga/sample-3\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程3</h3></a><a href=\"/manga/sample-4\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程4</h3></a><a href=\"/manga/sample-5\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程5</h3></a><a href=\"/manga/sample-6\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程6</h3></a><a href=\"/manga/sample-7\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程7</h3></a></div><a href=\"/manga-tag/rexue/page/2\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程1\",\"creativeWorkStatus\":\"完結\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-2",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程2\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-3",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程3\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-4",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程4\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-5",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程5\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-6",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程6\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga-tag/rexue",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/sample-1\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程1</h3></a><a href=\"/manga/sample-2\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程2</h3></a><a href=\"/manga/sample-3\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程3</h3></a><a href=\"/manga/sample-4\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程4</h3></a><a href=\"/manga/sample-5\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程5</h3></a><a href=\"/manga/sample-6\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程6</h3></a><a href=\"/manga/sample-7\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">旅程7</h3></a></div><a href=\"/manga-tag/rexue/page/2\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://g-mh.org/manga/sample-7",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script type=\"application/ld+json\">{\"@type\":\"ComicSeries\",\"name\":\"旅程7\",\"creativeWorkStatus\":\"連載中\"}</script><div id=\"mangachapters\" data-mid=\"9\"></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/v2/chapter/getinfo?m=9&c=25",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://g-mh.org",
+            "referer": "https://g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"info\":{\"id\":\"25\",\"mid\":\"9\",\"slug\":\"demo-1\",\"images\":{\"line\":3,\"images\":\"J7rXw3U39q9XynkP8aJ7h0J7IokDB-B0K_hbLaAs9TRnk2rPB3KW4skRGwpR2xcw3lny_G3BjMpCnQ\"}}}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "genre": "rexue",
+              "status": "completed"
+            },
+            "preferences": {
+              "siteHost": "g-mh.org",
+              "imageHost": "t-nd2-1.6wm.top"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "sample-1",
+                "title": "旅程1",
+                "status": "completed"
+              }
+            ],
+            "nextCursor": "rexue.completed.1.6"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "genre": "rexue",
+              "status": "completed"
+            },
+            "preferences": {
+              "siteHost": "g-mh.org",
+              "imageHost": "t-nd2-1.6wm.top"
+            },
+            "cursor": "rexue.completed.1.6"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": "rexue.completed.2.0"
+          }
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "9_25",
+            "preferences": {
+              "siteHost": "g-mh.org",
+              "imageHost": "t-nd2-1.6wm.top"
+            }
+          },
+          "expect": [
+            "https://t-nd3-1.6wm.top/hp/demo-1/01.jpg.c1500x.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "goda",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/manga-tag/gufeng/page/2",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"grid cardlist\"><a href=\"/manga/last\"><img class=\"card\" src=\"\"><h3 class=\"cardtitle\">归来</h3></a></div><a href=\"/manga-tag/gufeng/page/2\" aria-label=\"下一頁\">下一頁</a>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/s/none?page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "總數:<span>0</span><div class=\"grid cardlist\"><a href=\"/manga/demo-1\"><img class=\"card\" src=\"https://c-nc-1.6wm.top/manga/demo-1/cover.webp\"><h3 class=\"cardtitle\">星与海</h3></a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/hots",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "损坏的列表"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/manga/demo-1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<h1>星与海 <span>章節下架</span></h1>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.g-mh.org/manga/demo-1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 429,
+            "body": ""
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/v2/chapter/getinfo?m=9&c=25",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://m.g-mh.org",
+            "referer": "https://m.g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"info\":{\"id\":\"25\",\"mid\":\"9\",\"slug\":\"demo-1\",\"images\":{\"line\":2,\"images\":\"J7rbroken1nQ\"}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/v2/chapter/getinfo?m=9&c=25",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://m.g-mh.org",
+            "referer": "https://m.g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"info\":{\"id\":\"25\",\"mid\":\"9\",\"slug\":\"demo-1\",\"images\":{\"line\":2,\"images\":\"J7r0L_w092JqU3wqzfAalOGsM2wcwKAqP3J0QzIrIekkDoG6Anlvvpl-B0LWgnGrzmB_w0zfAqJ29qw3UaBPrW4skRGwrl2R0wCx3GbxpQPDmJPknyXM0h7Ja9WBmzrBnQ\"}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api-get-v3.mgsearcher.com/api/v2/chapter/getinfo?m=9&c=25",
+          "headers": {
+            "accept": "application/json",
+            "origin": "https://m.g-mh.org",
+            "referer": "https://m.g-mh.org/"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"info\":{\"id\":\"25\",\"mid\":\"9\",\"slug\":\"other\",\"images\":{\"line\":2,\"images\":\"J7rmJPknyXM0h7Ja9WBmzrBkD0L_w092JqU3wqzfAalPrW4skRGwrl2R0wCx3GbxpQPDnQ\"}}}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2",
+            "filters": {
+              "genre": "gufeng"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "last",
+                "title": "归来"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "none"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "demo-1"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "demo-1"
+          },
+          "failure": "rateLimited"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "9_25"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "9_25"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "9_25"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "demo-1",
+            "chapterKey": "other"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "genre",
+              "type": "select",
+              "options": [
+                "all",
+                "fuchou",
+                "gufeng",
+                "qihuan",
+                "nixi",
+                "yineng",
+                "zhaixiang",
+                "chuanyue",
+                "rexue",
+                "chunai",
+                "xitong",
+                "zhongsheng",
+                "maoxian",
+                "lingyi",
+                "danvzhu",
+                "juqing",
+                "lianai",
+                "xuanhuan",
+                "nvshen",
+                "kehuan",
+                "mohuan",
+                "tuili",
+                "lieqi",
+                "zhiyu",
+                "doushi",
+                "yixing",
+                "qingchun",
+                "mori",
+                "xuanyi",
+                "xiuxian",
+                "zhandou"
+              ]
+            },
+            {
+              "id": "status",
+              "type": "select",
+              "options": [
+                "all",
+                "ongoing",
+                "completed"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "id": "community.zh.goda",
+  "name": "咕哒漫画",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://m.g-mh.org",
+      "pathPrefix": "/hots",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.g-mh.org",
+      "pathPrefix": "/dayup",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.g-mh.org",
+      "pathPrefix": "/manga-tag",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.g-mh.org",
+      "pathPrefix": "/s",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.g-mh.org",
+      "pathPrefix": "/manga",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://g-mh.org",
+      "pathPrefix": "/hots",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://g-mh.org",
+      "pathPrefix": "/dayup",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://g-mh.org",
+      "pathPrefix": "/manga-tag",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://g-mh.org",
+      "pathPrefix": "/s",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://g-mh.org",
+      "pathPrefix": "/manga",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozimh.org",
+      "pathPrefix": "/hots",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozimh.org",
+      "pathPrefix": "/dayup",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozimh.org",
+      "pathPrefix": "/manga-tag",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozimh.org",
+      "pathPrefix": "/s",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://baozimh.org",
+      "pathPrefix": "/manga",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://godamh.com",
+      "pathPrefix": "/hots",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://godamh.com",
+      "pathPrefix": "/dayup",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://godamh.com",
+      "pathPrefix": "/manga-tag",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://godamh.com",
+      "pathPrefix": "/s",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://godamh.com",
+      "pathPrefix": "/manga",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://bzmh.org",
+      "pathPrefix": "/hots",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://bzmh.org",
+      "pathPrefix": "/dayup",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://bzmh.org",
+      "pathPrefix": "/manga-tag",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://bzmh.org",
+      "pathPrefix": "/s",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://bzmh.org",
+      "pathPrefix": "/manga",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://api-get-v3.mgsearcher.com",
+      "pathPrefix": "/api/manga/get",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://api-get-v3.mgsearcher.com",
+      "pathPrefix": "/api/v2/chapter/getinfo",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://c-nc-1.6wm.top",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://c-nd2-1.6wm.top",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://c-nd3-1.6wm.top",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://t-nd2-1.6wm.top",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://t-nd3-1.6wm.top",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "goda",
+      "name": "咕哒漫画",
+      "language": "zh",
+      "rating": "mature",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveImage",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "defaultValue": "m.g-mh.org",
+          "options": [
+            "m.g-mh.org",
+            "g-mh.org",
+            "baozimh.org",
+            "godamh.com",
+            "bzmh.org"
+          ],
+          "optionLabels": {
+            "m.g-mh.org": "移动主站（默认）",
+            "g-mh.org": "G 社主站",
+            "baozimh.org": "包子镜像 baozimh",
+            "godamh.com": "咕哒镜像 godamh",
+            "bzmh.org": "包子镜像 bzmh"
+          },
+          "hint": "用于列表、搜索和详情，章节接口由各站共用。"
+        },
+        {
+          "id": "imageHost",
+          "label": "图片线路",
+          "type": "choice",
+          "defaultValue": "c-nd2-1.6wm.top",
+          "options": [
+            "c-nd2-1.6wm.top",
+            "t-nd2-1.6wm.top"
+          ],
+          "optionLabels": {
+            "c-nd2-1.6wm.top": "图片线路一（默认）",
+            "t-nd2-1.6wm.top": "图片线路二"
+          },
+          "hint": "切换正文图床，按章节自动选择对应分站。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "genre",
+          "label": "题材",
+          "type": "select",
+          "options": [
+            "all",
+            "fuchou",
+            "gufeng",
+            "qihuan",
+            "nixi",
+            "yineng",
+            "zhaixiang",
+            "chuanyue",
+            "rexue",
+            "chunai",
+            "xitong",
+            "zhongsheng",
+            "maoxian",
+            "lingyi",
+            "danvzhu",
+            "juqing",
+            "lianai",
+            "xuanhuan",
+            "nvshen",
+            "kehuan",
+            "mohuan",
+            "tuili",
+            "lieqi",
+            "zhiyu",
+            "doushi",
+            "yixing",
+            "qingchun",
+            "mori",
+            "xuanyi",
+            "xiuxian",
+            "zhandou"
+          ],
+          "optionLabels": {
+            "all": "全部题材",
+            "fuchou": "复仇",
+            "gufeng": "古风",
+            "qihuan": "奇幻",
+            "nixi": "逆袭",
+            "yineng": "异能",
+            "zhaixiang": "宅向",
+            "chuanyue": "穿越",
+            "rexue": "热血",
+            "chunai": "纯爱",
+            "xitong": "系统",
+            "zhongsheng": "重生",
+            "maoxian": "冒险",
+            "lingyi": "灵异",
+            "danvzhu": "大女主",
+            "juqing": "剧情",
+            "lianai": "恋爱",
+            "xuanhuan": "玄幻",
+            "nvshen": "女神",
+            "kehuan": "科幻",
+            "mohuan": "魔幻",
+            "tuili": "推理",
+            "lieqi": "猎奇",
+            "zhiyu": "治愈",
+            "doushi": "都市",
+            "yixing": "异形",
+            "qingchun": "青春",
+            "mori": "末日",
+            "xuanyi": "悬疑",
+            "xiuxian": "修仙",
+            "zhandou": "战斗"
+          },
+          "hint": "在热门列表中按站点题材浏览。"
+        },
+        {
+          "id": "status",
+          "label": "连载状态",
+          "type": "select",
+          "options": [
+            "all",
+            "ongoing",
+            "completed"
+          ],
+          "optionLabels": {
+            "all": "全部状态",
+            "ongoing": "连载中",
+            "completed": "已完结"
+          },
+          "hint": "仅筛选热门，每批核对六部作品，当前批次为空时可继续翻页。"
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "m.g-mh.org",
+              "probeUri": "https://m.g-mh.org/hots",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "g-mh.org",
+              "probeUri": "https://g-mh.org/hots",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "baozimh.org",
+              "probeUri": "https://baozimh.org/hots",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "godamh.com",
+              "probeUri": "https://godamh.com/hots",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "bzmh.org",
+              "probeUri": "https://bzmh.org/hots",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            }
+          ]
+        },
+        {
+          "prefId": "imageHost",
+          "label": "图片线路",
+          "kind": "image",
+          "options": [
+            {
+              "value": "c-nd2-1.6wm.top",
+              "probeUri": "https://c-nd2-1.6wm.top/scomic/wuliandianfeng-pikapi/0/0-98bj/1.webp",
+              "method": "GET",
+              "purpose": "image",
+              "headers": {
+                "accept": "image/webp",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
+              "value": "t-nd2-1.6wm.top",
+              "probeUri": "https://t-nd2-1.6wm.top/scomic/wuliandianfeng-pikapi/0/0-98bj/1.webp",
+              "method": "GET",
+              "purpose": "image",
+              "headers": {
+                "accept": "image/webp",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "dongman",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/top",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"ranking_lst top\"><ul class=\"lst_type1\"><li><a class=\"book\" href=\"//www.dongmanmanhua.cn/FANTASY/paper/list?title_no=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a><a class=\"book\" href=\"//www.dongmanmanhua.cn/FANTASY/paper/list?title_no=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a><a class=\"book\" href=\"//evil.example/FANTASY/paper/list?title_no=46\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a></li></ul></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/dailySchedule",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div id=\"dailyList\"><a class=\"daily_card_item\" href=\"//www.dongmanmanhua.cn/FANTASY/paper/list?title_no=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p><span class=\"txt_ico_up2\">UP</span></a><a class=\"daily_card_item\" href=\"/episodeList?titleNo=43\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/search?keyword=%E7%BA%B8%2B%E8%88%B9&page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"card_wrap search\"><ul class=\"card_lst\"><li><a class=\"book\" href=\"/episodeList?titleNo=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a></li></ul></div><script>createPagination({recordCount: 19, currentPage: 1});</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/search?keyword=%E7%BA%B8%2B%E8%88%B9&page=2",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"card_wrap search\"><ul class=\"card_lst\"><li><a class=\"book\" href=\"/episodeList?titleNo=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a></li></ul></div><script>createPagination({recordCount: 19, currentPage: 2});</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/search?keyword=zero&page=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"card_wrap search\"><div class=\"card_nodata\"></div></div><div class=\"ranking_lst top\"><ul class=\"lst_type1\"><li><a class=\"book\" href=\"//www.dongmanmanhua.cn/FANTASY/paper/list?title_no=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a><a class=\"book\" href=\"//www.dongmanmanhua.cn/FANTASY/paper/list?title_no=42\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a><a class=\"book\" href=\"//evil.example/FANTASY/paper/list?title_no=46\"><img src=\"https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/resize,w_126,limit_0\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p></a></li></ul></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "纸船",
+                "author": "测试作者",
+                "tags": [
+                  "奇幻"
+                ],
+                "cover": "https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "纸船",
+                "author": "测试作者",
+                "tags": [
+                  "奇幻"
+                ],
+                "cover": "https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 纸+船 "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "纸船",
+                "author": "测试作者",
+                "tags": [
+                  "奇幻"
+                ],
+                "cover": "https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "纸+船",
+            "cursor": "2"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "纸船",
+                "author": "测试作者",
+                "tags": [
+                  "奇幻"
+                ],
+                "cover": "https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "zero"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "  "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "dongman",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/episodeList?titleNo=42",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"detail_info v2\" style=\"background-image:url(https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70)\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p><p class=\"summary\">测试<br>简介</p></div><div id=\"_episodeList\"><ul><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">启航 &amp; 序</span></p></a></li><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">重复</span></p></a></li><li data-episode-no=\"2\"><a data-titleNo=\"42\" data-episodeNo=\"2\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">靠岸</span></p></a></li><li data-episode-no=\"3\"><a data-titleNo=\"42\" data-episodeNo=\"3\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">待解锁</span></p></a></li></ul></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/episodeList?titleNo=42",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"detail_info v2\" style=\"background-image:url(https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70)\"><p class=\"subj\">纸船</p><p class=\"author\">测试作者</p><p class=\"genre\">奇幻</p><p class=\"summary\">测试<br>简介</p></div><div id=\"_episodeList\"><ul><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">启航 &amp; 序</span></p></a></li><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">重复</span></p></a></li><li data-episode-no=\"2\"><a data-titleNo=\"42\" data-episodeNo=\"2\" data-free=\"true\"><p class=\"sub_title\"><span class=\"ellipsis\">靠岸</span></p></a></li><li data-episode-no=\"3\"><a data-titleNo=\"42\" data-episodeNo=\"3\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">待解锁</span></p></a></li></ul></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/viewer?titleNo=42&episodeNo=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script>var imageList = [{url : \"https://cdn.dongmanmanhua.cn/sample/one.jpg\",width:690}, {url : \"https://cdn.dongmanmanhua.cn/sample/two.jpg\",width:690}]; var viewer = new ScrollViewer({titleNo : 42, episodeNo : 1});</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://cdn.dongmanmanhua.cn/sample/one.jpg?x-oss-process=image/quality,q_90",
+          "headers": {
+            "referer": "https://m.dongmanmanhua.cn/"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/jpeg"
+            },
+            "bodyBase64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJIAnC3/2Q=="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42"
+          },
+          "expect": {
+            "key": "42",
+            "title": "纸船",
+            "author": "测试作者",
+            "tags": [
+              "奇幻"
+            ],
+            "cover": "https://cdn.dongmanmanhua.cn/sample.jpg?x-oss-process=image/quality,q_70",
+            "description": "测试 简介"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42"
+          },
+          "expect": [
+            {
+              "key": "1",
+              "title": "启航 & 序"
+            },
+            {
+              "key": "2",
+              "title": "靠岸"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "1"
+          },
+          "expect": [
+            {
+              "url": "https://cdn.dongmanmanhua.cn/sample/one.jpg?x-oss-process=image/quality,q_90",
+              "headers": {
+                "Referer": "https://m.dongmanmanhua.cn/"
+              }
+            },
+            {
+              "url": "https://cdn.dongmanmanhua.cn/sample/two.jpg?x-oss-process=image/quality,q_90",
+              "headers": {
+                "Referer": "https://m.dongmanmanhua.cn/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://cdn.dongmanmanhua.cn/sample/one.jpg?x-oss-process=image/quality,q_90"
+          },
+          "expect": {
+            "bytes": 286,
+            "sha256": "efc66ff2ef68b820e4edb016f2971126b769897a1486083eccf6fd4795efe547"
+          }
+        }
+      ]
+    },
+    {
+      "source": "dongman",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/episodeList?titleNo=42",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div id=\"_episodeList\"><ul><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">启航 &amp; 序</span></p></a></li><li data-episode-no=\"1\"><a data-titleNo=\"42\" data-episodeNo=\"1\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">重复</span></p></a></li><li data-episode-no=\"2\"><a data-titleNo=\"42\" data-episodeNo=\"2\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">靠岸</span></p></a></li><li data-episode-no=\"3\"><a data-titleNo=\"42\" data-episodeNo=\"3\" data-free=\"false\"><p class=\"sub_title\"><span class=\"ellipsis\">待解锁</span></p></a></li></ul></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/viewer?titleNo=42&episodeNo=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script>var imageList = [{url : \"https://bad.example/sample/one.jpg\",width:690}, {url : \"https://bad.example/sample/two.jpg\",width:690}]; var viewer = new ScrollViewer({titleNo : 42, episodeNo : 1});</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m.dongmanmanhua.cn/viewer?titleNo=42&episodeNo=1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<script>var imageList = [{url : \"https://cdn.dongmanmanhua.cn/sample/one.jpg\",width:690}, {url : \"https://cdn.dongmanmanhua.cn/sample/two.jpg\",width:690}]; var viewer = new ScrollViewer({titleNo : 47, episodeNo : 1});</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dongmanmanhua.cn/top",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div>未知页面</div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "1"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "1"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        }
+      ]
+    }
+  ]
+}

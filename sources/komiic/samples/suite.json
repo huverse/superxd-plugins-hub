@@ -1,0 +1,1055 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query hotComics($pagination: Pagination!) { comics: hotComics(pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"pagination\":{\"limit\":25,\"offset\":0,\"orderBy\":\"MONTH_VIEWS\",\"asc\":false,\"status\":\"\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[{\"id\":\"71\",\"title\":\"<b>云中信</b>\",\"imageUrl\":\"https://public.komiic.com/comics/demo/cover.webp\",\"status\":\"ONGOING\",\"authors\":[{\"name\":\"作者甲\"}],\"categories\":[{\"name\":\"冒险\"},{\"name\":\"冒险\"}]},{\"id\":\"71\",\"title\":\"重复作品\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query searchComicAndAuthorQuery($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics { id title imageUrl status authors { name } categories { name } } } }\",\"variables\":{\"keyword\":\"云 + 信\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"searchComicsAndAuthors\":{\"comics\":[{\"id\":\"71\",\"title\":\"<b>云中信</b>\",\"imageUrl\":\"https://public.komiic.com/comics/demo/cover.webp\",\"status\":\"ONGOING\",\"authors\":[{\"name\":\"作者甲\"}],\"categories\":[{\"name\":\"冒险\"},{\"name\":\"冒险\"}]}]}}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query comicById($comicId: ID!) { comicById(comicId: $comicId) { id title imageUrl status authors { name } categories { name } description } }\",\"variables\":{\"comicId\":\"71\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comicById\":{\"id\":\"71\",\"title\":\"<b>云中信</b>\",\"imageUrl\":\"https://public.komiic.com/comics/demo/cover.webp\",\"status\":\"ONGOING\",\"authors\":[{\"name\":\"作者甲\"}],\"categories\":[{\"name\":\"冒险\"},{\"name\":\"冒险\"}],\"description\":\"云端的来信。\\n<b>等待回音。</b>\"}}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query chaptersByComicId($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type size dateCreated dateUpdated } }\",\"variables\":{\"comicId\":\"71\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"chaptersByComicId\":[{\"id\":\"101\",\"serial\":\"00\",\"type\":\"chapter\",\"size\":2,\"dateCreated\":\"2026-01-01T00:00:00Z\"},{\"id\":\"104\",\"serial\":\"01\",\"type\":\"book\",\"size\":40,\"dateCreated\":\"2026-01-02T08:00:00+08:00\"},{\"id\":\"105\",\"serial\":\"1.5\",\"type\":\"chapter\",\"size\":2,\"dateCreated\":\"invalid\",\"dateUpdated\":\"2026-01-03T00:00:00Z\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query imagesByChapterId($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { kid } }\",\"variables\":{\"chapterId\":\"105\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"imagesByChapterId\":[{\"kid\":\"img-b\"},{\"kid\":\"img-a\"},{\"kid\":\"img-b\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "71",
+                "title": "云中信",
+                "author": "作者甲",
+                "tags": [
+                  "冒险"
+                ],
+                "cover": "https://public.komiic.com/comics/demo/cover.webp",
+                "status": "ongoing"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 云 + 信 "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "71",
+                "title": "云中信",
+                "author": "作者甲",
+                "tags": [
+                  "冒险"
+                ],
+                "cover": "https://public.komiic.com/comics/demo/cover.webp",
+                "status": "ongoing"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "71"
+          },
+          "expect": {
+            "key": "71",
+            "title": "云中信",
+            "author": "作者甲",
+            "tags": [
+              "冒险"
+            ],
+            "cover": "https://public.komiic.com/comics/demo/cover.webp",
+            "status": "ongoing",
+            "description": "云端的来信。\n等待回音。"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "71"
+          },
+          "expect": [
+            {
+              "key": "105",
+              "title": "第1.5话",
+              "scanlator": "连载",
+              "number": 1.5,
+              "uploadDate": 1767398400000
+            },
+            {
+              "key": "101",
+              "title": "第00话",
+              "scanlator": "连载",
+              "number": 0,
+              "uploadDate": 1767225600000
+            },
+            {
+              "key": "104",
+              "title": "第01卷",
+              "scanlator": "单行本",
+              "number": 1,
+              "uploadDate": 1767312000000
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "71",
+            "chapterKey": "105"
+          },
+          "expect": [
+            {
+              "url": "https://komiic.com/api/image/img-b?comicId=71&chapterId=105",
+              "headers": {
+                "Referer": "https://komiic.com/comic/71/chapter/105/images/all"
+              }
+            },
+            {
+              "url": "https://komiic.com/api/image/img-a?comicId=71&chapterId=105",
+              "headers": {
+                "Referer": "https://komiic.com/comic/71/chapter/105/images/all"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query recentUpdate($pagination: Pagination!) { comics: recentUpdate(pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"pagination\":{\"limit\":25,\"offset\":0,\"orderBy\":\"DATE_UPDATED\",\"asc\":false,\"status\":\"\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[{\"id\":\"1\",\"title\":\"作品1\"},{\"id\":\"2\",\"title\":\"作品2\"},{\"id\":\"3\",\"title\":\"作品3\"},{\"id\":\"4\",\"title\":\"作品4\"},{\"id\":\"5\",\"title\":\"作品5\"},{\"id\":\"6\",\"title\":\"作品6\"},{\"id\":\"7\",\"title\":\"作品7\"},{\"id\":\"8\",\"title\":\"作品8\"},{\"id\":\"9\",\"title\":\"作品9\"},{\"id\":\"10\",\"title\":\"作品10\"},{\"id\":\"11\",\"title\":\"作品11\"},{\"id\":\"12\",\"title\":\"作品12\"},{\"id\":\"13\",\"title\":\"作品13\"},{\"id\":\"14\",\"title\":\"作品14\"},{\"id\":\"15\",\"title\":\"作品15\"},{\"id\":\"16\",\"title\":\"作品16\"},{\"id\":\"17\",\"title\":\"作品17\"},{\"id\":\"18\",\"title\":\"作品18\"},{\"id\":\"19\",\"title\":\"作品19\"},{\"id\":\"20\",\"title\":\"作品20\"},{\"id\":\"21\",\"title\":\"作品21\"},{\"id\":\"22\",\"title\":\"作品22\"},{\"id\":\"23\",\"title\":\"作品23\"},{\"id\":\"24\",\"title\":\"作品24\"},{\"id\":\"25\",\"title\":\"作品25\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query recentUpdate($pagination: Pagination!) { comics: recentUpdate(pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"pagination\":{\"limit\":25,\"offset\":24,\"orderBy\":\"DATE_UPDATED\",\"asc\":false,\"status\":\"\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[{\"id\":\"25\",\"title\":\"作品25\"},{\"id\":\"26\",\"title\":\"作品26\"},{\"id\":\"27\",\"title\":\"作品27\"},{\"id\":\"28\",\"title\":\"作品28\"},{\"id\":\"29\",\"title\":\"作品29\"},{\"id\":\"30\",\"title\":\"作品30\"},{\"id\":\"31\",\"title\":\"作品31\"},{\"id\":\"32\",\"title\":\"作品32\"},{\"id\":\"33\",\"title\":\"作品33\"},{\"id\":\"34\",\"title\":\"作品34\"},{\"id\":\"35\",\"title\":\"作品35\"},{\"id\":\"36\",\"title\":\"作品36\"},{\"id\":\"37\",\"title\":\"作品37\"},{\"id\":\"38\",\"title\":\"作品38\"},{\"id\":\"39\",\"title\":\"作品39\"},{\"id\":\"40\",\"title\":\"作品40\"},{\"id\":\"41\",\"title\":\"作品41\"},{\"id\":\"42\",\"title\":\"作品42\"},{\"id\":\"43\",\"title\":\"作品43\"},{\"id\":\"44\",\"title\":\"作品44\"},{\"id\":\"45\",\"title\":\"作品45\"},{\"id\":\"46\",\"title\":\"作品46\"},{\"id\":\"47\",\"title\":\"作品47\"},{\"id\":\"48\",\"title\":\"作品48\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "1",
+                "title": "作品1"
+              },
+              {
+                "key": "2",
+                "title": "作品2"
+              },
+              {
+                "key": "3",
+                "title": "作品3"
+              },
+              {
+                "key": "4",
+                "title": "作品4"
+              },
+              {
+                "key": "5",
+                "title": "作品5"
+              },
+              {
+                "key": "6",
+                "title": "作品6"
+              },
+              {
+                "key": "7",
+                "title": "作品7"
+              },
+              {
+                "key": "8",
+                "title": "作品8"
+              },
+              {
+                "key": "9",
+                "title": "作品9"
+              },
+              {
+                "key": "10",
+                "title": "作品10"
+              },
+              {
+                "key": "11",
+                "title": "作品11"
+              },
+              {
+                "key": "12",
+                "title": "作品12"
+              },
+              {
+                "key": "13",
+                "title": "作品13"
+              },
+              {
+                "key": "14",
+                "title": "作品14"
+              },
+              {
+                "key": "15",
+                "title": "作品15"
+              },
+              {
+                "key": "16",
+                "title": "作品16"
+              },
+              {
+                "key": "17",
+                "title": "作品17"
+              },
+              {
+                "key": "18",
+                "title": "作品18"
+              },
+              {
+                "key": "19",
+                "title": "作品19"
+              },
+              {
+                "key": "20",
+                "title": "作品20"
+              },
+              {
+                "key": "21",
+                "title": "作品21"
+              },
+              {
+                "key": "22",
+                "title": "作品22"
+              },
+              {
+                "key": "23",
+                "title": "作品23"
+              },
+              {
+                "key": "24",
+                "title": "作品24"
+              }
+            ],
+            "nextCursor": "24"
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "24"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "25",
+                "title": "作品25"
+              },
+              {
+                "key": "26",
+                "title": "作品26"
+              },
+              {
+                "key": "27",
+                "title": "作品27"
+              },
+              {
+                "key": "28",
+                "title": "作品28"
+              },
+              {
+                "key": "29",
+                "title": "作品29"
+              },
+              {
+                "key": "30",
+                "title": "作品30"
+              },
+              {
+                "key": "31",
+                "title": "作品31"
+              },
+              {
+                "key": "32",
+                "title": "作品32"
+              },
+              {
+                "key": "33",
+                "title": "作品33"
+              },
+              {
+                "key": "34",
+                "title": "作品34"
+              },
+              {
+                "key": "35",
+                "title": "作品35"
+              },
+              {
+                "key": "36",
+                "title": "作品36"
+              },
+              {
+                "key": "37",
+                "title": "作品37"
+              },
+              {
+                "key": "38",
+                "title": "作品38"
+              },
+              {
+                "key": "39",
+                "title": "作品39"
+              },
+              {
+                "key": "40",
+                "title": "作品40"
+              },
+              {
+                "key": "41",
+                "title": "作品41"
+              },
+              {
+                "key": "42",
+                "title": "作品42"
+              },
+              {
+                "key": "43",
+                "title": "作品43"
+              },
+              {
+                "key": "44",
+                "title": "作品44"
+              },
+              {
+                "key": "45",
+                "title": "作品45"
+              },
+              {
+                "key": "46",
+                "title": "作品46"
+              },
+              {
+                "key": "47",
+                "title": "作品47"
+              },
+              {
+                "key": "48",
+                "title": "作品48"
+              }
+            ],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.cc/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query comicByCategories($categoryId: [ID!]!, $pagination: Pagination!) { comics: comicByCategories(categoryId: $categoryId, pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"categoryId\":[\"5\",\"4\",\"19\"],\"pagination\":{\"limit\":25,\"offset\":0,\"orderBy\":\"VIEWS\",\"asc\":false,\"status\":\"END\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[{\"id\":\"72\",\"title\":\"双城\",\"status\":\"END\",\"imageUrl\":\"https://public.komiic.com.example/comics/demo/cover.jpg\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query comicByCategories($categoryId: [ID!]!, $pagination: Pagination!) { comics: comicByCategories(categoryId: $categoryId, pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"categoryId\":[],\"pagination\":{\"limit\":25,\"offset\":0,\"orderBy\":\"FAVORITE_COUNT\",\"asc\":false,\"status\":\"ONGOING\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query hotComics($pagination: Pagination!) { comics: hotComics(pagination: $pagination) { id title imageUrl status authors { name } categories { name } } }\",\"variables\":{\"pagination\":{\"limit\":25,\"offset\":0,\"orderBy\":\"VIEWS\",\"asc\":false,\"status\":\"\"}}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comics\":[]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.cc/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query imagesByChapterId($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { kid } }\",\"variables\":{\"chapterId\":\"105\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"imagesByChapterId\":[{\"kid\":\"img-c\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://komiic.cc/api/image/img-c",
+          "headers": {
+            "referer": "https://komiic.cc/comic/71/chapter/105/images/all"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOQME8GAAEdALNUT49bAAAAAElFTkSuQmCC"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "komiic.cc"
+            },
+            "filters": {
+              "status": "END",
+              "category": "5",
+              "theme": "4",
+              "style": "19",
+              "orderBy": "MONTH_VIEWS"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "72",
+                "title": "双城",
+                "status": "completed"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "orderBy": "FAVORITE_COUNT",
+              "status": "ONGOING"
+            }
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "orderBy": "VIEWS",
+              "status": "all"
+            }
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "71",
+            "chapterKey": "105",
+            "preferences": {
+              "siteHost": "komiic.cc"
+            }
+          },
+          "expect": [
+            {
+              "url": "https://komiic.cc/api/image/img-c?comicId=71&chapterId=105",
+              "headers": {
+                "Referer": "https://komiic.cc/comic/71/chapter/105/images/all"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://komiic.cc/api/image/img-c?comicId=71&chapterId=105"
+          },
+          "expect": {
+            "bytes": 69,
+            "sha256": "cad7952b9488473a46ebd046c6c3196707f1e33e8d6692a0054adfc1e9e6e45c"
+          }
+        }
+      ]
+    },
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query searchComicAndAuthorQuery($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics { id title imageUrl status authors { name } categories { name } } } }\",\"variables\":{\"keyword\":\"不存在\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"searchComicsAndAuthors\":{\"comics\":[]}}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "orderBy",
+              "label": "排序",
+              "type": "sort",
+              "options": [
+                "MONTH_VIEWS",
+                "VIEWS",
+                "DATE_UPDATED",
+                "FAVORITE_COUNT"
+              ],
+              "optionLabels": {
+                "MONTH_VIEWS": "本月人气",
+                "VIEWS": "总浏览量",
+                "DATE_UPDATED": "最近更新",
+                "FAVORITE_COUNT": "收藏最多"
+              },
+              "hint": "仅对浏览列表生效。月榜不支持分类，选定分类后改按总浏览量排序。"
+            },
+            {
+              "id": "status",
+              "label": "连载状态",
+              "type": "select",
+              "options": [
+                "all",
+                "ONGOING",
+                "END"
+              ],
+              "optionLabels": {
+                "all": "全部状态",
+                "ONGOING": "连载中",
+                "END": "已完结"
+              },
+              "hint": "筛选浏览列表中的连载或完结作品。"
+            },
+            {
+              "id": "category",
+              "label": "题材",
+              "type": "select",
+              "options": [
+                "1",
+                "5",
+                "97",
+                "58",
+                "8",
+                "13",
+                "64",
+                "54",
+                "59",
+                "35",
+                "11",
+                "12",
+                "57",
+                "17",
+                "36",
+                "277",
+                "7",
+                "23",
+                "25",
+                "93",
+                "9",
+                "48",
+                "60",
+                "3",
+                "87",
+                "55",
+                "42",
+                "114",
+                "22"
+              ],
+              "optionLabels": {
+                "1": "爱情",
+                "5": "搞笑",
+                "97": "剧情",
+                "58": "戏剧",
+                "8": "冒险",
+                "13": "格斗",
+                "64": "动作",
+                "54": "战斗",
+                "59": "生存",
+                "35": "武侠",
+                "11": "魔幻",
+                "12": "魔法",
+                "57": "黑暗奇幻",
+                "17": "科幻",
+                "36": "机战",
+                "277": "赛博朋克",
+                "7": "悬疑",
+                "23": "推理",
+                "25": "侦探",
+                "93": "犯罪",
+                "9": "恐怖",
+                "48": "惊悚",
+                "60": "策略",
+                "3": "神鬼",
+                "87": "心理",
+                "55": "复仇",
+                "42": "黑道",
+                "114": "赌博",
+                "22": "竞技"
+              },
+              "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+            },
+            {
+              "id": "theme",
+              "label": "背景与关系",
+              "type": "select",
+              "options": [
+                "4",
+                "10",
+                "6",
+                "78",
+                "276",
+                "47",
+                "56",
+                "88",
+                "31",
+                "61",
+                "32",
+                "255",
+                "33",
+                "27",
+                "85",
+                "37",
+                "34",
+                "40",
+                "92",
+                "247",
+                "70",
+                "26",
+                "2",
+                "18",
+                "16"
+              ],
+              "optionLabels": {
+                "4": "校园",
+                "10": "职场",
+                "6": "生活",
+                "78": "日常",
+                "276": "家庭",
+                "47": "异世界",
+                "56": "转生",
+                "88": "穿越",
+                "31": "社会",
+                "61": "政治",
+                "32": "历史",
+                "255": "宫廷",
+                "33": "战争",
+                "27": "美食",
+                "85": "医疗",
+                "37": "音乐",
+                "34": "舞蹈",
+                "40": "体育",
+                "92": "友情",
+                "247": "亲情",
+                "70": "性别转换",
+                "26": "伪娘",
+                "2": "后宫",
+                "18": "百合",
+                "16": "耽美"
+              },
+              "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+            },
+            {
+              "id": "style",
+              "label": "风格与受众",
+              "type": "select",
+              "options": [
+                "164",
+                "81",
+                "21",
+                "15",
+                "184",
+                "19",
+                "129",
+                "20",
+                "62",
+                "86",
+                "113",
+                "246",
+                "123",
+                "14",
+                "51",
+                "28",
+                "24"
+              ],
+              "optionLabels": {
+                "164": "同人",
+                "81": "青春",
+                "21": "热血",
+                "15": "励志",
+                "184": "成长",
+                "19": "治愈",
+                "129": "温馨",
+                "20": "萌系",
+                "62": "黑暗",
+                "86": "致郁",
+                "113": "少女",
+                "246": "青年",
+                "123": "女性向",
+                "14": "宅男",
+                "51": "成人",
+                "28": "四格",
+                "24": "杂志"
+              },
+              "hint": "可与其他分类组合，作品需同时符合所选分类。关键词搜索时无效。"
+            }
+          ]
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "   "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "不存在"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.cc/comic/71"
+          },
+          "expect": {
+            "mangaKey": "71"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/71"
+          },
+          "expect": {
+            "mangaKey": "71"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/0"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/01"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/-1"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/1.2"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/1/chapter/3"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/1%2F2"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com/comic/9007199254740992"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "http://komiic.com/comic/71"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.com.example/comic/71"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://komiic.cc:444/comic/71"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://demo@komiic.cc/comic/71"
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query comicById($comicId: ID!) { comicById(comicId: $comicId) { id title imageUrl status authors { name } categories { name } description } }\",\"variables\":{\"comicId\":\"71\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"comicById\":{\"id\":\"72\",\"title\":\"<b>云中信</b>\",\"imageUrl\":\"https://public.komiic.com/comics/demo/cover.webp\",\"status\":\"ONGOING\",\"authors\":[{\"name\":\"作者甲\"}],\"categories\":[{\"name\":\"冒险\"},{\"name\":\"冒险\"}]}}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query chaptersByComicId($comicId: ID!) { chaptersByComicId(comicId: $comicId) { id serial type size dateCreated dateUpdated } }\",\"variables\":{\"comicId\":\"71\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"errors\":[{\"message\":\"demo\"}],\"data\":{\"chaptersByComicId\":[{\"id\":\"107\",\"serial\":\"1\",\"type\":\"chapter\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query imagesByChapterId($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { kid } }\",\"variables\":{\"chapterId\":\"105\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"imagesByChapterId\":[{\"kid\":\"img-a\"},{\"kid\":\"../img-b\"}]}}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query searchComicAndAuthorQuery($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics { id title imageUrl status authors { name } categories { name } } } }\",\"variables\":{\"keyword\":\"无效\"}}",
+          "response": {
+            "status": 200,
+            "body": "<html></html>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query comicById($comicId: ID!) { comicById(comicId: $comicId) { id title imageUrl status authors { name } categories { name } description } }\",\"variables\":{\"comicId\":\"71\"}}",
+          "response": {
+            "status": 429,
+            "body": ""
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "image",
+          "input": {
+            "url": "https://komiic.cc/api/image/img-c?comicId=0&chapterId=105"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "0"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "71",
+            "chapterKey": "1.5"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "71"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "71"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "71",
+            "chapterKey": "105"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "无效"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "71"
+          },
+          "failure": "rateLimited"
+        }
+      ]
+    }
+  ]
+}

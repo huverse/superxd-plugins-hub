@@ -1,0 +1,732 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga?limit=24&offset=0&availableTranslatedLanguage%5B%5D=zh&availableTranslatedLanguage%5B%5D=zh-hk&includes%5B%5D=cover_art&includes%5B%5D=author&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&order%5BfollowedCount%5D=desc",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":3,\"data\":[{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"safe\"},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}}]},{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"safe\"},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga?limit=24&offset=2&availableTranslatedLanguage%5B%5D=zh&availableTranslatedLanguage%5B%5D=zh-hk&includes%5B%5D=cover_art&includes%5B%5D=author&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&order%5BlatestUploadedChapter%5D=desc",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":2,\"total\":3,\"data\":[{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"safe\"},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga?limit=24&offset=0&title=%E6%98%9F%E9%99%85+%2B+%E6%97%85%E8%A1%8C&availableTranslatedLanguage%5B%5D=zh&includes%5B%5D=cover_art&includes%5B%5D=author&contentRating%5B%5D=safe&status%5B%5D=hiatus&publicationDemographic%5B%5D=seinen&order%5Brating%5D=desc",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":1,\"data\":[{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"safe\"},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111?includes%5B%5D=cover_art&includes%5B%5D=author&includes%5B%5D=artist",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"data\":{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"safe\",\"description\":{\"zh-hk\":\"海邊的故事\",\"zh\":\"海边的故事\\n[原作](https://example.org/books/demo)\"},\"status\":\"hiatus\",\"tags\":[{\"type\":\"tag\",\"attributes\":{\"name\":{\"zh\":\"冒险\",\"en\":\"Adventure\"}}}]},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}},{\"type\":\"artist\",\"attributes\":{\"name\":\"画师乙\"}}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "11111111-1111-4111-8111-111111111111",
+                "title": "星际旅行",
+                "author": "作者甲",
+                "cover": "https://uploads.mangadex.org/covers/11111111-1111-4111-8111-111111111111/demo.jpg.512.jpg"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "cursor": "2"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "11111111-1111-4111-8111-111111111111",
+                "title": "星际旅行",
+                "author": "作者甲",
+                "cover": "https://uploads.mangadex.org/covers/11111111-1111-4111-8111-111111111111/demo.jpg.512.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 星际 + 旅行 ",
+            "preferences": {
+              "langMode": "zh",
+              "contentRating": "safe"
+            },
+            "filters": {
+              "order": "rating",
+              "status": "hiatus",
+              "demographic": "seinen"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "11111111-1111-4111-8111-111111111111",
+                "title": "星际旅行",
+                "author": "作者甲",
+                "cover": "https://uploads.mangadex.org/covers/11111111-1111-4111-8111-111111111111/demo.jpg.512.jpg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "expect": {
+            "key": "11111111-1111-4111-8111-111111111111",
+            "title": "星际旅行",
+            "author": "作者甲、画师乙",
+            "cover": "https://uploads.mangadex.org/covers/11111111-1111-4111-8111-111111111111/demo.jpg.512.jpg",
+            "status": "onHiatus",
+            "description": "海边的故事\n原作",
+            "tags": [
+              "冒险"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":3,\"data\":[{\"id\":\"33333333-3333-4333-8333-333333333333\",\"attributes\":{\"chapter\":\"2\",\"volume\":\"1\",\"title\":\"海邊\",\"translatedLanguage\":\"zh-hk\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=1&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":1,\"total\":3,\"data\":[{\"id\":\"22222222-2222-4222-8222-222222222222\",\"attributes\":{\"chapter\":\"2\",\"volume\":\"1\",\"title\":\"海边🌊\",\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T00:00:00.123Z\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]},{\"id\":\"44444444-4444-4444-8444-444444444444\",\"attributes\":{\"chapter\":\"1\",\"volume\":\"1\",\"title\":null,\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/at-home/server/22222222-2222-4222-8222-222222222222?forcePort443=true",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"baseUrl\":\"https://n1.mangadex.network\",\"chapter\":{\"hash\":\"dddddddddddddddddddddddddddddddd\",\"data\":[\"1-a.png\",\"2-b.png\"],\"dataSaver\":[\"1-c.webp\",\"2-d.jpg\"]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://n1.mangadex.network/data/dddddddddddddddddddddddddddddddd/1-a.png",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "expect": [
+            {
+              "key": "22222222-2222-4222-8222-222222222222",
+              "title": "第1卷 第2话 海边🌊",
+              "number": 2,
+              "uploadDate": 1767312000123,
+              "scanlator": "【简】示例组"
+            },
+            {
+              "key": "33333333-3333-4333-8333-333333333333",
+              "title": "第1卷 第2话 海邊",
+              "number": 2,
+              "uploadDate": 1767312000000,
+              "scanlator": "【繁】示例组"
+            },
+            {
+              "key": "44444444-4444-4444-8444-444444444444",
+              "title": "第1卷 第1话",
+              "number": 1,
+              "uploadDate": 1767312000000,
+              "scanlator": "【简】示例组"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "chapterKey": "22222222-2222-4222-8222-222222222222"
+          },
+          "expect": [
+            "https://n1.mangadex.network/data/dddddddddddddddddddddddddddddddd/1-a.png",
+            "https://n1.mangadex.network/data/dddddddddddddddddddddddddddddddd/2-b.png"
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://n1.mangadex.network/data/dddddddddddddddddddddddddddddddd/1-a.png"
+          },
+          "expect": {
+            "bytes": 68,
+            "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460"
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":1,\"data\":[{\"id\":\"33333333-3333-4333-8333-333333333333\",\"attributes\":{\"chapter\":\"2\",\"volume\":\"1\",\"title\":\"海邊\",\"translatedLanguage\":\"zh-hk\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/at-home/server/22222222-2222-4222-8222-222222222222?forcePort443=true",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"baseUrl\":\"https://uploads.mangadex.org/\",\"chapter\":{\"hash\":\"dddddddddddddddddddddddddddddddd\",\"data\":[\"1-a.png\",\"2-b.png\"],\"dataSaver\":[\"1-c.webp\",\"2-d.jpg\"]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga?limit=24&offset=0&title=abc&availableTranslatedLanguage%5B%5D=zh&availableTranslatedLanguage%5B%5D=zh-hk&includes%5B%5D=cover_art&includes%5B%5D=author&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&order%5Brelevance%5D=desc",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":0,\"data\":[]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "preferences": {
+              "langMode": "zh-hk",
+              "contentRating": "safe"
+            }
+          },
+          "expect": [
+            {
+              "key": "33333333-3333-4333-8333-333333333333",
+              "title": "第1卷 第2话 海邊",
+              "number": 2,
+              "uploadDate": 1767312000000,
+              "scanlator": "示例组"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "chapterKey": "22222222-2222-4222-8222-222222222222",
+            "preferences": {
+              "dataSaver": "true"
+            }
+          },
+          "expect": [
+            "https://uploads.mangadex.org/data-saver/dddddddddddddddddddddddddddddddd/1-c.webp",
+            "https://uploads.mangadex.org/data-saver/dddddddddddddddddddddddddddddddd/2-d.jpg"
+          ]
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "abc"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "filters",
+          "expect": [
+            {
+              "id": "status",
+              "label": "连载状态",
+              "type": "select",
+              "options": [
+                "all",
+                "ongoing",
+                "completed",
+                "hiatus",
+                "cancelled"
+              ],
+              "optionLabels": {
+                "all": "全部状态",
+                "ongoing": "连载中",
+                "completed": "已完结",
+                "hiatus": "休刊中",
+                "cancelled": "已腰斩"
+              },
+              "hint": "按原作的连载状态筛选。"
+            },
+            {
+              "id": "demographic",
+              "label": "读者群",
+              "type": "select",
+              "options": [
+                "all",
+                "shounen",
+                "shoujo",
+                "seinen",
+                "josei",
+                "none"
+              ],
+              "optionLabels": {
+                "all": "全部读者群",
+                "shounen": "少年漫画",
+                "shoujo": "少女漫画",
+                "seinen": "青年漫画",
+                "josei": "女性漫画",
+                "none": "未分类"
+              },
+              "hint": "按原作出版时面向的读者群筛选。"
+            },
+            {
+              "id": "order",
+              "label": "排序",
+              "type": "sort",
+              "options": [
+                "default",
+                "followedCount",
+                "latestUploadedChapter",
+                "rating",
+                "createdAt",
+                "title"
+              ],
+              "optionLabels": {
+                "default": "默认排序",
+                "followedCount": "收藏最多",
+                "latestUploadedChapter": "最新更新",
+                "rating": "评分最高",
+                "createdAt": "最新收录",
+                "title": "书名升序"
+              },
+              "hint": "默认按热门、最近上传章节或搜索相关度排序。"
+            }
+          ]
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "   "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":2,\"data\":[{\"id\":\"22222222-2222-4222-8222-222222222222\",\"attributes\":{\"chapter\":\"2\",\"volume\":\"1\",\"title\":\"海边🌊\",\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T00:00:00.123Z\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=1&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":1,\"total\":2,\"data\":[]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":2001,\"data\":[{\"id\":\"44444444-4444-4444-8444-444444444444\",\"attributes\":{\"chapter\":\"1\",\"volume\":\"1\",\"title\":null,\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111?includes%5B%5D=cover_art&includes%5B%5D=author&includes%5B%5D=artist",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"data\":{\"id\":\"11111111-1111-4111-8111-111111111111\",\"attributes\":{\"title\":{\"en\":\"A Tale\"},\"altTitles\":[{\"zh-hk\":\"星際旅行\"},{\"zh\":\"<b>星际旅行</b>\"}],\"contentRating\":\"suggestive\"},\"relationships\":[{\"type\":\"author\",\"attributes\":{\"name\":\"作者甲\"}},{\"type\":\"cover_art\",\"attributes\":{\"fileName\":\"demo.jpg\"}}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "budgetExceeded"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "preferences": {
+              "contentRating": "safe"
+            }
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/at-home/server/22222222-2222-4222-8222-222222222222?forcePort443=true",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"baseUrl\":\"https://example.mangadex.network.invalid\",\"chapter\":{\"hash\":\"dddddddddddddddddddddddddddddddd\",\"data\":[\"1-a.png\",\"2-b.png\"],\"dataSaver\":[\"1-c.webp\",\"2-d.jpg\"]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/at-home/server/22222222-2222-4222-8222-222222222222?forcePort443=true",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"baseUrl\":\"https://n1.mangadex.network\",\"chapter\":{\"hash\":\"dddddddddddddddddddddddddddddddd\",\"data\":[\"1-a.jpg\",\"../3.png\"],\"dataSaver\":[\"1-c.webp\",\"2-d.jpg\"]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111?includes%5B%5D=cover_art&includes%5B%5D=author&includes%5B%5D=artist",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "<html>提示</html>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111?includes%5B%5D=cover_art&includes%5B%5D=author&includes%5B%5D=artist",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 429
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "chapterKey": "22222222-2222-4222-8222-222222222222"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "chapterKey": "22222222-2222-4222-8222-222222222222"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "rateLimited"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111",
+            "chapterKey": "not-a-uuid"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":2,\"data\":[{\"id\":\"33333333-3333-4333-8333-333333333333\",\"attributes\":{\"chapter\":\"1\",\"volume\":\"2\",\"title\":null,\"translatedLanguage\":\"zh-hk\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]},{\"id\":\"22222222-2222-4222-8222-222222222222\",\"attributes\":{\"chapter\":\"1\",\"volume\":\"1\",\"title\":null,\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":2,\"data\":[{\"id\":\"22222222-2222-4222-8222-222222222222\",\"attributes\":{\"chapter\":\"1\",\"volume\":\"1\",\"title\":null,\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]},{\"id\":\"44444444-4444-4444-8444-444444444444\",\"attributes\":{\"chapter\":\"0\",\"volume\":\"1\",\"title\":null,\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\"},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangadex.org/manga/11111111-1111-4111-8111-111111111111/feed?limit=100&offset=0&translatedLanguage%5B%5D=zh&translatedLanguage%5B%5D=zh-hk&includes%5B%5D=scanlation_group&order%5Bchapter%5D=desc&includeEmptyPages=0&includeExternalUrl=0&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+          "headers": {
+            "accept": "application/json",
+            "user-agent": "SuperXD-Manga/2.0"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"result\":\"ok\",\"offset\":0,\"total\":2,\"data\":[{\"id\":\"33333333-3333-4333-8333-333333333333\",\"attributes\":{\"chapter\":null,\"volume\":\"1\",\"title\":\"番外甲\",\"translatedLanguage\":\"zh-hk\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]},{\"id\":\"22222222-2222-4222-8222-222222222222\",\"attributes\":{\"chapter\":null,\"volume\":\"1\",\"title\":\"番外乙\",\"translatedLanguage\":\"zh\",\"publishAt\":\"2026-01-02T08:00:00+08:00\",\"pages\":2},\"relationships\":[{\"type\":\"scanlation_group\",\"attributes\":{\"name\":\"示例组\"}},{\"type\":\"manga\",\"id\":\"11111111-1111-4111-8111-111111111111\"}]}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "expect": [
+            {
+              "key": "33333333-3333-4333-8333-333333333333",
+              "title": "第2卷 第1话",
+              "number": 1,
+              "uploadDate": 1767312000000,
+              "scanlator": "【繁】示例组"
+            },
+            {
+              "key": "22222222-2222-4222-8222-222222222222",
+              "title": "第1卷 第1话",
+              "number": 1,
+              "uploadDate": 1767312000000,
+              "scanlator": "【简】示例组"
+            }
+          ]
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          },
+          "expect": [
+            {
+              "key": "33333333-3333-4333-8333-333333333333",
+              "title": "第1卷 番外甲",
+              "uploadDate": 1767312000000,
+              "scanlator": "【繁】示例组"
+            },
+            {
+              "key": "22222222-2222-4222-8222-222222222222",
+              "title": "第1卷 番外乙",
+              "uploadDate": 1767312000000,
+              "scanlator": "【简】示例组"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "mangadex",
+      "requests": [],
+      "calls": [
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org/title/11111111-1111-4111-8111-111111111111"
+          },
+          "expect": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org/title/11111111-1111-4111-8111-111111111111/space-trip/?from=share#read"
+          },
+          "expect": {
+            "mangaKey": "11111111-1111-4111-8111-111111111111"
+          }
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org/title/11111111-1111-4111-8111-11111111111"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org/title/11111111-1111-4111-8111-111111111111/space-trip/chapter"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org/title/11111111-1111-4111-8111-111111111111/space%2Ftrip"
+          },
+          "expect": null
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org.invalid/title/11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://mangadex.org:8443/title/11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "resolveLink",
+          "input": {
+            "url": "https://sample@mangadex.org/title/11111111-1111-4111-8111-111111111111"
+          },
+          "failure": "restricted"
+        }
+      ]
+    }
+  ]
+}

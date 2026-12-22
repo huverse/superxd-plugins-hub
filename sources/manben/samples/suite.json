@@ -1,0 +1,449 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "manben",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-list/pagerdata.ashx?t=2&pageindex=1&sc=1&tsort=4&tagid=0&tst=0&tarea=0&tgroup=0&tnm=",
+          "headers": {
+            "referer": "https://www.manben.com/mh-list/"
+          },
+          "response": {
+            "status": 200,
+            "body": "[{\"Title\":\"蓝海\",\"Url\":\"/mh-sea/\",\"BigPic\":\"https://mhfm1us.cdndm5.com/1/42/book.jpg\",\"Author\":[\"小宁\"],\"Status\":\"已完结\",\"TagList\":[\"奇幻\",\"日常\"]},{\"Title\":\"暂无章节\",\"Url\":\"/mh-empty/\",\"LastPartUrl\":\"\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"},{\"Title\":\"重复条目\",\"Url\":\"/mh-sea/\"}]"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-list/pagerdata.ashx?t=2&pageindex=2&sc=1&tsort=4&tagid=0&tst=0&tarea=0&tgroup=0&tnm=",
+          "headers": {
+            "referer": "https://www.manben.com/mh-list/"
+          },
+          "response": {
+            "status": 200,
+            "body": "[]"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-list/pagerdata.ashx?t=2&pageindex=1&sc=1&tsort=2&tagid=14&tst=2&tarea=0&tgroup=0&tnm=",
+          "headers": {
+            "referer": "https://www.manben.com/mh-list/"
+          },
+          "response": {
+            "status": 200,
+            "body": "[{\"Title\":\"蓝海\",\"Url\":\"/mh-sea/\",\"BigPic\":\"https://example.org/cover.jpg\"}]"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=%E8%93%9D%2B&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到13条</div><div class=\"bookList_2\"><div class=\"item\"><img src=\"https://mhfm1us.cdndm5.com/1/42/book.jpg\" class=\"cover\"><p class=\"title\"><a href=\"/mh-sea/\">蓝海</a></p></div></div><div class=\"pager\"><a>下一页</a></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=xyz&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div><div class=\"bookList_2\"><div class=\"item\"><img src=\"https://mhfm1us.cdndm5.com/1/42/book.jpg\" class=\"cover\"><p class=\"title\"><a href=\"/mh-sea/\">蓝海</a></p></div></div><div class=\"pager\"><a>下一页</a></div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "mh-sea",
+                "title": "蓝海",
+                "author": "小宁",
+                "status": "completed",
+                "tags": [
+                  "奇幻",
+                  "日常"
+                ],
+                "cover": "https://mhfm1us.cdndm5.com/1/42/book.jpg"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "cursor": "2"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "input": {
+            "filters": {
+              "genre": "14",
+              "status": "2"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "mh-sea",
+                "title": "蓝海"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 蓝+ "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "mh-sea",
+                "title": "蓝海",
+                "cover": "https://mhfm1us.cdndm5.com/1/42/book.jpg"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "xyz"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "   "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "manben",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-sea/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comicInfo\"><div class=\"cover\"><img src=\"https://mhfm1us.cdndm5.com/1/42/book.jpg\" alt=\"蓝海\"></div><div class=\"info\"><a class=\"avatar\">小宁</a><p class=\"gray\"><span>类 别：奇幻/日常</span><span>状 态：已完结</span></p><p class=\"content\">远洋旅行</p></div></div><div id=\"chapterlistload\"><div class=\"list\"><a href=\"/m22/\">下篇</a><a href=\"/m21/\" style=\"display:none\">上篇</a><a href=\"/m21/\">重复</a></div><div class=\"list\"></div><div class=\"list\"><a href=\"/m23/\">花絮</a></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-sea/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comicInfo\"><div class=\"cover\"><img src=\"https://mhfm1us.cdndm5.com/1/42/book.jpg\" alt=\"蓝海\"></div><div class=\"info\"><a class=\"avatar\">小宁</a><p class=\"gray\"><span>类 别：奇幻/日常</span><span>状 态：已完结</span></p><p class=\"content\">远洋旅行</p></div></div><div id=\"chapterlistload\"><div class=\"list\"><a href=\"/m22/\">下篇</a><a href=\"/m21/\" style=\"display:none\">上篇</a><a href=\"/m21/\">重复</a></div><div class=\"list\"></div><div class=\"list\"><a href=\"/m23/\">花絮</a></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/m21/",
+          "response": {
+            "status": 200,
+            "body": "<a href=\"/mh-sea/\">蓝海</a><script>CHAPTER_ID = 21;</script><script>var _tpimagearr = [{\"w\":100,\"h\":150},{\"w\":100,\"h\":200}];</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/m22/",
+          "response": {
+            "status": 200,
+            "body": "<a href=\"/mh-sea/\">蓝海</a><script>CHAPTER_ID = 22;</script><img id=\"mangaImg_1\"><img id=\"mangaImg_2\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+          "headers": {
+            "referer": "https://www.manben.com/m21/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "var chapterimage={\"ImagePix\":\"https://manhua1040zjcdn26.cdndm5.com/1/42/20\",\"Images\":\"/2_demo.png?cid=21&key=sample\"};"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://manhua1040zjcdn26.cdndm5.com/1/42/20/2_demo.png?cid=21&key=sample",
+          "headers": {
+            "referer": "https://www.manben.com/m21/"
+          },
+          "response": {
+            "status": 200,
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGM0TpvJwMDAxMDAwMDAAAAOHAE2kmEFwwAAAABJRU5ErkJggg=="
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "mh-sea"
+          },
+          "expect": {
+            "key": "mh-sea",
+            "title": "蓝海",
+            "author": "小宁",
+            "status": "completed",
+            "tags": [
+              "奇幻",
+              "日常"
+            ],
+            "cover": "https://mhfm1us.cdndm5.com/1/42/book.jpg",
+            "description": "远洋旅行"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "mh-sea"
+          },
+          "expect": [
+            {
+              "key": "m21",
+              "title": "上篇",
+              "scanlator": "正篇"
+            },
+            {
+              "key": "m22",
+              "title": "下篇",
+              "scanlator": "正篇"
+            },
+            {
+              "key": "m23",
+              "title": "花絮",
+              "scanlator": "番外"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "mh-sea",
+            "chapterKey": "m21"
+          },
+          "expect": [
+            {
+              "url": "https://www.manben.com/imageshow.ashx?cid=21&page=1&showtype=0&ispre=0",
+              "headers": {
+                "Referer": "https://www.manben.com/m21/"
+              }
+            },
+            {
+              "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+              "headers": {
+                "Referer": "https://www.manben.com/m21/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "mh-sea",
+            "chapterKey": "m22"
+          },
+          "expect": [
+            {
+              "url": "https://www.manben.com/imageshow.ashx?cid=22&page=1&showtype=0&ispre=0",
+              "headers": {
+                "Referer": "https://www.manben.com/m22/"
+              }
+            },
+            {
+              "url": "https://www.manben.com/imageshow.ashx?cid=22&page=2&showtype=0&ispre=0",
+              "headers": {
+                "Referer": "https://www.manben.com/m22/"
+              }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+            "headers": {
+              "Referer": "https://www.manben.com/m21/"
+            }
+          },
+          "expect": {
+            "bytes": 79,
+            "sha256": "cb283b713123a4746ca760e942bdae29e892a075ea6a2472cf9e5a7a19ba6cb4"
+          }
+        }
+      ]
+    },
+    {
+      "source": "manben",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/mh-empty/",
+          "response": {
+            "status": 200,
+            "body": "<div>暂无章节</div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/m21/",
+          "response": {
+            "status": 200,
+            "body": "<a href=\"/mh-sea/\">蓝海</a><script>CHAPTER_ID = 21;</script><img id=\"mangaImg_2\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/m21/",
+          "response": {
+            "status": 200,
+            "body": "<a href=\"/mh-sea/\">蓝海</a><script>CHAPTER_ID = 21;</script><img id=\"mangaImg_1\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/m21/",
+          "response": {
+            "status": 200,
+            "body": "<p>屏蔽处理</p>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+          "headers": {
+            "referer": "https://www.manben.com/m21/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "var chapterimage={\"ImagePix\":\"https://manhua1.cdndm5.com.invalid/1/42/20\",\"Images\":\"/2_demo.png?cid=21&key=sample\"};"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+          "headers": {
+            "referer": "https://www.manben.com/m21/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "var chapterimage={\"ImagePix\":\"https://manhua1040zjcdn26.cdndm5.com/1/42/20\",\"Images\":\"/2_demo.png?cid=22&key=sample\"};"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0",
+          "headers": {
+            "referer": "https://www.manben.com/m21/",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "response": {
+            "status": 200,
+            "body": "var chapterimage={};extra()"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "mh-list"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "mh-empty"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "mh-sea",
+            "chapterKey": "m21"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "mh-moon",
+            "chapterKey": "m21"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "mh-sea",
+            "chapterKey": "m21"
+          },
+          "failure": "restricted"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "image",
+          "input": {
+            "uri": "https://www.manben.com/imageshow.ashx?cid=21&page=2&showtype=0&ispre=0&more=1"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    }
+  ]
+}

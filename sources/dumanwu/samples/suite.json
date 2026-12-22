@@ -1,0 +1,601 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "source": "dumanwu",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/rank/1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"t-right\"><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/rank/5",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"t-right\"><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div></div>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.dumanwu.com/s",
+          "headers": {
+            "accept": "text/html",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "k=%E6%99%A8%E5%85%89%2B",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"item-data\"><div class=\"itemnar\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><p class=\"title\"><a href=\"/DemoAbc/\">晨光</a></p><p class=\"tip\"></p></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comicInfo\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"><div class=\"detinfo\"><h1>晨光</h1><p><span>作  者： 林甲</span></p><p><span>标  签： 日常 校园</span><span>状  态： 连载中</span></p><p class=\"content\">合成简介</p></div></div><div class=\"chapterlistload\"><ul><a href=\"/DemoAbc/Hgfedcba.html\"><li>第二话</li></a></ul><div class=\"chaplist-more\"></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comicInfo\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"><div class=\"detinfo\"><h1>晨光</h1><p><span>作  者： 林甲</span></p><p><span>标  签： 日常 校园</span><span>状  态： 连载中</span></p><p class=\"content\">合成简介</p></div></div><div class=\"chapterlistload\"><ul><a href=\"/DemoAbc/Hgfedcba.html\"><li>第二话</li></a></ul><div class=\"chaplist-more\"></div></div>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.dumanwu.com/morechapter",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "id=DemoAbc",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"200\",\"data\":[{\"chapterid\":\"Hgfedcba\",\"chaptername\":\"第二话重复\"},{\"chapterid\":\"Abcdefg\",\"chaptername\":\"第一话\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/Abcdefg.html",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"readerContainer\" data-id=\"7\"></div><script>}('A 10=\"11/12=\"',62,65,'||||||||||||||||||||||||||||||||||||var||||||||||||||||||||||||||__c0rst96|bxIjBwo8a08IEwcYOAp5ESUwHhtdYAMZMTlNUGE8XAYiLHdIMVtcGxcLUBsLP1cHWG8xBSQDOk9aOFBYDEd0TDJbXBoVaggcJiwrDnUKUhwyPUFIWyw|BicdTlEKITpeF3F1XSURVwN2a1pfCSYiDVk8Lx43GX9NMRBZFBVuXB4lBiAbWG9aHwopGFRiOFwCDEYJTg8uURQ4bnYeJT8FAHR8DBElF00JXFlRHQ8ae1QxECEdPVRQWw0gLA52UVMfCyo5TV0GAVkLM1VQCVsiBhZUWx8KWgIaW1FeEwkpGE1aWREYNBlsTTJbURo4CmodChFfHltRWhkkOjUNdT8kHgxGDFQnBBgZLm5bAjE5U0k'.split('|'),0,{}))</script>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "latest",
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": " 晨光+ "
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "DemoAbc"
+          },
+          "expect": {
+            "key": "DemoAbc",
+            "title": "晨光",
+            "author": "林甲",
+            "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg",
+            "description": "合成简介",
+            "tags": [
+              "日常",
+              "校园"
+            ],
+            "status": "ongoing"
+          }
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "DemoAbc"
+          },
+          "expect": [
+            {
+              "key": "Abcdefg",
+              "title": "第一话"
+            },
+            {
+              "key": "Hgfedcba",
+              "title": "第二话"
+            }
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "chapterKey": "Abcdefg"
+          },
+          "expect": [
+            "https://p3-zhuxiaobang-sign.shimolife.com/tos-cn-i-0813/one.jpeg",
+            "https://p9-zhuxiaobang-sign.shimolife.com/tos-cn-i-0813/two.jpeg"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "dumanwu",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m.dumanwu.com/sort/7",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<ul class=\"rank-list\"><li><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"simple-info\"><a href=\"/DemoAbc/\"><h2>晨光</h2><p>林甲</p></a></div></li></ul><button class=\"getmore\"></button>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://m.dumanwu.com/data/sort",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "s=7&p=2",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"200\",\"data\":[{\"id\":\"DemoAbc\",\"name\":\"晨光\",\"author\":\"林甲\",\"imgurl\":\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/rank/4",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"t-right\"><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div><div class=\"likedata\"><a href=\"/DemoAbc/\"><img data-src=\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"></a><div class=\"likeinfo\"><a href=\"/DemoAbc/\"><p class=\"le-t\">晨光</p></a><p>作者：林甲</p></div></div></div>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://m.dumanwu.com/s",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "k=%E6%99%A8%E5%85%89",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"200\",\"data\":[{\"id\":\"DemoAbc\",\"name\":\"晨光\",\"imgurl\":\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"}]}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://m.dumanwu.com/s",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "k=z",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"201\",\"data\":\"\"}"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.dumanwu.com/s",
+          "headers": {
+            "accept": "text/html",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "k=z",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"item-data\"></div>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://m.dumanwu.com/data/rank",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "s=1&p=5",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"200\",\"data\":[{\"id\":\"DemoAbc\",\"name\":\"晨光\",\"author\":\"林甲\",\"imgurl\":\"https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"chapterlistload\"><ul><a href=\"/DemoAbc/Hgfedcba.html\"><li>第二话</li></a></ul></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "filters": {
+              "rank": "3",
+              "category": "7"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": "sort7:2"
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "filters": {
+              "rank": "3",
+              "category": "7"
+            },
+            "cursor": "sort7:2"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "filters": {
+              "rank": "4"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "query": "晨光"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "query": "z"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "z"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "   "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "cursor": "rank1:5"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "DemoAbc",
+                "title": "晨光",
+                "author": "林甲",
+                "cover": "https://p6.ecombdimg.com/tos-cn-i-scl3phc04j/demo.jpeg"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "popular",
+          "input": {
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            },
+            "cursor": "rank1:6"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "preferences": {
+              "siteHost": "m.dumanwu.com"
+            }
+          },
+          "expect": [
+            {
+              "key": "Hgfedcba",
+              "title": "第二话"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "dumanwu",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"chapterlistload\"><ul><a href=\"/DiffAbc/Hgfedcba.html\"><li>第二话</li></a></ul><div class=\"chaplist-more\"></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"chapterlistload\"><ul><a href=\"/DemoAbc/Hgfedcba.html\"><li>第二话</li></a></ul><div class=\"chaplist-more\"></div></div>"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://www.dumanwu.com/morechapter",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            "x-requested-with": "XMLHttpRequest"
+          },
+          "body": "id=DemoAbc",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":\"-1\"}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/Abcdefg.html",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"readerContainer\" data-id=\"0\"></div><script>}('A 10=\"11/12=\"',62,65,'||||||||||||||||||||||||||||||||||||var||||||||||||||||||||||||||__c0rst96|JBQhBx16Z08QFwQeNQF0Qj81Gwcdal1IKjpSASBlAFY|NSUYIwABTRBfAxgbZQxLEjoxBDVfe04RPlJYGwF4TCpfXxwYYQVPPCkuEjUADE0pPl4ZGnVjVjoEHAEYemcIECUmXjVLDFIpKl8dI2pdUBE1KRsjYQBOEAAIHhsBZ1cpNSIdGFx3VCkUIQw'.split('|'),0,{}))</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/Abcdefg.html",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"readerContainer\" data-id=\"10\"></div><script>}('A 10=\"11/12/13/14\"',62,67,'||||||||||||||||||||||||||||||||||||var||||||||||||||||||||||||||__c0rst96|JBQhBx16Z08QFwQeNQF0Qj81Gwcdal1IKjpSASBlAFY|NSUYIwABTRBfAxgbZQxLEjoxBDVfe04RPlJYGwF4TCpfXxwYYQVPPCkuEjUADE0pPl4ZGnVjVjoEHAEYemcIECUmXjVLDE88PlpeGHpjDBI6LR4gX3NNKRRaEhhlUU0|AyUHGGUEThEqBwUjYQBSEV9bHh11DEI|OiUdNWVeTD4pDBA0SwwIF19THRhcd1QpFCEM'.split('|'),0,{}))</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/DemoAbc/Abcdefg.html",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div class=\"readerContainer\" data-id=\"1\"></div><script>broken</script>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.dumanwu.com/rank/1",
+          "headers": {
+            "accept": "text/html"
+          },
+          "response": {
+            "status": 200,
+            "body": "<div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "DemoAbc"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "DemoAbc"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "chapterKey": "Abcdefg"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "chapterKey": "Abcdefg"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "chapterKey": "Abcdefg"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "popular",
+          "failure": "corrupt"
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "NotValid"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "DemoAbc",
+            "chapterKey": "abc"
+          },
+          "failure": "corrupt"
+        }
+      ]
+    }
+  ]
+}

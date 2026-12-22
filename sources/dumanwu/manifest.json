@@ -1,0 +1,240 @@
+{
+  "id": "community.zh.dumanwu",
+  "name": "读漫屋",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.dumanwu.com",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dumanwu.com",
+      "pathPrefix": "/rank",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dumanwu.com",
+      "pathPrefix": "/sort",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dumanwu.com",
+      "pathPrefix": "/s",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dumanwu.com",
+      "pathPrefix": "/s",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dumanwu.com",
+      "pathPrefix": "/morechapter",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dumanwu.com",
+      "pathPrefix": "/data/rank",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dumanwu.com",
+      "pathPrefix": "/data/sort",
+      "methods": [
+        "POST"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://p6.ecombdimg.com",
+      "pathPrefix": "/tos-cn-i-scl3phc04j",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://p3-zhuxiaobang-sign.shimolife.com",
+      "pathPrefix": "/tos-cn-i-0813",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://p6-zhuxiaobang-sign.shimolife.com",
+      "pathPrefix": "/tos-cn-i-0813",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://p9-zhuxiaobang-sign.shimolife.com",
+      "pathPrefix": "/tos-cn-i-0813",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "dumanwu",
+      "name": "读漫屋",
+      "language": "zh",
+      "rating": "teen",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "siteHost",
+          "label": "主站线路",
+          "type": "choice",
+          "defaultValue": "www.dumanwu.com",
+          "options": [
+            "www.dumanwu.com",
+            "m.dumanwu.com"
+          ],
+          "optionLabels": {
+            "www.dumanwu.com": "桌面站（默认）",
+            "m.dumanwu.com": "移动站"
+          },
+          "hint": "切换榜单、分类与搜索。移动站部分章节缺页，详情、章节和阅读固定使用桌面站。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "rank",
+          "label": "榜单",
+          "type": "select",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "optionLabels": {
+            "1": "精品榜",
+            "2": "人气榜",
+            "3": "推荐榜",
+            "4": "黑马榜",
+            "5": "最近更新",
+            "6": "新漫画"
+          },
+          "hint": "仅用于热门列表，选择分类后按分类浏览。"
+        },
+        {
+          "id": "category",
+          "label": "分类",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "optionLabels": {
+            "0": "不限分类",
+            "1": "冒险",
+            "2": "热血",
+            "3": "都市",
+            "4": "玄幻",
+            "5": "悬疑",
+            "6": "耽美",
+            "7": "恋爱",
+            "8": "生活",
+            "9": "搞笑",
+            "10": "穿越",
+            "11": "修真",
+            "12": "后宫",
+            "13": "女主",
+            "14": "古风",
+            "15": "连载中",
+            "16": "已完结"
+          },
+          "hint": "仅用于热门列表，选择不限分类可恢复榜单。"
+        }
+      ],
+      "routes": [
+        {
+          "prefId": "siteHost",
+          "label": "主站线路",
+          "kind": "site",
+          "options": [
+            {
+              "value": "www.dumanwu.com",
+              "probeUri": "https://www.dumanwu.com/rank/1",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              }
+            },
+            {
+              "value": "m.dumanwu.com",
+              "probeUri": "https://m.dumanwu.com/rank/1",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

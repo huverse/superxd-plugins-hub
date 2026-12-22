@@ -1,0 +1,142 @@
+{
+  "id": "community.zh.mangadex",
+  "name": "MangaDex",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://api.mangadex.org",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://mangadex.org",
+      "pathPrefix": "/title/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://uploads.mangadex.org",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image"
+    },
+    {
+      "origin": "https://mangadex.network",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image",
+      "includeSubdomains": true
+    }
+  ],
+  "pacing": {
+    "requests": 5,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "mangadex",
+      "name": "MangaDex",
+      "language": "zh",
+      "rating": "teen",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink"
+      ],
+      "preferences": [
+        {
+          "id": "langMode",
+          "label": "章节语言",
+          "type": "choice",
+          "defaultValue": "both",
+          "options": ["both", "zh", "zh-hk"],
+          "optionLabels": {
+            "both": "简繁中文（优先简体）",
+            "zh": "仅简体中文",
+            "zh-hk": "仅繁体中文"
+          },
+          "hint": "同时影响书目和章节列表，简繁并列时优先显示简体。"
+        },
+        {
+          "id": "dataSaver",
+          "label": "阅读画质",
+          "type": "choice",
+          "defaultValue": "false",
+          "options": ["false", "true"],
+          "optionLabels": {
+            "false": "原图（高画质）",
+            "true": "省流模式（Data Saver）"
+          },
+          "hint": "省流模式使用压缩后的正文图片，不影响封面。"
+        },
+        {
+          "id": "contentRating",
+          "label": "内容分级",
+          "type": "choice",
+          "defaultValue": "safe_suggestive",
+          "options": ["safe_suggestive", "safe"],
+          "optionLabels": {
+            "safe_suggestive": "全年龄与轻度",
+            "safe": "仅全年龄"
+          },
+          "hint": "按 MangaDex 的内容分级筛选作品和章节。"
+        }
+      ],
+      "filters": [
+        {
+          "id": "status",
+          "label": "连载状态",
+          "type": "select",
+          "options": ["all", "ongoing", "completed", "hiatus", "cancelled"],
+          "optionLabels": {
+            "all": "全部状态",
+            "ongoing": "连载中",
+            "completed": "已完结",
+            "hiatus": "休刊中",
+            "cancelled": "已腰斩"
+          },
+          "hint": "按原作的连载状态筛选。"
+        },
+        {
+          "id": "demographic",
+          "label": "读者群",
+          "type": "select",
+          "options": ["all", "shounen", "shoujo", "seinen", "josei", "none"],
+          "optionLabels": {
+            "all": "全部读者群",
+            "shounen": "少年漫画",
+            "shoujo": "少女漫画",
+            "seinen": "青年漫画",
+            "josei": "女性漫画",
+            "none": "未分类"
+          },
+          "hint": "按原作出版时面向的读者群筛选。"
+        },
+        {
+          "id": "order",
+          "label": "排序",
+          "type": "sort",
+          "options": ["default", "followedCount", "latestUploadedChapter", "rating", "createdAt", "title"],
+          "optionLabels": {
+            "default": "默认排序",
+            "followedCount": "收藏最多",
+            "latestUploadedChapter": "最新更新",
+            "rating": "评分最高",
+            "createdAt": "最新收录",
+            "title": "书名升序"
+          },
+          "hint": "默认按热门、最近上传章节或搜索相关度排序。"
+        }
+      ]
+    }
+  ]
+}

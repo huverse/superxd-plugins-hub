@@ -1,0 +1,62 @@
+{
+  "id": "community.zh.dongman",
+  "name": "咚漫漫画",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.dongmanmanhua.cn",
+      "pathPrefix": "/top",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dongmanmanhua.cn",
+      "pathPrefix": "/dailySchedule",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://www.dongmanmanhua.cn",
+      "pathPrefix": "/search",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://m.dongmanmanhua.cn",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cdn.dongmanmanhua.cn",
+      "pathPrefix": "/",
+      "methods": ["GET"],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "dongman",
+      "name": "咚漫漫画",
+      "language": "zh",
+      "rating": "teen",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink",
+        "resolveImage"
+      ]
+    }
+  ]
+}

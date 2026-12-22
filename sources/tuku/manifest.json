@@ -1,0 +1,170 @@
+{
+  "id": "community.zh.tuku",
+  "name": "图库漫画",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppBuild": 0,
+  "license": "MIT",
+  "network": [
+    {
+      "origin": "https://www.tuku.cc",
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://tuku.cc",
+      "includeSubdomains": true,
+      "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    }
+  ],
+  "pacing": {
+    "requests": 10,
+    "windowMs": 1000
+  },
+  "sources": [
+    {
+      "stableId": "tuku",
+      "name": "图库漫画",
+      "language": "zh",
+      "rating": "adults",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "filters",
+        "details",
+        "chapters",
+        "pages",
+        "resolveLink",
+        "resolveImage"
+      ],
+      "filters": [
+        {
+          "id": "browse",
+          "label": "榜单与分类",
+          "type": "select",
+          "optionLabels": {
+            "rank": "人气榜",
+            "rank1": "完结榜",
+            "rank2": "少年榜",
+            "rank3": "少女榜",
+            "rank4": "热血榜",
+            "rank5": "恋爱榜",
+            "rank6": "日韩榜",
+            "comics": "全部漫画"
+          },
+          "hint": "在热门中浏览榜单或全部漫画。设置分类条件后自动切换到分类列表，关键词搜索独立生效。",
+          "options": [
+            "rank",
+            "rank1",
+            "rank2",
+            "rank3",
+            "rank4",
+            "rank5",
+            "rank6",
+            "comics"
+          ]
+        },
+        {
+          "id": "region",
+          "label": "地区",
+          "type": "select",
+          "optionLabels": {
+            "all": "全部地区",
+            "region1": "港台",
+            "region2": "日本",
+            "region3": "韩国",
+            "region4": "大陆",
+            "region5": "欧美"
+          },
+          "hint": "按地区浏览分类，可与题材、进度和排序组合。",
+          "options": [
+            "all",
+            "region1",
+            "region2",
+            "region3",
+            "region4",
+            "region5"
+          ]
+        },
+        {
+          "id": "genre",
+          "label": "题材",
+          "type": "select",
+          "optionLabels": {
+            "all": "全部题材",
+            "tag1": "热血",
+            "tag2": "恋爱",
+            "tag4": "百合",
+            "tag5": "彩虹",
+            "tag6": "冒险",
+            "tag9": "后宫",
+            "tag10": "治愈",
+            "tag16": "悬疑",
+            "tag18": "搞笑",
+            "tag19": "奇幻",
+            "tag24": "历史",
+            "tag31": "古风",
+            "tag33": "都市"
+          },
+          "hint": "选择题材后按站点分类浏览。",
+          "options": [
+            "all",
+            "tag1",
+            "tag2",
+            "tag4",
+            "tag5",
+            "tag6",
+            "tag9",
+            "tag10",
+            "tag16",
+            "tag18",
+            "tag19",
+            "tag24",
+            "tag31",
+            "tag33"
+          ]
+        },
+        {
+          "id": "status",
+          "label": "连载进度",
+          "type": "select",
+          "optionLabels": {
+            "all": "全部进度",
+            "status1": "连载中",
+            "status2": "已完结"
+          },
+          "hint": "仅筛选分类列表中的连载进度。",
+          "options": [
+            "all",
+            "status1",
+            "status2"
+          ]
+        },
+        {
+          "id": "sort",
+          "label": "分类排序",
+          "type": "sort",
+          "optionLabels": {
+            "popular": "人气热门",
+            "order2": "最近更新",
+            "order18": "新品上架"
+          },
+          "hint": "选择更新或上架时间时自动进入分类列表。",
+          "options": [
+            "popular",
+            "order2",
+            "order18"
+          ]
+        }
+      ]
+    }
+  ]
+}
