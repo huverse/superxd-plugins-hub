@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""将已验签的漫画目录与注册表中的本地快照离线渲染为单文件插件中心。"""
+"""将漫画目录、可选的动漫签名目录与本地快照离线渲染为单文件插件中心。"""
 
 import argparse
 import base64
+from datetime import datetime, timedelta, timezone
 import hashlib
 import html
 import io
@@ -10,15 +11,22 @@ import json
 import os
 from pathlib import Path
 import re
+from stat import S_ISLNK
+import subprocess
+from tempfile import TemporaryDirectory
 from urllib.parse import quote, urljoin
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 if __package__:
     from .check_structure import ICON_LIMIT, ICON_NAMES, load_portal, parse_changelog, read_source_icon, validate_icon
-    from .portal_data import https, loads_json, read_json
+    from .check_structure import (valid_anime_id, valid_number, validate_anime_config,
+                                  validate_anime_manifest, validate_anime_metadata)
+    from .portal_data import check_sensitive, https, loads_json, read_json
 else:
     from check_structure import ICON_LIMIT, ICON_NAMES, load_portal, parse_changelog, read_source_icon, validate_icon
-    from portal_data import https, loads_json, read_json
+    from check_structure import (valid_anime_id, valid_number, validate_anime_config,
+                                 validate_anime_manifest, validate_anime_metadata)
+    from portal_data import check_sensitive, https, loads_json, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/portal"
@@ -47,6 +55,53 @@ def read_catalog(path):
     return loads_json(decode(envelope["signed"])), hashlib.sha256(key).hexdigest().upper()
 
 
+def read_anime_catalog(path):
+    # 离线核验单一签名和域。公钥来自第三方信封，身份仍需用户通过独立渠道确认。
+    if not path.is_file() or path.stat().st_size > 2 << 20:
+        raise ValueError("动漫目录须为不超过 2 MiB 的普通文件")
+    envelope = read_json(path)
+
+    def field(value):
+        data = decode(value)
+        if base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii") != value:
+            raise ValueError("动漫签名信封编码无效")
+        return data
+
+    try:
+        signer, = envelope["signers"]
+        signature, = envelope["signatures"]
+        if (set(envelope) != {"signed", "signatures", "signers"}
+                or set(signer) != {"keyId", "publicKey"} or set(signature) != {"keyId", "sig"}):
+            raise ValueError
+        key_id = signer["keyId"]
+        key = field(signer["publicKey"])
+        sig = field(signature["sig"])
+        payload = field(envelope["signed"])
+        if (not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,31}", key_id) or key_id != signature["keyId"]
+                or len(key) != 32 or len(sig) != 64 or not 0 < len(payload) <= 1 << 20):
+            raise ValueError
+    except (TypeError, ValueError, KeyError) as exc:
+        raise ValueError("动漫目录须有唯一有效的第三方签名与公钥") from exc
+
+    with TemporaryDirectory() as temp:
+        folder = Path(temp)
+        # DER SubjectPublicKeyInfo 的 Ed25519 固定前缀，后接原始 32 字节公钥。
+        (folder / "public.der").write_bytes(bytes.fromhex("302a300506032b6570032100") + key)
+        (folder / "signature").write_bytes(sig)
+        (folder / "message").write_bytes(b"SXD1-animeplugin\n" + payload)
+        try:
+            subprocess.run(
+                ["openssl", "pkeyutl", "-verify", "-rawin", "-pubin", "-keyform", "DER",
+                 "-inkey", "public.der", "-sigfile", "signature", "-in", "message"],
+                cwd=folder, check=True, timeout=10, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError("动漫目录验签失败，请核对签名、签名域和 OpenSSL 版本") from exc
+    catalog = loads_json(payload)
+    check_sensitive(catalog)
+    return catalog, key_id, hashlib.sha256(key).hexdigest().upper()
+
+
 def metadata(source):
     path = source / "changelog.md"
     if source.is_symlink() or path.is_symlink():
@@ -55,12 +110,16 @@ def metadata(source):
     return {"summary": info, "changelog": update}
 
 
-def packed_icon(pkg):
+def packed_icon(pkg, *, anime=False):
     names = pkg.namelist()
-    if (names[:3] != ["manifest.json", "index.js", "LICENSE"]
+    expected = ["manifest.json", "LICENSE", "index.js"] if anime else ["manifest.json", "index.js", "LICENSE"]
+    if (names[:3] != expected
             or (len(names) > 3 and (len(names) != 4 or names[3] not in ICON_NAMES))
             or pkg.getinfo("manifest.json").file_size > 65536):
         raise ValueError("扩展包结构不符")
+    if anime and any(S_ISLNK(item.external_attr >> 16) or item.compress_type != ZIP_STORED
+                     or item.flag_bits & 1 or not 0 < item.file_size <= 1 << 20 for item in pkg.infolist()):
+        raise ValueError("动漫包须以不压缩方式存放非空普通文件")
     if len(names) == 3:
         return None
     info = pkg.getinfo(names[3])
@@ -90,19 +149,19 @@ def check_packed_icon(source, path):
     return hashlib.sha256(data).hexdigest()
 
 
-def published_plugin(plugin, dist):
+def published_plugin(plugin, dist, *, anime=False):
     # 预览时源码可能领先于目录。权限以下载包为准，绝不执行包内代码。
     sha = plugin["sha256"]
     if not re.fullmatch("[0-9a-f]{64}", sha):
         raise ValueError("目录含无效 SHA-256")
-    path = dist / "plugins" / (sha + ".sxdmanga")
+    path = dist / "plugins" / (sha + (".sxdanime" if anime else ".sxdmanga"))
     data = package_bytes(path)
     if len(data) != plugin["size"]:
         raise ValueError(f"{path.name} 文件或大小不符")
     if hashlib.sha256(data).hexdigest() != sha:
         raise ValueError(f"{path.name} 摘要不符")
     with ZipFile(io.BytesIO(data)) as pkg:
-        icon = packed_icon(pkg)
+        icon = packed_icon(pkg, anime=anime)
         manifest = loads_json(pkg.read("manifest.json"))
     if any(manifest[k] != plugin[k] for k in ("id", "version")):
         raise ValueError(f"{path.name} 标识或版本与目录不一致")
@@ -162,11 +221,90 @@ def entries(catalog, dist, *, require_icons=False):
     return result
 
 
+def anime_entries(plugins, dist, catalog_url):
+    # 同一标识至多一个在架版本。吊销记录会跨目录保留，不能被同版或更旧条目覆盖。
+    current, withdrawn, seen = {}, {}, set()
+    if not isinstance(plugins, list) or len(plugins) > 200:
+        raise ValueError("动漫目录条目数量无效")
+    for plugin in plugins:
+        ident, version = plugin["id"], plugin["version"]
+        if (not valid_anime_id(ident) or not valid_number(version)
+                or (ident, version) in seen or type(plugin.get("withdrawn", False)) is not bool):
+            raise ValueError("动漫扩展标识、版本或下架状态无效")
+        seen.add((ident, version))
+        if plugin.get("withdrawn"):
+            withdrawn[ident] = max(withdrawn.get(ident, 0), version)
+        elif ident in current:
+            raise ValueError("动漫目录存在重复在架扩展")
+        else:
+            current[ident] = plugin
+
+    result = []
+    for ident, plugin in current.items():
+        if plugin["version"] <= withdrawn.get(ident, 0):
+            raise ValueError("动漫在架扩展版本不得低于撤回版本")
+        expected_url = urljoin(catalog_url, "plugins/" + plugin["sha256"] + ".sxdanime")
+        if https(plugin["url"]) != expected_url or type(plugin["size"]) is not int:
+            raise ValueError("动漫包大小或下载地址与仓库不符")
+        manifest, icon = published_plugin(plugin, dist, anime=True)
+        validate_anime_manifest(manifest)
+        fields = ("name", "minAppBuild", "lang", "maxContentRating")
+        if type(plugin["minAppBuild"]) is not int or any(plugin[key] != manifest[key] for key in fields):
+            raise ValueError("动漫清单与目录声明不符")
+        validate_anime_metadata({key: plugin[key] for key in ("summary", "changelog", "semver") if key in plugin})
+        result.append({
+            **{field: plugin[field] for field in ("id", "version", "size", "sha256", *fields)},
+            "downloadUrl": expected_url,
+            "iconData": portal_icon(plugin, dist, icon, None, False),
+            "network": manifest["network"],
+            "capabilities": manifest["capabilities"],
+            "semver": plugin.get("semver", ""),
+            "description": plugin.get("summary", ""),
+            "changelog": plugin.get("changelog", ""),
+        })
+    return result
+
+
+def anime_snapshot(module, snapshot, dist):
+    path = dist / "catalog.json"
+    if dist.is_symlink() or any((dist / item).is_symlink() for item in ("catalog.json", "plugins", "icons")):
+        raise ValueError("动漫发布目录与产物不能是符号链接")
+    if dist.exists() and not dist.is_dir():
+        raise ValueError("动漫发布目录路径被普通文件占用")
+    if not path.exists():
+        return snapshot
+    config = read_json(ROOT / "anime/catalog_config.json")
+    validate_anime_config(config, module)
+    catalog, key_id, fingerprint = read_anime_catalog(path)
+    try:
+        if (not isinstance(catalog, dict) or type(catalog.get("format")) is not int
+                or catalog["format"] != 1 or catalog["repoId"] != config["repoId"]):
+            raise ValueError("动漫目录格式或仓库标识不符")
+        # 预览时配置版本可能领先于线上目录，使用已签名载荷中的版本和时间。
+        fields = ("repoId", "version", "publishedAt", "expiresAt", "name", "website")
+        release = {key: catalog[key] for key in fields if key in catalog}
+        times = validate_anime_config({**release, "baseUrl": config["baseUrl"]}, module)
+        now = datetime.now(timezone.utc)
+        if times[0] > now + timedelta(minutes=5) or len(times) == 2 and times[1] <= now:
+            raise ValueError("动漫目录尚未生效或已过期")
+        url = module["catalogUrl"]
+        plugins = anime_entries(catalog["plugins"], dist, url)
+    except (KeyError, TypeError, AttributeError, BadZipFile) as exc:
+        raise ValueError("动漫签名目录或包结构无效") from exc
+    link = "superxd-plugins://add-repo?module=anime&url=" + quote(url, safe="") + "&fingerprint=" + fingerprint
+    if len(link) > 4096:
+        raise ValueError("动漫添加链接超过 4096 字符")
+    return {
+        **snapshot, "catalogVersion": catalog["version"], "publishedAt": catalog["publishedAt"],
+        "keyId": key_id, "fingerprint": fingerprint, "addLink": link, "plugins": plugins,
+    }
+
+
 def build_portal(base_url=None, *, require_icons=False):
     config = read_json(ROOT / "catalog_config.json")
     registry, snapshots = load_portal(ROOT)
     dist = ROOT / "dist"
-    if any((dist / name).is_symlink() for name in ("catalog.json", "index.html", "plugins", "icons")):
+    if dist.is_symlink() or any((dist / name).is_symlink() for name in ("catalog.json", "index.html", "plugins", "icons")):
         raise ValueError("发布产物不能是符号链接")
     catalog, fingerprint = read_catalog(dist / "catalog.json")
     url = https((base_url or config["baseUrl"]).rstrip("/") + "/catalog.json")
@@ -175,6 +313,8 @@ def build_portal(base_url=None, *, require_icons=False):
         raise ValueError("添加链接超过 4096 字符")
     # 目录与更新说明均为外部文本。HTML 属性转义，内联数据禁止闭合 script。
     edu = next(module for module in registry["modules"] if module["id"] == "edu")
+    anime = next(module for module in registry["modules"] if module["id"] == "anime")
+    snapshots["anime"] = anime_snapshot(anime, snapshots["anime"], dist / "anime")
     values = {
         "title": html.escape(registry["siteName"]),
         "tagline": html.escape(registry["tagline"]),
@@ -190,7 +330,7 @@ def build_portal(base_url=None, *, require_icons=False):
         "version": str(int(catalog["version"])),
         "packages": inline_json(entries(catalog, dist, require_icons=require_icons)),
     }
-    for file in ("site.css", "site.js", "hero.svg", "icons.svg", "hero-edu.svg",
+    for file in ("site.css", "site.js", "hero.svg", "icons.svg", "hero-edu.svg", "hero-anime.svg",
                  "hero-ecosystem.svg", "edu-guide.html"):
         path = TEMPLATES / file
         if path.is_symlink():

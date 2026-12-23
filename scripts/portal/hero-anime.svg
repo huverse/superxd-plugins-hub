@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 350" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <linearGradient id="anime-art-burst" x2="1" y2=".2">
+      <stop stop-color="#52e4fa"/><stop offset=".42" stop-color="#527aff"/><stop offset="1" stop-color="#a058ff"/>
+    </linearGradient>
+    <linearGradient id="anime-art-sky" x2=".18" y2="1">
+      <stop stop-color="#35269a"/><stop offset=".5" stop-color="#6654ff"/><stop offset="1" stop-color="#3bcfff"/>
+    </linearGradient>
+    <linearGradient id="anime-art-lilac" x2=".6" y2="1">
+      <stop stop-color="#f4c9ff"/><stop offset=".43" stop-color="#aa77ff"/><stop offset="1" stop-color="#5344cf"/>
+    </linearGradient>
+    <linearGradient id="anime-art-gold" x2=".35" y2="1">
+      <stop stop-color="#fff9a3"/><stop offset=".53" stop-color="#ffdc4e"/><stop offset="1" stop-color="#ff9c31"/>
+    </linearGradient>
+    <linearGradient id="anime-art-ice" x2=".7" y2="1">
+      <stop stop-color="white"/><stop offset=".55" stop-color="#f5f7ff"/><stop offset="1" stop-color="#b6dbff"/>
+    </linearGradient>
+    <pattern id="anime-art-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="white"/><circle cx="6" cy="6" r="1.5" fill="white"/>
+    </pattern>
+    <path id="anime-art-panel" d="M60 79 497 99 452 276 12 251Z"/>
+    <path id="anime-art-spark" d="M0-21Q3-3 17 0 3 3 0 21-3 3-17 0-3-3 0-21Z"/>
+    <path id="anime-art-stripes" d="M0 0H32L5 34H-27ZM64 0H96L69 34H37ZM128 0H160L133 34H101ZM192 0H224L197 34H165ZM256 0H288L261 34H229Z"/>
+    <path id="anime-art-clapper" d="M80 108V86Q80 74 92 74H403Q415 74 415 86V108Z"/>
+    <path id="anime-art-cat" d="M-63-12Q-78-97-60-88L-27-63Q0-71 27-63L60-88Q78-97 63-12C83 55 41 71 0 71S-83 55-63-12Z"/>
+    <g id="anime-art-ear" stroke="#261c59" stroke-width="3.5">
+      <rect x="-83" y="-22" width="29" height="67" rx="14" fill="url(#anime-art-lilac)"/>
+      <rect x="-72" y="-25" width="21" height="72" rx="10" fill="url(#anime-art-ice)"/>
+      <path d="M-76-8V11" stroke="#f7c5ff"/>
+    </g>
+  </defs>
+  <g transform="rotate(4 255 175)">
+    <use href="#anime-art-panel" fill="url(#anime-art-burst)" stroke="white" stroke-width="7"/>
+    <use href="#anime-art-panel" fill="url(#anime-art-dots)" opacity=".3"/>
+    <path d="M43 145 125 183 40 160ZM34 174 145 193 31 185ZM22 219 139 199 16 240ZM490 119 377 169 487 132ZM480 155 390 178 476 168ZM472 188H379L468 202Z" fill="white"/>
+  </g>
+  <g transform="rotate(-5 248 181)" stroke="#211c55" stroke-width="3.5">
+    <rect x="80" y="108" width="335" height="189" rx="21" fill="#4863d7" stroke="white" stroke-width="14"/>
+    <rect x="80" y="108" width="335" height="189" rx="21"/>
+    <rect x="80" y="106" width="335" height="181" rx="21" fill="url(#anime-art-ice)"/>
+    <path d="M80 140V106H404Q415 106 415 117V140Z" fill="#362785"/>
+    <use href="#anime-art-stripes" transform="translate(117 140) scale(1 -1)" fill="url(#anime-art-ice)" stroke="none"/>
+    <rect x="80" y="106" width="335" height="34" rx="3"/>
+    <g transform="rotate(-7 95 108)">
+      <use href="#anime-art-clapper" fill="#352882" stroke="white" stroke-width="13"/>
+      <use href="#anime-art-stripes" x="117" y="74" fill="url(#anime-art-ice)" stroke="none"/>
+      <use href="#anime-art-clapper"/>
+      <path d="M91 80H401" stroke="white" opacity=".36"/>
+    </g>
+    <path d="M80 140V91Q80 79 92 79H96Q103 79 109 88L137 129Q144 140 132 140Z" fill="url(#anime-art-lilac)"/>
+    <circle cx="96" cy="95" r="6" fill="white"/><circle cx="99" cy="123" r="6" fill="white"/>
+    <rect x="93" y="152" width="309" height="122" rx="13" fill="url(#anime-art-sky)"/>
+    <g stroke="none">
+      <path d="M97 205 304 154H360L95 242V225L256 174 97 218Z" fill="white" opacity=".11"/>
+      <path d="M100 251Q104 239 129 236 137 222 157 230 163 222 179 222 208 222 215 250Z" fill="#b1c6ff"/>
+      <path d="M96 256Q111 240 135 246 147 232 174 239 199 226 217 247L316 251Q322 209 346 219L369 272H106Q95 272 96 256Z" fill="#d7f3ff"/>
+      <g fill="white">
+        <circle cx="127" cy="192" r="2.5"/><circle cx="191" cy="170" r="2"/><circle cx="305" cy="190" r="2.6"/>
+        <use href="#anime-art-spark" transform="translate(155 208) scale(.51)"/>
+        <use href="#anime-art-spark" transform="translate(280 230) scale(.6)"/>
+      </g>
+    </g>
+    <circle cx="232" cy="211" r="44" fill="#5339c4" opacity=".6"/>
+    <circle cx="232" cy="206" r="45" fill="url(#anime-art-gold)" stroke="white" stroke-width="5"/>
+    <circle cx="232" cy="206" r="46"/>
+    <path d="M195 195Q201 176 221 169M229 168H232" stroke="white" stroke-width="4"/>
+    <path d="M219 184Q219 178 225 181L258 202Q264 206 258 210L225 231Q219 234 219 228Z" fill="white"/>
+  </g>
+  <g transform="translate(383 244) rotate(10)" stroke="#261c59" stroke-width="3.5">
+    <use href="#anime-art-cat" fill="white" stroke="white" stroke-width="14"/>
+    <path d="M-73 16V-26A73 73 0 0 1 73-26V16" stroke="white" stroke-width="28"/>
+    <path d="M-73 16V-26A73 73 0 0 1 73-26V16" stroke-width="18"/>
+    <path d="M-73 16V-26A73 73 0 0 1 73-26V16" stroke="url(#anime-art-lilac)" stroke-width="11"/>
+    <use href="#anime-art-cat" fill="url(#anime-art-ice)"/>
+    <path fill="#ffb4a8" stroke="none" d="M-58-72-39-56-57-39ZM58-72 39-56 57-39Z"/>
+    <path d="M-23-62Q-18-35-11-56L-9-65M-4-65Q1-22 11-65M17-64Q20-32 30-61" fill="#ac90fc" stroke="none"/>
+    <use href="#anime-art-ear"/><use href="#anime-art-ear" transform="scale(-1 1)"/>
+    <ellipse cx="-31" cy="21" rx="12" ry="6" fill="#ff9eaf" stroke="none"/><ellipse cx="31" cy="21" rx="12" ry="6" fill="#ff9eaf" stroke="none"/>
+    <ellipse cx="-25" cy="-4" rx="12" ry="16" fill="url(#anime-art-sky)"/>
+    <circle cx="-29" cy="-10" r="5" fill="white" stroke="none"/>
+    <circle cx="-21" cy="3" r="3" fill="#a6ffff" stroke="none"/>
+    <path d="M37-9Q20-14 15 5 23 1 36 5" stroke-width="5"/>
+    <path d="M-12 24Q0 31 12 24C9 49-9 49-12 24Z" fill="#ff7a99"/>
+    <path d="M-19 20Q-5 33 0 16 5 33 19 20" fill="#f9f8ff"/>
+    <path d="M-5 13Q0 11 5 13L0 17Z" fill="#261c59"/>
+    <path d="M-45 13-37 15M-44 28-36 26M45 13 37 15M44 28 36 26" stroke-width="2"/>
+  </g>
+  <g transform="translate(64 55) rotate(-28) scale(.86)" stroke="#342277" stroke-width="3">
+    <circle r="38" fill="url(#anime-art-gold)" stroke="white" stroke-width="10"/>
+    <circle r="38"/>
+    <path d="M-26-16Q-20-28-5-30" stroke="#fffad9" stroke-width="5"/>
+    <path d="M-36-10C-96-6-68 19 0 19S96-6 36-10C74 0 31 5 0 5S-74 0-36-10Z" fill="url(#anime-art-lilac)"/>
+  </g>
+  <g stroke="#342277" stroke-width="3">
+    <use href="#anime-art-spark" transform="translate(460 69) rotate(12) scale(1.26)" fill="#ffdf4f"/>
+    <use href="#anime-art-spark" transform="translate(53 283) rotate(-9) scale(1.08)" fill="#ffdf4f"/>
+    <use href="#anime-art-spark" transform="translate(185 42) rotate(-7) scale(.72)" fill="#6ef9e3"/>
+    <use href="#anime-art-spark" transform="translate(274 322) rotate(10) scale(.91)" fill="#a692ff"/>
+    <use href="#anime-art-spark" transform="translate(479 185) rotate(-6) scale(.62)" fill="#58f3ff"/>
+  </g>
+</svg>

@@ -91,9 +91,9 @@
   uniqueValues('languages').forEach(value => language?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(languageName[value] || value)}</option>`));
   uniqueValues('ratings').forEach(value => rating?.insertAdjacentHTML('beforeend', `<option value="${esc(value)}">${esc(ratingName[value] || value)}</option>`));
 
-  const packageLogo = item => item.iconData
+  const packageLogo = (item, fallback = 'book') => item.iconData
     ? `<img class="logo" width="43" height="43" src="${esc(item.iconData)}" alt="">`
-    : '<svg class="logo icon" aria-hidden="true"><use href="#book"></use></svg>';
+    : `<svg class="logo icon" aria-hidden="true"><use href="#${esc(fallback)}"></use></svg>`;
   const row = item => {
     const lang = (item.languages || []).map(value => `<span class="badge">${esc(languageName[value] || value)}</span>`).join('');
     const rates = (item.ratings || []).map(value => `<span class="badge rating">${esc(ratingName[value] || value)}</span>`).join('');
@@ -126,10 +126,10 @@
   const detailsDialog = $('#details');
   const detailTitle = $('#detail-title');
   const detailBody = $('#detail-body');
-  const networkMarkup = network => (Array.isArray(network) && network.length ? network : []).map(rule => {
+  const networkMarkup = (network, defaultPurpose = 'metadata') => (Array.isArray(network) && network.length ? network : []).map(rule => {
     const headers = Array.isArray(rule.allowedHeaders) && rule.allowedHeaders.length ? '允许请求头 ' + rule.allowedHeaders.join(', ') : '无额外请求头';
     const methods = Array.isArray(rule.methods) ? rule.methods.join(', ') : '';
-    return `<div class="network-entry"><code>${esc(rule.origin || '')}${esc(rule.pathPrefix || '/')}</code><small>${esc(rule.purpose || 'metadata')} · ${esc(methods)} · ${esc(headers)}${rule.includeSubdomains ? ' · 含子域名' : ''}</small></div>`;
+    return `<div class="network-entry"><code>${esc(rule.origin || '')}${esc(rule.pathPrefix || '/')}</code><small>${esc(rule.purpose || defaultPurpose)} · ${esc(methods)} · ${esc(headers)}${rule.includeSubdomains ? ' · 含子域名' : ''}</small></div>`;
   }).join('') || '<p>目录未提供网络权限明细。</p>';
   const hashField = item => `<button class="copy-field" type="button" data-copy="${esc(item.sha256)}">${esc(item.sha256)}${icon('copy')}</button>`;
   const openDetails = (item, content) => {
@@ -323,6 +323,62 @@
   const defaultModule = modules.find(module => module.default);
   const activeModules = modules.filter(module => module.status === 'active');
   const overview = modules.find(module => module.status === 'overview');
+  const animeModule = modules.find(module => module.id === 'anime');
+  const anime = snapshots.anime;
+  $('#anime-description').textContent = anime.description;
+  $('#anime-example').textContent = anime.example.name;
+  $('#anime-example-description').textContent = anime.example.description;
+  $('#anime-source').href = anime.example.sourceUrl;
+  $('#anime-docs').href = animeModule.docsUrl;
+  // 仅签发态提供仓库操作。示例始终展示源码，不计入可安装包数量。
+  if (anime.catalogVersion) {
+    $('#anime-trust').hidden = false;
+    $('#anime-fingerprint').textContent = anime.fingerprint.match(/.{8}/g).join(' ');
+    $('#anime-copy-fingerprint').dataset.copy = anime.fingerprint;
+    $('#anime-repository').hidden = false;
+    $('#anime-copy-catalog').dataset.copy = animeModule.catalogUrl;
+    $('#anime-copy-link').dataset.copy = anime.addLink;
+    $('#anime-catalog-link').hidden = false;
+    $('#anime-catalog-link').href = animeModule.catalogUrl;
+    $('#anime-version').textContent = `动漫目录 v${anime.catalogVersion} · ${anime.publishedAt.slice(0, 10)} UTC · Key ID ${anime.keyId}`;
+  } else {
+    $('#anime-version').textContent = '动漫扩展 · 离线快照';
+  }
+  const animeQuery = $('#anime-query');
+  const animePackages = $('#anime-packages');
+  const animeDetails = item => `<div class="detail-meta">${packageLogo(item, 'play')}
+      <span class="badge">${esc(languageName[item.lang.toLowerCase()] ?? item.lang)}</span>
+      <span class="badge rating">${esc(ratingName[item.maxContentRating])}</span>
+      <span class="badge">最低构建号 ${esc(item.minAppBuild)}</span></div>
+    <p>${esc(item.description)}</p>
+    <h3>更新记录${item.semver ? ' · ' + esc(item.semver) : ''}</h3><p>${esc(item.changelog || '此扩展未提供更新说明。')}</p>
+    <h3>扩展能力</h3><p>${esc(item.capabilities.join(' · '))}</p>
+    <h3>网络权限</h3><div class="network">${networkMarkup(item.network, 'HTTPS')}</div>
+    <h3>完整 SHA-256</h3>${hashField(item)}
+    <div class="detail-download">${downloadLink(item, '下载 .sxdanime')}</div>`;
+  const drawAnime = () => {
+    const needle = animeQuery.value.trim().toLowerCase();
+    const items = anime.plugins.filter(item => [item.name, item.id, item.sha256].join(' ').toLowerCase().includes(needle));
+    animePackages.innerHTML = items.map(item => `<article class="generic-row" data-id="${esc(item.id)}">
+      <div class="identity">${packageLogo(item, 'play')}<div><strong>${esc(item.name)}</strong><span class="sub">${esc(item.id)}</span><p>${esc(item.description)}</p></div></div>
+      ${packageInfo(item)}
+      <div class="operation"><button class="btn" data-detail="${esc(item.id)}">${icon('book')}详情与权限</button>${downloadLink(item, '下载包')}</div>
+    </article>`).join('');
+    $('#anime-count').textContent = anime.catalogVersion ? `${items.length} 个` : '';
+    $('#anime-empty').hidden = items.length > 0;
+    $('#anime-empty').textContent = !anime.catalogVersion ? '动漫目录尚未签发，可先查看安装指南和离线示例。'
+      : anime.plugins.length ? '没有匹配的动漫扩展。' : '目前没有在架的动漫扩展。';
+  };
+  $('#anime-catalogue .controls').hidden = anime.plugins.length === 0;
+  animeQuery.addEventListener('input', drawAnime);
+  animePackages.addEventListener('click', event => {
+    const button = event.target.closest('[data-detail]');
+    if (!button) return;
+    const item = anime.plugins.find(plugin => plugin.id === button.dataset.detail);
+    openDetails(item, animeDetails(item));
+  });
+  drawAnime();
+
   const trust = module => module.trustModel === 'official' ? '官方签名 · 内置公钥' : '第三方签名 · 独立核对指纹';
   const pluginsFor = module => module.id === 'manga' ? packages : snapshots[module.id].plugins;
   const total = module => {
@@ -358,7 +414,7 @@
     input.addEventListener('input', drawDirectory);
     drawDirectory();
   };
-  const moduleIcon = module => module.id === 'manga' ? 'book' : module.id === 'edu' ? 'campus' : 'grid';
+  const moduleIcon = module => ({manga: 'book', anime: 'play', edu: 'campus'})[module.id] ?? 'grid';
   const moduleCard = module => `<a href="#${esc(module.id)}" class="glass module-card" data-accent="${esc(module.accent)}">
     <h3><span>${icon(moduleIcon(module))}</span>${esc(module.name)}${icon('arrow')}</h3>
     <div><code>${esc(module.packageExt)}</code><strong>${pluginsFor(module).length} 个插件${module.id === 'edu' ? ` · ${schoolsCount(adapters)} 所高校` : ''}</strong></div>
@@ -394,6 +450,7 @@
   const chapters = {catalogue:'目录', developer:'开发指南', ai:'AI 协作'};
   const sectionsFor = module => {
     if (module.status === 'overview') return {overview:'模块总览', security:'安全对比', join:'接入新模块'};
+    if (module.id === 'anime') return {catalogue:'目录', install:'安装指南', developer:'离线示例'};
     return module.id === 'manga' || module.id === 'edu' ? chapters : {catalogue:'目录'};
   };
   let current = defaultModule;
@@ -424,7 +481,8 @@
     $('#shortcuts').innerHTML = Object.entries(sections).map(([key, title]) =>
       `<a href="#${esc(current.id)}/${key}">${title}</a>`).join('');
     const view = viewFor(current);
-    const target = section && (current.id === 'edu' ? $('#edu-' + section, view) : $('#' + section, view) ?? $('.generic', view));
+    const prefix = current.id === 'edu' || current.id === 'anime' ? current.id + '-' : '';
+    const target = section && ($('#' + prefix + section, view) ?? $('.generic', view));
     if (target) target.scrollIntoView({behavior: initial ? 'instant' : 'auto'});
     else window.scrollTo({top:0, behavior:'instant'});
   };

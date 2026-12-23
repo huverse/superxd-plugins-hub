@@ -139,7 +139,11 @@ def _unique_items(records, label):
 def validate_registry(registry):
     check_sensitive(registry)
     _require_text(registry, "siteName", "tagline")
-    required = {"manga": (".sxdmanga", "third-party"), "edu": (".sxdedu", "official")}
+    required = {
+        "manga": (".sxdmanga", "third-party"),
+        "anime": (".sxdanime", "third-party"),
+        "edu": (".sxdedu", "official"),
+    }
     ids, extensions, files = set(), set(), set()
     for module in _unique_items(registry.get("modules"), "modules"):
         ident = module["id"]
@@ -170,7 +174,7 @@ def validate_registry(registry):
             raise ValueError("包扩展名无效或重复")
         extensions.add(ext)
         if ident in required and required[ident] != (ext, module["trustModel"]):
-            raise ValueError("漫画或教务模块的包格式与信任模式不匹配")
+            raise ValueError("模块的包格式与信任模式不匹配")
         https(module["repoUrl"])
         https(module["docsUrl"])
         if ident == "manga":
@@ -182,17 +186,38 @@ def validate_registry(registry):
         file = module["snapshot"]
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*\.json", file) or file in files:
             raise ValueError("快照须为仓库根目录内独立的 JSON 文件")
-        if ident == "edu" and file != "edu_snapshot.json":
-            raise ValueError("教务模块须使用 edu_snapshot.json")
+        if ident in ("edu", "anime") and file != f"{ident}_snapshot.json":
+            raise ValueError(f"{ident} 模块须使用 {ident}_snapshot.json")
+        if ident == "anime":
+            _require_text(module, "installation", "network", "replay", "privacy")
+            if not urlsplit(module["catalogUrl"]).path.endswith("/anime/catalog.json"):
+                raise ValueError("动漫模块须使用独立的 anime/catalog.json")
+            if module["docsUrl"] != module["repoUrl"] + "/blob/main/skills/superxd-anime-source/SKILL.md":
+                raise ValueError("动漫开发指南须指向仓库内对应技能文件")
         files.add(file)
-    if not {"manga", "edu", "ecosystem"} <= ids:
-        raise ValueError("缺少漫画、教务或插件生态模块")
+    if not required.keys() <= ids or "ecosystem" not in ids:
+        raise ValueError("缺少漫画、动漫、教务或插件生态模块")
 
 
-def validate_generic(snapshot):
+def validate_generic(snapshot, *, module=None):
     check_sensitive(snapshot)
     if not isinstance(snapshot, dict):
         raise ValueError("模块快照须为对象")
+    # 离线示例不属于发布条目。下载信息与指纹只能来自签名目录。
+    ident = module["id"] if module is not None else snapshot.get("moduleId")
+    if ident == "anime":
+        if (set(snapshot) != {"moduleId", "description", "example", "plugins"}
+                or snapshot["moduleId"] != ident or snapshot["plugins"] != []):
+            raise ValueError("动漫离线快照不得声明发布信息")
+        _require_text(snapshot, "description")
+        example = snapshot["example"]
+        _require_text(example, "name", "description", "sourceUrl")
+        if set(example) != {"name", "description", "sourceUrl"}:
+            raise ValueError("动漫示例只能提供名称、说明和源码地址")
+        source = https(example["sourceUrl"])
+        if module and source != module["repoUrl"] + "/tree/main/anime/examples/synth-anime-demo":
+            raise ValueError("动漫示例地址须与仓库一致")
+        return
     for plugin in _unique_items(snapshot.get("plugins"), "plugins"):
         _require_text(plugin, "description", "version", "sha256")
         if not re.fullmatch(r"[0-9a-f]{64}", plugin["sha256"]):

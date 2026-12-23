@@ -1,6 +1,11 @@
-name: 检查漫画扩展
+name: 检查 SuperXD 插件中心
 
-on: pull_request
+on:
+  pull_request:
+    paths:
+      - 'anime/**'
+      - 'anime_snapshot.json'
+      - '**' # 保留既有任意路径的 PR 检查
 
 permissions:
   contents: read
@@ -17,7 +22,7 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - name: 检查所有 QuickJS 入口
         run: |
-          for file in sources/*/index.js examples/*/index.js; do
+          for file in sources/*/index.js examples/*/index.js anime/*/*/index.js; do
             node --check "$file"
           done
       - run: python3 scripts/build_portal.py

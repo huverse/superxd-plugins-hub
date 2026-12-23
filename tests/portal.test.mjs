@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -53,7 +53,7 @@ test('单文件门户使用已发布包，内联脚本可编译', () => {
   }
 });
 
-test('注册表和教务快照完整内联，只保留漫画的添加链接', () => {
+test('注册表和教务快照完整内联，教务使用应用内安装', () => {
   const source = file => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
   const modules = source('portal_modules.json');
   const education = source('edu_snapshot.json');
@@ -63,6 +63,49 @@ test('注册表和教务快照完整内联，只保留漫画的添加链接', ()
   assert.equal(new Set(education.plugins.flatMap(plugin => plugin.schools.map(school => school.id))).size, 12);
   assert.equal(education.keyId, 'eduplugin-2026-12');
   assert.doesNotMatch(page, /superxd-edu:\/\//i);
+});
+
+test('动漫目录使用独立的签名域与下载路径，未签发时原样展示离线快照', () => {
+  const { anime } = JSON.parse(page.match(/const snapshots = (.+);/)[1]);
+  const snapshot = JSON.parse(readFileSync(new URL('../anime_snapshot.json', import.meta.url), 'utf8'));
+  if (!existsSync(new URL('../dist/anime/catalog.json', import.meta.url))) {
+    assert.deepEqual(anime, snapshot);
+    assert.deepEqual(anime.plugins, []);
+    assert.ok(!anime.addLink && !anime.fingerprint);
+    return;
+  }
+  const catalog = JSON.parse(read('anime/catalog.json'));
+  const signed = Buffer.from(catalog.signed, 'base64url');
+  const [signature] = catalog.signatures;
+  const [publisher] = catalog.signers;
+  assert.equal(signature.keyId, anime.keyId);
+  assert.equal(publisher.keyId, anime.keyId);
+  const key = createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x: publisher.publicKey }, format: 'jwk' });
+  const message = Buffer.concat([Buffer.from('SXD1-animeplugin\n'), signed]);
+  assert.ok(verify(null, message, key, Buffer.from(signature.sig, 'base64url')));
+  const fingerprint = createHash('sha256').update(Buffer.from(publisher.publicKey, 'base64url')).digest('hex').toUpperCase();
+  assert.equal(anime.fingerprint, fingerprint);
+  const link = new URL(anime.addLink);
+  assert.equal(link.protocol, 'superxd-plugins:');
+  assert.equal(link.hostname, 'add-repo');
+  assert.equal(link.searchParams.get('module'), 'anime');
+  assert.equal(link.searchParams.get('fingerprint'), fingerprint);
+  const registry = JSON.parse(page.match(/const registry = (.+);/)[1]);
+  assert.equal(link.searchParams.get('url'), registry.modules.find(module => module.id === 'anime').catalogUrl);
+  const published = JSON.parse(signed);
+  assert.equal(anime.catalogVersion, published.version);
+  const plugins = published.plugins.filter(plugin => !plugin.withdrawn);
+  assert.equal(anime.plugins.length, plugins.length);
+  for (const plugin of plugins) {
+    const item = anime.plugins.find(entry => entry.id === plugin.id);
+    assert.equal(item.downloadUrl, plugin.url);
+    assert.equal(item.sha256, plugin.sha256);
+    const path = 'anime/plugins/' + plugin.sha256 + '.sxdanime';
+    assert.ok(item.downloadUrl.endsWith('/' + path));
+    const bytes = readFileSync(new URL('../dist/' + path, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), plugin.sha256);
+    assert.equal(bytes.length, item.size);
+  }
 });
 
 // 在浏览器里运行，只替换系统剪贴板。直接对照内联数据，避免重复维护版本、摘要和网络权限。
@@ -211,11 +254,52 @@ const checkDom = async () => {
     click('#details .square');
   }
   checkGuide('edu-', ['superxd-edu-plugins', 'template/', 'types/edu_plugin.d.ts', '合成样本']);
+  click('#modules [data-module="anime"]');
+  checkView('anime');
+  const anime = snapshots.anime;
+  const animeModule = registry.modules.find(module => module.id === 'anime');
+  expect(find('#anime-description').textContent === anime.description, '动漫简介');
+  expect(find('#anime-source').href === anime.example.sourceUrl && find('#anime-docs').href === animeModule.docsUrl, '动漫示例与文档');
+  click('#shortcuts a[href="#anime/install"]');
+  checkView('anime', '/install');
+  for (const term of ['Kazumi JSON Level 10', '.sxdanime', 'superxd-plugins://add-repo?module=anime&', '公钥指纹']) {
+    expect(find('#anime-install').textContent.includes(term), '安装指南缺少 ' + term);
+  }
+  click('[data-view="anime"] a[href="#anime/developer"]');
+  checkView('anime', '/developer');
+  click('#shortcuts a[href="#anime/catalogue"]');
+  checkView('anime', '/catalogue');
+  expect(all('#anime-packages article').length === anime.plugins.length, '动漫包数量');
+  if (!anime.catalogVersion) {
+    expect(find('#anime-trust').hidden && find('#anime-repository').hidden &&
+      !find('[data-view="anime"] a[download], #anime-catalog-link[href]'), '离线快照不提供未签发的目录或包');
+    expect(find('#anime-empty').textContent.includes('尚未签发'), '动漫快照提示');
+  } else {
+    expect(!find('#anime-trust').hidden && !find('#anime-repository').hidden, '签名仓库入口');
+    click('#anime-copy-fingerprint');
+    expect(copied === anime.fingerprint, '动漫公钥指纹');
+    click('#anime-copy-catalog');
+    expect(copied === animeModule.catalogUrl, '动漫目录地址');
+    click('#anime-copy-link');
+    expect(copied === anime.addLink, '动漫添加链接');
+    for (const plugin of anime.plugins) {
+      change('#anime-query', plugin.sha256);
+      expect(all('#anime-packages article').length === 1, '动漫包摘要检索');
+      click('#anime-packages [data-detail]');
+      const details = find('#details');
+      expect(details.open && details.textContent.includes(plugin.sha256) &&
+        plugin.network.every(rule => details.textContent.includes(rule.origin + rule.pathPrefix)), '动漫权限');
+      expect(find('#details a[download]').href === plugin.downloadUrl, '动漫下载');
+      click('#details .square');
+    }
+  }
   await navigate('#ecosystem');
   checkView('ecosystem');
+  expect(find('#module-cards a[href="#anime"]') && find('#module-cards').textContent.includes('.sxdnovel'), '动漫与小说规划');
   click('#shortcuts a[href="#ecosystem/security"]');
   checkView('ecosystem', '/security');
   expect(all('#comparison tbody tr').length === 5, '安全对比');
+  expect(find('#comparison').textContent.includes('.sxdanime'), '动漫安全对比');
   click('#module-cards a[href="#manga"]');
   checkView('manga');
   for (const [key, position] of [['ArrowRight', 1], ['ArrowLeft', 0], ['End', -1], ['Home', 0]]) {

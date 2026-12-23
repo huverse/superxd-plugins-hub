@@ -1,6 +1,6 @@
 {
   "siteName": "SuperXD 插件中心",
-  "tagline": "浏览漫画扩展与教务插件，查看安装指南、网络权限和跨平台开发教程。",
+  "tagline": "浏览漫画扩展、动漫扩展与教务插件，查看安装指南、网络权限和开发示例。",
   "modules": [
     {
       "id": "manga",
@@ -16,6 +16,22 @@
       "network": "按 HTTPS 来源、路径、方法和请求头授权，区分元数据与图片",
       "replay": "manga_runner.dart",
       "privacy": "每一步重建沙箱，只传递本次阅读所需的状态"
+    },
+    {
+      "id": "anime",
+      "name": "动漫扩展",
+      "status": "active",
+      "packageExt": ".sxdanime",
+      "trustModel": "third-party",
+      "accent": "violet",
+      "repoUrl": "https://github.com/huverse/superxd-plugins-hub",
+      "catalogUrl": "https://huverse.github.io/superxd-plugins-hub/anime/catalog.json",
+      "docsUrl": "https://github.com/huverse/superxd-plugins-hub/blob/main/skills/superxd-anime-source/SKILL.md",
+      "snapshot": "anime_snapshot.json",
+      "installation": "在动漫模式导入 Kazumi JSON Level 10 规则，或添加签名仓库并独立核对指纹。兼容版本可用 superxd-plugins://add-repo?module=anime&… 打开仓库。",
+      "network": "按 HTTPS 来源、路径、方法和请求头授权，逐跳检查重定向",
+      "replay": "anime_runner.dart",
+      "privacy": "脚本逐步在 QuickJS 沙箱中运行，临时播放地址只在内存中传递"
     },
     {
       "id": "edu",
@@ -39,6 +55,10 @@
       "status": "overview",
       "accent": "violet",
       "futureModules": [
+        {
+          "name": "小说扩展（.sxdnovel，规划中）",
+          "description": "预留小说目录，未来可在同一插件中心浏览漫画、动漫和小说扩展。"
+        },
         {
           "name": "更多百宝箱模块",
           "description": "在 portal_modules.json 注册模块并关联快照，即可接入学习工具等新插件。"

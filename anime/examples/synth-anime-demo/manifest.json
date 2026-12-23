@@ -1,0 +1,27 @@
+{
+  "id": "invalid.example.anime.demo",
+  "name": "星港放映室（合成示例）",
+  "version": 1,
+  "minAppBuild": 0,
+  "lang": "zh-CN",
+  "mode": "script",
+  "maxContentRating": "everyone",
+  "capabilities": ["search", "episodes", "resolve"],
+  "network": [
+    {
+      "origin": "https://anime.example.invalid",
+      "pathPrefix": "/search",
+      "methods": ["GET"]
+    },
+    {
+      "origin": "https://anime.example.invalid",
+      "pathPrefix": "/episodes",
+      "methods": ["GET"]
+    },
+    {
+      "origin": "https://anime.example.invalid",
+      "pathPrefix": "/media",
+      "methods": ["GET"]
+    }
+  ]
+}
