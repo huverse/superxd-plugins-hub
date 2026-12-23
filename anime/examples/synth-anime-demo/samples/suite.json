@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://anime.example.invalid/search?q=%E6%98%9F%E6%B8%AF",
+          "response": {"status": 200, "body": "{\"items\":[{\"id\":\"harbor\",\"title\":\"星港来信\"}]}"}
+        },
+        {
+          "method": "GET",
+          "url": "https://anime.example.invalid/episodes/harbor",
+          "response": {"status": 200, "body": "{\"items\":[{\"id\":\"ep1\",\"title\":\"第 1 集\"},{\"id\":\"ep2\",\"title\":\"第 2 集\"}]}"}
+        },
+        {
+          "method": "GET",
+          "url": "https://anime.example.invalid/media/harbor/ep1",
+          "response": {"status": 200, "body": "{\"playlist\":\"/media/harbor/ep1.m3u8\"}"}
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {"keyword": "星港"},
+          "expect": [{"name": "星港来信", "sourceRef": "harbor"}]
+        },
+        {
+          "method": "episodes",
+          "input": {"sourceRef": "harbor"},
+          "expect": [{"name": "第 1 集", "episodeId": "ep1"}, {"name": "第 2 集", "episodeId": "ep2"}]
+        },
+        {
+          "method": "resolve",
+          "input": {"sourceRef": "harbor", "episodeId": "ep1"},
+          "expect": {"url": "https://anime.example.invalid/media/harbor/ep1.m3u8", "isHls": true}
+        }
+      ]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/search?q=none",
+        "response": {"status": 200, "body": "{\"items\":[]}"}
+      }],
+      "calls": [{"method": "search", "input": {"keyword": "none"}, "expect": []}]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/search?q=broken",
+        "response": {"status": 200, "body": "{}"}
+      }],
+      "calls": [{"method": "search", "input": {"keyword": "broken"}, "failure": "invalid"}]
+    },
+    {
+      "requests": [],
+      "calls": [{"method": "episodes", "input": {"sourceRef": "../media"}, "failure": "invalid"}]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/media/harbor/ep2",
+        "response": {"status": 200, "body": "{\"playlist\":\"/other/ep2.m3u8\"}"}
+      }],
+      "calls": [{"method": "resolve", "input": {"sourceRef": "harbor", "episodeId": "ep2"}, "failure": "invalid"}]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/episodes/redirect",
+        "response": {"status": 302, "headers": {"location": "/other/episodes"}}
+      }],
+      "calls": [{"method": "episodes", "input": {"sourceRef": "redirect"}, "failure": "restricted"}]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/search?q=busy",
+        "response": {"status": 429, "headers": {"retry-after": "30"}}
+      }],
+      "calls": [{"method": "search", "input": {"keyword": "busy"}, "failure": "rateLimited"}]
+    }
+  ]
+}

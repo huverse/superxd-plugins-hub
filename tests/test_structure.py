@@ -24,6 +24,8 @@ class RepositoryFixture(unittest.TestCase):
         self.root = Path(scratch.name)
         (self.root / "examples").mkdir()
         (self.root / "sources").mkdir()
+        shutil.copytree(self.repo / "anime/examples", self.root / "anime/examples", symlinks=True)
+        shutil.copyfile(self.repo / "anime/catalog_config.json", self.root / "anime/catalog_config.json")
         for name in ("portal_modules.json", *self.snapshots):
             shutil.copyfile(self.repo / name, self.root / name)
 
@@ -147,6 +149,90 @@ class StructureTests(RepositoryFixture):
         self.assertNotIn(marker, report)
 
 
+class AnimeStructureTests(RepositoryFixture):
+    def setUp(self):
+        super().setUp()
+        self.anime = self.root / "anime"
+        self.example = self.anime / "examples" / "synth-anime-demo"
+        self.manifest = self.example / "manifest.json"
+        self.config = self.anime / "catalog_config.json"
+        self.assertEqual(check_repository(self.root), [])
+
+    def assert_rejected(self, path, data):
+        original = path.read_bytes()
+        try:
+            path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertIn(str(path), "\n".join(check_repository(self.root)))
+        finally:
+            path.write_bytes(original)
+
+    def test_independent_catalog(self):
+        config = read_json(self.config)
+        for key, value in [
+            ("version", True), ("version", 0), ("repoId", "../manga"),
+            ("baseUrl", config["baseUrl"].removesuffix("/anime")),
+            ("baseUrl", "http://example.invalid/anime"), ("publishedAt", "2026-02-30T00:00:00Z"),
+            ("expiresAt", config["publishedAt"]), ("withdrawn", [{"id": "demo", "version": "1.0.0"}]),
+            ("pluginMetadata", {"demo": {"semver": "01.0.0"}}),
+            ("pluginMetadata", {"demo": {"summary": "多行\n摘要"}}),
+            ("pluginMetadata", {"demo": {"changelog": "更" * 1201}}),
+        ]:
+            with self.subTest(key=key):
+                self.assert_rejected(self.config, {**config, key: value})
+        config["pluginMetadata"] = {"demo": {"semver": "1.0.1-rc.1", "summary": "", "changelog": ""}}
+        self.config.write_text(json.dumps(config), encoding="utf-8")
+        self.assertEqual(check_repository(self.root), [])
+
+    def test_script_manifest_and_permissions(self):
+        manifest = read_json(self.manifest)
+        for key, value in [
+            ("id", "invalid id"), ("version", "1.0.0"), ("version", True), ("apiVersion", 1),
+            ("minAppBuild", -1), ("lang", "zh_"), ("mode", "declarative"),
+            ("maxContentRating", "invalid"), ("capabilities", ["pages"]),
+            ("capabilities", ["search", "search"]), ("pacing", {"requests": 21}), ("network", []),
+        ]:
+            with self.subTest(key=key):
+                self.assert_rejected(self.manifest, {**manifest, key: value})
+        for key, value in [
+            ("origin", "http://anime.example.invalid"), ("origin", "https://user@anime.example.invalid"),
+            ("origin", "https://127.0.0.1"), ("origin", "https://example.invalid/path"),
+            ("methods", ["HEAD"]), ("methods", ["GET", "GET"]), ("includeSubdomains", 1),
+            ("pathPrefix", "/search/.."), ("pathPrefix", "/search/%2F"),
+            ("allowedHeaders", ["x-api-key"]), ("allowedHeaders", ["authorization"]),
+            ("allowedHeaders", ["x-http-method-override"]), ("allowedHeaders", [["nested"]]),
+        ]:
+            with self.subTest(key=key):
+                rule = {**manifest["network"][0], key: value}
+                self.assert_rejected(self.manifest, {**manifest, "network": [rule]})
+
+    def test_routes_and_scenarios(self):
+        manifest = read_json(self.manifest)
+        manifest["capabilities"].append("routes")
+        manifest["routes"] = [{"id": "primary", "name": "主线路", "url": "https://anime.example.invalid/search"}]
+        self.manifest.write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertEqual(check_repository(self.root), [])
+        manifest["routes"][0]["url"] += "-other"
+        self.assert_rejected(self.manifest, manifest)
+        suite = self.example / "samples/suite.json"
+        for call in ({"method": "search"}, {"method": "pages", "expect": []},
+                     {"method": "search", "expect": [], "failure": "invalid"}):
+            self.assert_rejected(suite, {"format": 1, "scenarios": [{"calls": [call]}]})
+
+    def test_sources_and_files(self):
+        source = self.anime / "sources" / "source"
+        shutil.copytree(self.example, source)
+        (source / "icon.png").unlink()
+        self.assertEqual(check_repository(self.root), [])  # 动漫包的图标可选。
+        shutil.copytree(source, source.with_name("duplicate"))
+        (source / "index.js").write_text("async function entry() {}", encoding="utf-8")
+        (source / "other").touch()
+        (source / "icon.png").symlink_to(self.example / "icon.png")
+        (source / "changelog.md").write_text("> Info\n摘要\n> Update\n更新\n> Other", encoding="utf-8")
+        report = "\n".join(check_repository(self.root))
+        for fragment in ("id 重复", "index.js", "other", "符号链接", "changelog.md"):
+            self.assertIn(fragment, report)
+
+
 class PortalStructureTests(RepositoryFixture):
     def setUp(self):
         super().setUp()
@@ -186,6 +272,10 @@ class PortalStructureTests(RepositoryFixture):
         modules = {module["id"]: module for module in registry["modules"]}
         for ident, field, invalid in [
             ("manga", "default", False), ("manga", "trustModel", "official"),
+            ("anime", "default", True), ("anime", "trustModel", "official"),
+            ("anime", "snapshot", "edu_snapshot.json"), ("anime", "status", "overview"),
+            ("anime", "catalogUrl", "http://example.invalid/catalog.json"),
+            ("anime", "packageExt", ".sxdmanga"),
             ("edu", "id", "manga"), ("edu", "trustModel", "third-party"),
             ("edu", "packageExt", ".sxdmanga"), ("edu", "default", True),
             ("edu", "catalogUrl", "https://example.com/catalog.json"),

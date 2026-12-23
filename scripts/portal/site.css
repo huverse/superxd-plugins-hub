@@ -76,7 +76,7 @@ section { scroll-margin-top: 20px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
 h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.045em; margin: 0; display: flex; align-items: center; gap: 9px; font-weight: 840; }
 h2 .icon { color: var(--brand); width: 1.02em; height: 1.02em; }
-:is(#count,#edu-count) { color: var(--muted); font-size: 13px; font-weight: 650; }
+:is(#count,#edu-count,#anime-count) { color: var(--muted); font-size: 13px; font-weight: 650; }
 .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .controls label { position: relative; display: flex; align-items: center; }
 .controls label > .icon { position: absolute; z-index: 1; left: 11px; width: 15px; color: var(--muted); pointer-events: none; }
@@ -89,11 +89,11 @@ h2 .icon { color: var(--brand); width: 1.02em; height: 1.02em; }
 .row { display: grid; grid-template-columns: minmax(215px, 1.7fr) minmax(110px, .9fr) .55fr .55fr minmax(129px, 1fr) 215px; gap: 14px; align-items: center; min-height: 72px; padding: 11px 20px; border-bottom: 1px solid var(--line); }
 .row:last-child { border-bottom: 0; }
 .labels { min-height: 42px; color: var(--muted); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; background: rgba(91,112,190,.04); }
-.row .identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .logo { width: 43px; height: 43px; flex: 0 0 auto; border-radius: 11px; }
 img.logo { border: 1px solid var(--line); object-fit: contain; background: var(--surface); }
-.row .identity > div { min-width: 0; }
-.row .identity strong { display: block; overflow-wrap: anywhere; font-size: 16px; }
+.identity > div { min-width: 0; }
+.identity strong { display: block; overflow-wrap: anywhere; font-size: 16px; }
 .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; margin-top: 1px; }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; }
 .badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px; color: var(--brand-strong); background: rgba(70,96,244,.1); font-size: 12px; white-space: nowrap; }
@@ -274,6 +274,21 @@ body[data-accent="teal"] .actions { font-size: 14px; }
 [data-view]:not([hidden]) { animation: reveal .28s ease-out; }
 @keyframes reveal { from { opacity: .6; transform: translateY(3px); } }
 
+/* 动漫目录与安装指南 */
+@media (min-width: 801px) {
+  [data-view="anime"] .intro { max-width: 48%; }
+}
+#anime-description { text-wrap: balance; }
+[data-view="anime"] section + section, #anime-catalogue { margin-block: 42px; }
+#anime-catalogue .controls .search > .icon { display: inline-block; }
+#anime-install > h2, #anime-developer > h2 { margin-bottom: 17px; }
+#anime-install h3, #anime-developer h3 { overflow-wrap: anywhere; }
+[data-view="anime"] .join-grid .actions { margin-top: 14px; font-size: 14px; }
+#anime-developer pre { align-self: center; font-size: 14px; }
+#anime-packages .logo.icon { color: var(--brand); }
+#anime-trust { flex-wrap: wrap; gap: 8px 16px; }
+#anime-version { overflow-wrap: anywhere; }
+
 /* 教务目录 */
 .edu-trust { font-size: 13px; color: var(--muted); }
 .edu-trust strong { color: var(--ink); }
@@ -328,6 +343,9 @@ body.dark .badge.custom { color: #69e5bd; }
 .module-card h3 { display: flex; margin: 0 0 16px; align-items: center; gap: 12px; font-size: 20px; }
 .module-card h3 span { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: white; background: linear-gradient(145deg,#789bff,#4247ee); box-shadow: 0 5px 14px #4266f029; }
 .module-card[data-accent="teal"] h3 span { background: linear-gradient(145deg,#21cdb1,#0088ae); }
+.module-card[data-accent="violet"] h3 span { background: linear-gradient(145deg,#b893ff,#6555e8); }
+.module-card.future h3 { overflow-wrap: anywhere; }
+.module-card.future h3 span { flex: none; }
 .module-card h3 > .icon { margin-left: auto; width: 18px; color: var(--muted); }
 .module-card div { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .module-card strong { font-size: 14px; }
@@ -366,11 +384,13 @@ td, .join-grid p { color: var(--muted); }
   #modules a { padding-inline: 11px; }
   .compact .intro { max-width: 54%; }
 }
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
   header { flex-wrap: wrap; padding-block: 13px 5px; }
   #modules { order: 3; width: 100%; }
   #modules a { flex: auto; }
   #shortcuts { margin-left: auto; gap: 20px; }
+}
+@media (max-width: 950px) {
   #edu-controls .search { flex-basis: 100%; }
   #edu-controls label { flex: 1; }
   #edu-controls select, #edu-controls #edu-sort { width: 100%; }
@@ -415,6 +435,10 @@ td, .join-grid p { color: var(--muted); }
   td, th { padding: 10px 7px; font-size: 12px; vertical-align: top; }
   thead code { display: block; font-size: 11px; margin: 0; }
   .module-card { padding: 18px; }
+}
+@media (max-width: 405px) {
+  #modules small { display: none; }
+  [data-view="anime"] .actions { display: flex; }
 }
 @media (max-width: 370px) {
   .actions > * { padding-inline: 6px; font-size: 12px; }
