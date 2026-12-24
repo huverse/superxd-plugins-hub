@@ -1,0 +1,671 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_list?vod_name=%E6%98%9F%E6%B8%AF&offset=0&limit=24",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"rows\":[{\"vod_id\":42,\"vod_name\":\"星港来信\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "expect": [
+            {
+              "name": "星港来信",
+              "sourceRef": "42"
+            }
+          ]
+        },
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "expect": [
+            {
+              "name": "简体字幕",
+              "episodes": [
+                {
+                  "name": "01",
+                  "url": "42:chs:01",
+                  "number": 1
+                },
+                {
+                  "name": "SP01",
+                  "url": "42:chs:SP01",
+                  "number": 1,
+                  "kind": "special"
+                }
+              ]
+            },
+            {
+              "name": "繁体字幕",
+              "episodes": [
+                {
+                  "name": "01",
+                  "url": "42:cht:01",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "expect": {
+            "url": "https://ana.girigirilove.com/zijian/anime/demo/01.mp4",
+            "format": "mp4"
+          }
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 1,
+            "episodeIndex": 0,
+            "url": "42:cht:01"
+          },
+          "expect": {
+            "url": "https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8",
+            "format": "hls"
+          }
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 1,
+            "url": "42:chs:SP01"
+          },
+          "expect": {
+            "url": "https://ana.girigirilove.com/zijian/anime/demo/sp.mp4",
+            "format": "mp4"
+          }
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_list?vod_name=%E7%A9%BA+%26+%2B&offset=0&limit=24",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"rows\":[]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "空 & +"
+          },
+          "expect": []
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_list?vod_name=broken&offset=0&limit=24",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "broken"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_list?vod_name=bad&offset=0&limit=24",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"rows\":[{\"vod_id\":\"../\",\"vod_name\":\"星港\"}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "bad"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"\",\"vod_play_url\":\"\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "expect": []
+        }
+      ]
+    },
+    {
+      "requests": [],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "../42"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": -1,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "45:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#SP01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 1,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 1,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":43,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":1,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":1,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":1,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":30,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#01$https://ana.girigirilove.com/zijian/anime/demo/sp.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://media.example.invalid/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/other/demo/01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/../01.mp4\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4?a=1\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.html\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:chs:01"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"info\":{\"vod_id\":42,\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"chs$$$cht\",\"vod_play_url\":\"01$https://ana.girigirilove.com/zijian/anime/demo/01.mp4#02$https://media.example.invalid/02.mp4$$$01$https://akua.girigirilove.com/zijian/oldanime/demo/index.m3u8\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "expect": [
+            {
+              "name": "繁体字幕",
+              "episodes": [
+                {
+                  "name": "01",
+                  "url": "42:cht:01",
+                  "number": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "/outside"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 429,
+            "headers": {
+              "retry-after": "30"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "rateLimited"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://m3u8.girigirilove.com/api.php/Vod/get_detail?vod_id=42",
+          "response": {
+            "status": 503
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    }
+  ]
+}

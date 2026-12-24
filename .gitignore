@@ -1,4 +1,5 @@
 build/
+dist/anime/.catalog.lock
 *.pem
 *.key
 .DS_Store

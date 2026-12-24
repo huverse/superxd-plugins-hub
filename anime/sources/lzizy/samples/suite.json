@@ -1,0 +1,793 @@
+{
+  "format": 1,
+  "scenarios": [
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "expect": [
+            {
+              "name": "星港来信",
+              "sourceRef": "42"
+            }
+          ]
+        },
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "expect": [
+            {
+              "name": "量子 HLS",
+              "episodes": [
+                {
+                  "name": "第01集",
+                  "url": "42:lzm3u8:第01集",
+                  "number": 1
+                },
+                {
+                  "name": "特别篇",
+                  "url": "42:lzm3u8:特别篇"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "expect": {
+            "url": "https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8",
+            "format": "hls"
+          }
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 1,
+            "url": "42:lzm3u8:特别篇"
+          },
+          "expect": {
+            "url": "https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8",
+            "format": "hls"
+          }
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E7%A9%BA+%26+%2B%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":0,\"list\":[]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "空 & +"
+          },
+          "expect": []
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":5,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":1,\"type_name\":\"动作片\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"},{\"vod_name\":\"星港来信\",\"vod_id\":2,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":1,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"},{\"vod_name\":\"星港来信\",\"vod_id\":3,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi\",\"vod_play_url\":\"正片$https://page.example.invalid/play\"},{\"vod_name\":\"星港来信\",\"vod_id\":4,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://media.example.invalid/20240102/42_abcdef02/index.m3u8\"},{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "expect": [
+            {
+              "name": "星港来信",
+              "sourceRef": "42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":0}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":0,\"page\":1,\"total\":0,\"list\":[]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&wd=%22%E6%98%9F%E6%B8%AF%22",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":\"bad\",\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "星港"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "keyword": "a\"b"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "../42"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 1,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": -1,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "43:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 1,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 7,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":44,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":0,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":1,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":2,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":1,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":1,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":30,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"x\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"x\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"电视剧\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#第01集$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com.example.invalid/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$http://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/index.m3u8?a=1\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/../20240102/42_abcdef02/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/other/index.m3u8\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":1,\"page\":1,\"total\":1,\"list\":[{\"vod_name\":\"星港来信\",\"vod_id\":42,\"type_name\":\"国产动漫\",\"vod_status\":1,\"vod_lock\":0,\"group_id\":0,\"vod_points\":0,\"vod_points_play\":0,\"vod_trysee\":0,\"vod_pwd\":\"\",\"vod_pwd_play\":\"\",\"vod_play_from\":\"liangzi$$$lzm3u8\",\"vod_play_url\":\"第01集$https://page.example.invalid/play$$$第01集$https://v.lzv22.com/20240101/12345_abcdef01/index.m3u8#特别篇$https://v.lzcdn27.com/20240102/42_abcdef02/page.html\"}]}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {
+            "sourceRef": "42",
+            "roadIndex": 0,
+            "episodeIndex": 0,
+            "url": "42:lzm3u8:第01集"
+          },
+          "failure": "invalid"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 302,
+            "headers": {
+              "location": "/outside"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "restricted"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 429,
+            "headers": {
+              "retry-after": "30"
+            }
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "rateLimited"
+        }
+      ]
+    },
+    {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://lzizy.net/api.php/provide/vod/?ac=detail&ids=42",
+          "response": {
+            "status": 503
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "episodes",
+          "input": {
+            "sourceRef": "42"
+          },
+          "failure": "invalid"
+        }
+      ]
+    }
+  ]
+}

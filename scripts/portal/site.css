@@ -38,7 +38,7 @@ button, a.btn { cursor: pointer; }
 .icon { width: 1.12em; height: 1.12em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; vertical-align: -.17em; }
 header { min-height: 84px; display: flex; align-items: center; gap: 22px; }
 .brand { white-space: nowrap; display: flex; align-items: center; gap: 9px; font-weight: 850; font-size: 19px; letter-spacing: -.04em; }
-.brand svg { width: 32px; height: 32px; }
+.brand img { border-radius: 9px; }
 #shortcuts { display: flex; gap: 24px; color: var(--muted); font-size: 14px; white-space: nowrap; }
 #shortcuts a { transition: color .2s; } #shortcuts a:hover { color: var(--brand); }
 .square, .text, .btn { border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: transform .2s, background .2s, color .2s, border-color .2s; }
@@ -279,13 +279,21 @@ body[data-accent="teal"] .actions { font-size: 14px; }
   [data-view="anime"] .intro { max-width: 48%; }
 }
 #anime-description { text-wrap: balance; }
+[data-view="anime"] .hero .actions { font-size: 14px; }
 [data-view="anime"] section + section, #anime-catalogue { margin-block: 42px; }
 #anime-catalogue .controls .search > .icon { display: inline-block; }
+@media (min-width: 971px) {
+  #anime-query { width: 310px; }
+}
 #anime-install > h2, #anime-developer > h2 { margin-bottom: 17px; }
 #anime-install h3, #anime-developer h3 { overflow-wrap: anywhere; }
 [data-view="anime"] .join-grid .actions { margin-top: 14px; font-size: 14px; }
 #anime-developer pre { align-self: center; font-size: 14px; }
 #anime-packages .logo.icon { color: var(--brand); }
+#anime-packages .badges { align-items: center; }
+#anime-fields { display: grid; gap: 6px; margin-top: 14px; }
+#anime-fields strong { color: var(--ink); white-space: nowrap; }
+#anime-fields code { margin-left: auto; }
 #anime-trust { flex-wrap: wrap; gap: 8px 16px; }
 #anime-version { overflow-wrap: anywhere; }
 

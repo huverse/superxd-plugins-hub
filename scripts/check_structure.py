@@ -504,6 +504,49 @@ def load_portal(root: Path) -> tuple[dict, dict]:
     return registry, snapshots
 
 
+def _check_anime_result(call, manifest):
+    # runner 只自动解码搜索结果。分集与解析还要满足 AnimeExtensionSearch 和 AnimeSourcesBinding。
+    method = call["method"]
+    value = call["expect"]
+    params = call.get("input", {})
+    if method in ("search", "episodes"):
+        if not isinstance(value, list) or len(value) > 2000:
+            raise ValueError("动漫搜索或线路结果须为至多 2000 项的数组")
+        count = 0
+        for item in value:
+            if not isinstance(item, dict) or not _anime_text(item.get("name"), 512):
+                raise ValueError("动漫作品或线路名称无效")
+            if method == "search":
+                if not _anime_text(item.get("sourceRef"), 8192):
+                    raise ValueError("动漫搜索结果缺少作品标识")
+                continue
+            episodes = item.get("episodes")
+            if not isinstance(episodes, list) or len(episodes) > 2000 - count:
+                raise ValueError("动漫线路须包含 episodes 数组，合计最多 2000 集")
+            count += len(episodes)
+            for episode in episodes:
+                if (not isinstance(episode, dict) or not _anime_text(episode.get("name"), 512)
+                        or not _anime_text(episode.get("url"), 8192)):
+                    raise ValueError("动漫分集缺少名称或 url")
+                number = episode.get("number")
+                if (number is not None and (type(number) not in (int, float) or not 0 <= number < 1000000)
+                        or episode.get("kind") not in (None, "regular", "special", "ova", "movie", "trailer", "unknown")):
+                    raise ValueError("动漫分集编号或类型无效")
+    if method in ("episodes", "resolve") and not _anime_text(params.get("sourceRef"), 8192):
+        raise ValueError("动漫选集与解析需要 sourceRef")
+    if method == "resolve":
+        if (not _anime_text(params.get("url"), 8192)
+                or not valid_number(params.get("roadIndex"), 0, 1999)
+                or not valid_number(params.get("episodeIndex"), 0, 1999)):
+            raise ValueError("动漫解析需要分集 url、线路与分集下标")
+        if not isinstance(value, dict) or not _anime_url_allowed(value.get("url"), manifest["network"], "GET", 8192):
+            raise ValueError("动漫解析结果不在清单的 HTTPS GET 授权内")
+        media_format = value.get("format")
+        if (media_format not in (None, "mp4", "hls")
+                or media_format is None and not urlsplit(value["url"]).path.lower().endswith((".mp4", ".m3u8"))):
+            raise ValueError("动漫解析结果须为可识别的 HLS 或 MP4")
+
+
 def _check_anime_suite(data, manifest):
     check_sensitive(data)
     if type(data["format"]) is not int or len(data["scenarios"]) > 100:
@@ -516,6 +559,8 @@ def _check_anime_suite(data, manifest):
             if (not isinstance(call, dict) or call.get("method") not in manifest["capabilities"]
                     or not isinstance(call.get("input", {}), dict) or ("expect" in call) == ("failure" in call)):
                 raise ValueError("动漫调用须声明能力、对象输入及唯一的 expect 或 failure")
+            if "expect" in call:
+                _check_anime_result(call, manifest)
         requests = scenario.get("requests", [])
         if not isinstance(requests, list) or len(requests) > 4096:
             raise ValueError("动漫 requests 须为最多 4096 项的数组")

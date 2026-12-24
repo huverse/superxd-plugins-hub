@@ -44,6 +44,7 @@
     if (target) { event.preventDefault(); copy(target.dataset.copy); }
   });
 
+  $('.brand img').src = $('link[rel="icon"]').href;
   const themeKey = 'superxd-manga-portal-theme';
   const setTheme = mode => {
     document.body.classList.toggle('dark', mode === 'dark');
@@ -330,25 +331,40 @@
   $('#anime-example-description').textContent = anime.example.description;
   $('#anime-source').href = anime.example.sourceUrl;
   $('#anime-docs').href = animeModule.docsUrl;
+  $('#anime-compatibility').href = animeModule.repoUrl + '/blob/main/anime/kazumi.md';
   // 仅签发态提供仓库操作。示例始终展示源码，不计入可安装包数量。
   if (anime.catalogVersion) {
+    $('#anime-add').href = anime.addLink;
+    $('#anime-add').hidden = false;
+    $('#anime-import').classList.remove('primary');
     $('#anime-trust').hidden = false;
     $('#anime-fingerprint').textContent = anime.fingerprint.match(/.{8}/g).join(' ');
     $('#anime-copy-fingerprint').dataset.copy = anime.fingerprint;
+    // 添加链接只携带目录和指纹，客户端还需手动填写第三方仓库身份。
+    $('#anime-fields').innerHTML = [
+      ['仓库 ID', anime.repoId], ['密钥 ID', anime.keyId], ['Ed25519 公钥', anime.publicKey],
+    ].map(([label, value]) => `<button type="button" class="copy-field" title="复制${label}" data-copy="${esc(value)}">
+      <strong>${label}</strong><code>${esc(value)}</code>${icon('copy')}</button>`).join('');
     $('#anime-repository').hidden = false;
     $('#anime-copy-catalog').dataset.copy = animeModule.catalogUrl;
     $('#anime-copy-link').dataset.copy = anime.addLink;
     $('#anime-catalog-link').hidden = false;
     $('#anime-catalog-link').href = animeModule.catalogUrl;
-    $('#anime-version').textContent = `动漫目录 v${anime.catalogVersion} · ${anime.publishedAt.slice(0, 10)} UTC · Key ID ${anime.keyId}`;
+    $('#anime-version').textContent = `${anime.name} v${anime.catalogVersion} · ${anime.publishedAt.slice(0, 10)} UTC · Key ID ${anime.keyId}`;
   } else {
     $('#anime-version').textContent = '动漫扩展 · 离线快照';
   }
   const animeQuery = $('#anime-query');
   const animePackages = $('#anime-packages');
-  const animeDetails = item => `<div class="detail-meta">${packageLogo(item, 'play')}
-      <span class="badge">${esc(languageName[item.lang.toLowerCase()] ?? item.lang)}</span>
-      <span class="badge rating">${esc(ratingName[item.maxContentRating])}</span>
+  const animeLanguage = item => languageName[item.lang.toLowerCase()] ?? item.lang;
+  const animeBadges = item => `<span class="badge">${esc(animeLanguage(item))}</span>
+      <span class="badge rating">${esc(ratingName[item.maxContentRating])}</span>`;
+  const animePermissions = network => {
+    const origins = new Set(network.map(rule => rule.origin));
+    const methods = new Set(network.flatMap(rule => rule.methods));
+    return `${origins.size} 个 HTTPS 来源${network.some(rule => rule.includeSubdomains) ? '（含子域名）' : ''} · ${[...methods].join(' / ')}`;
+  };
+  const animeDetails = item => `<div class="detail-meta">${packageLogo(item, 'play')}${animeBadges(item)}
       <span class="badge">最低构建号 ${esc(item.minAppBuild)}</span></div>
     <p>${esc(item.description)}</p>
     <h3>更新记录${item.semver ? ' · ' + esc(item.semver) : ''}</h3><p>${esc(item.changelog || '此扩展未提供更新说明。')}</p>
@@ -358,9 +374,15 @@
     <div class="detail-download">${downloadLink(item, '下载 .sxdanime')}</div>`;
   const drawAnime = () => {
     const needle = animeQuery.value.trim().toLowerCase();
-    const items = anime.plugins.filter(item => [item.name, item.id, item.sha256].join(' ').toLowerCase().includes(needle));
+    const items = anime.plugins.filter(item => !needle || [
+      item.name, item.id, item.sha256, item.lang, animeLanguage(item), ...item.network.map(rule => rule.origin),
+    ].join(' ').toLowerCase().includes(needle));
     animePackages.innerHTML = items.map(item => `<article class="generic-row" data-id="${esc(item.id)}">
-      <div class="identity">${packageLogo(item, 'play')}<div><strong>${esc(item.name)}</strong><span class="sub">${esc(item.id)}</span><p>${esc(item.description)}</p></div></div>
+      <div class="identity">${packageLogo(item, 'play')}<div>
+        <div class="badges"><strong>${esc(item.name)}</strong>${animeBadges(item)}</div>
+        <span class="sub">${esc(item.id)} · ${esc(animePermissions(item.network))}</span>
+        ${item.description ? `<p>${esc(item.description)}</p>` : ''}
+      </div></div>
       ${packageInfo(item)}
       <div class="operation"><button class="btn" data-detail="${esc(item.id)}">${icon('book')}详情与权限</button>${downloadLink(item, '下载包')}</div>
     </article>`).join('');

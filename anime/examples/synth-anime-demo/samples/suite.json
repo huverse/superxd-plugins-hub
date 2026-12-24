@@ -28,12 +28,18 @@
         {
           "method": "episodes",
           "input": {"sourceRef": "harbor"},
-          "expect": [{"name": "第 1 集", "episodeId": "ep1"}, {"name": "第 2 集", "episodeId": "ep2"}]
+          "expect": [{
+            "name": "主线路",
+            "episodes": [
+              {"name": "第 1 集", "url": "ep1", "number": 1},
+              {"name": "第 2 集", "url": "ep2", "number": 2}
+            ]
+          }]
         },
         {
           "method": "resolve",
-          "input": {"sourceRef": "harbor", "episodeId": "ep1"},
-          "expect": {"url": "https://anime.example.invalid/media/harbor/ep1.m3u8", "isHls": true}
+          "input": {"sourceRef": "harbor", "url": "ep1", "roadIndex": 0, "episodeIndex": 0},
+          "expect": {"url": "https://anime.example.invalid/media/harbor/ep1.m3u8", "format": "hls"}
         }
       ]
     },
@@ -63,7 +69,47 @@
         "url": "https://anime.example.invalid/media/harbor/ep2",
         "response": {"status": 200, "body": "{\"playlist\":\"/other/ep2.m3u8\"}"}
       }],
-      "calls": [{"method": "resolve", "input": {"sourceRef": "harbor", "episodeId": "ep2"}, "failure": "invalid"}]
+      "calls": [{
+        "method": "resolve",
+        "input": {"sourceRef": "harbor", "url": "ep2", "roadIndex": 0, "episodeIndex": 1},
+        "failure": "invalid"
+      }]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/episodes/empty",
+        "response": {"status": 200, "body": "{\"items\":[]}"}
+      }],
+      "calls": [{"method": "episodes", "input": {"sourceRef": "empty"}, "expect": []}]
+    },
+    {
+      "requests": [{
+        "method": "GET",
+        "url": "https://anime.example.invalid/episodes/broken",
+        "response": {"status": 200, "body": "{\"items\":[{\"id\":\"ep1\",\"title\":\"第 1 集\"},{\"id\":\"ep1\",\"title\":\"第 2 集\"}]}"}
+      }],
+      "calls": [{"method": "episodes", "input": {"sourceRef": "broken"}, "failure": "invalid"}]
+    },
+    {
+      "requests": [],
+      "calls": [
+        {
+          "method": "resolve",
+          "input": {"sourceRef": "harbor", "url": "ep1", "roadIndex": 1, "episodeIndex": 0},
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {"sourceRef": "harbor", "url": "ep2", "roadIndex": 0, "episodeIndex": 0},
+          "failure": "invalid"
+        },
+        {
+          "method": "resolve",
+          "input": {"sourceRef": "harbor", "url": "../ep1", "roadIndex": 0, "episodeIndex": 0},
+          "failure": "invalid"
+        }
+      ]
     },
     {
       "requests": [{

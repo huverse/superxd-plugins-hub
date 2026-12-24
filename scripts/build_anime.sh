@@ -4,7 +4,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 OUTPUT="$REPO_DIR/dist/anime"
 SUPERXD_DIR="${SUPERXD_DIR:-$REPO_DIR/../SuperXD}"
-KEY_ID="${ANIME_KEY_ID:-superxd-anime}"
+KEY_ID="${ANIME_KEY_ID:-superxd-community}"
 
 python3 "$REPO_DIR/scripts/check_structure.py"
 for path in "$REPO_DIR/build" "$REPO_DIR/dist" "$OUTPUT" "$OUTPUT/plugins" "$OUTPUT/icons" "$OUTPUT/catalog.json"; do

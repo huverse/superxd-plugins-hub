@@ -137,6 +137,8 @@ class PortalTests(unittest.TestCase):
         fingerprint = self.sign_anime([plugin, dict(id="invalid.example.old", version=1, withdrawn=True)])
         snapshot = self.render_anime()
         self.assertEqual(snapshot["fingerprint"], fingerprint)
+        self.assertEqual(snapshot["repoId"], config["repoId"])
+        self.assertEqual(snapshot["publicKey"], portal.read_json(dist / "catalog.json")["signers"][0]["publicKey"])
         self.assertEqual(snapshot["keyId"], "demo")
         link = urlsplit(snapshot["addLink"])
         self.assertEqual((link.scheme, link.netloc), ("superxd-plugins", "add-repo"))

@@ -99,7 +99,7 @@ def read_anime_catalog(path):
             raise ValueError("动漫目录验签失败，请核对签名、签名域和 OpenSSL 版本") from exc
     catalog = loads_json(payload)
     check_sensitive(catalog)
-    return catalog, key_id, hashlib.sha256(key).hexdigest().upper()
+    return catalog, signer, hashlib.sha256(key).hexdigest().upper()
 
 
 def metadata(source):
@@ -187,6 +187,10 @@ def portal_icon(plugin, dist, icon, source, require_icons):
         if (path.parent.is_symlink() or path.is_symlink() or not path.is_file()
                 or path.stat().st_size != len(data) or path.read_bytes() != data):
             raise ValueError("发布图标与扩展包不符")
+    return inline_icon(icon)
+
+
+def inline_icon(icon):
     name, data = icon
     return f"data:image/{name.split('.')[1]};base64," + base64.b64encode(data).decode("ascii")
 
@@ -275,7 +279,7 @@ def anime_snapshot(module, snapshot, dist):
         return snapshot
     config = read_json(ROOT / "anime/catalog_config.json")
     validate_anime_config(config, module)
-    catalog, key_id, fingerprint = read_anime_catalog(path)
+    catalog, signer, fingerprint = read_anime_catalog(path)
     try:
         if (not isinstance(catalog, dict) or type(catalog.get("format")) is not int
                 or catalog["format"] != 1 or catalog["repoId"] != config["repoId"]):
@@ -296,7 +300,9 @@ def anime_snapshot(module, snapshot, dist):
         raise ValueError("动漫添加链接超过 4096 字符")
     return {
         **snapshot, "catalogVersion": catalog["version"], "publishedAt": catalog["publishedAt"],
-        "keyId": key_id, "fingerprint": fingerprint, "addLink": link, "plugins": plugins,
+        "repoId": catalog["repoId"], "name": catalog.get("name", catalog["repoId"]),
+        "keyId": signer["keyId"], "publicKey": signer["publicKey"],
+        "fingerprint": fingerprint, "addLink": link, "plugins": plugins,
     }
 
 
@@ -317,6 +323,7 @@ def build_portal(base_url=None, *, require_icons=False):
     snapshots["anime"] = anime_snapshot(anime, snapshots["anime"], dist / "anime")
     values = {
         "title": html.escape(registry["siteName"]),
+        "avatar": inline_icon(read_source_icon(TEMPLATES, required=True)),
         "tagline": html.escape(registry["tagline"]),
         "registry": inline_json(registry),
         "snapshots": inline_json(snapshots),

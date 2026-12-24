@@ -33,6 +33,7 @@ if source:
         Path(args[1]).write_text(source.parent.name)
 elif name == 'anime_catalog':
     assert '--third-party' in args and '--signing-key' in args and '--key-id' in args
+    assert str(option('--key-id')) == os.environ.get('ANIME_KEY_ID', 'superxd-community')
     assert option('--input') == root / 'anime/catalog_config.json'
     assert option('--output') == target
     previous = target / 'catalog.json'

@@ -218,6 +218,37 @@ class AnimeStructureTests(RepositoryFixture):
                      {"method": "search", "expect": [], "failure": "invalid"}):
             self.assert_rejected(suite, {"format": 1, "scenarios": [{"calls": [call]}]})
 
+    def test_anime_playback_contract(self):
+        suite = self.example / "samples/suite.json"
+        search, episodes, resolve = read_json(suite)["scenarios"][0]["calls"]
+        road = episodes["expect"][0]
+        episode = road["episodes"][0]
+        self.assertEqual(resolve["input"]["url"], episode["url"])
+        self.assertEqual(resolve["input"]["sourceRef"], search["expect"][0]["sourceRef"])
+        for call, expected in [
+            (search, [{"name": "星港", "sourceRef": ""}]),
+            (episodes, [{"name": "第 1 集", "episodeId": "ep1"}]),
+            (episodes, [{**road, "episodes": [{**episode, "url": ""}]}]),
+            (episodes, [{**road, "episodes": [{**episode, "kind": "main"}]}]),
+            (episodes, [{**road, "episodes": [{**episode, "number": True}]}]),
+            (episodes, [{**road, "episodes": [{**episode, "number": 1000000}]}]),
+            (episodes, [road, {**road, "episodes": [episode] * 1999}]),
+            (resolve, {"url": "https://anime.example.invalid/media/play.html"}),
+            (resolve, {"url": "https://anime.example.invalid/outside/1.m3u8", "format": "hls"}),
+            (resolve, {"url": "https://other.invalid/media/1.mp4", "format": "mp4"}),
+            (resolve, {**resolve["expect"], "format": "m3u8"}),
+        ]:
+            with self.subTest(method=call["method"]):
+                self.assert_rejected(suite, {"format": 1, "scenarios": [
+                    {"calls": [{**call, "expect": expected}]}
+                ]})
+        for invalid in ({"sourceRef": "harbor", "episodeId": "ep1"},
+                        {**resolve["input"], "roadIndex": -1},
+                        {**resolve["input"], "episodeIndex": True}):
+            self.assert_rejected(suite, {"format": 1, "scenarios": [
+                {"calls": [{**resolve, "input": invalid}]}
+            ]})
+
     def test_sources_and_files(self):
         source = self.anime / "sources" / "source"
         shutil.copytree(self.example, source)
