@@ -1,0 +1,20 @@
+{
+  "id": "community.zh.lzizy",
+  "name": "量子资源（带宽测试）",
+  "version": 1,
+  "minAppBuild": 20001,
+  "lang": "zh-CN",
+  "mode": "script",
+  "maxContentRating": "adults",
+  "capabilities": ["search", "episodes", "resolve"],
+  "network": [
+    {"origin": "https://lzizy.net", "pathPrefix": "/api.php/provide/vod/", "methods": ["GET"]},
+    {"origin": "https://v.lzv22.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.lzcdn27.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.cdnlz14.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.cdnlz9.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.cdnlz16.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.cdnlz30.com", "pathPrefix": "/", "methods": ["GET"]},
+    {"origin": "https://v.lzcdn31.com", "pathPrefix": "/", "methods": ["GET"]}
+  ]
+}

@@ -31,6 +31,8 @@ test('单文件门户使用已发布包，内联脚本可编译', () => {
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.length, 1);
   new Script(scripts[0][1]);
+  const avatar = page.match(/<link rel="icon" href="data:image\/png;base64,([^"]+)"/)[1];
+  assert.deepEqual(Buffer.from(avatar, 'base64'), readFileSync(new URL('../scripts/portal/icon.png', import.meta.url)));
   const items = JSON.parse(scripts[0][1].match(/const packages = (.+);/)[1]);
   const plugins = JSON.parse(payload).plugins.filter(p => !p.withdrawn);
   assert.equal(items.length, plugins.length);
@@ -71,7 +73,7 @@ test('动漫目录使用独立的签名域与下载路径，未签发时原样�
   if (!existsSync(new URL('../dist/anime/catalog.json', import.meta.url))) {
     assert.deepEqual(anime, snapshot);
     assert.deepEqual(anime.plugins, []);
-    assert.ok(!anime.addLink && !anime.fingerprint);
+    assert.ok(!anime.addLink && !anime.fingerprint && !anime.publicKey);
     return;
   }
   const catalog = JSON.parse(read('anime/catalog.json'));
@@ -93,6 +95,9 @@ test('动漫目录使用独立的签名域与下载路径，未签发时原样�
   const registry = JSON.parse(page.match(/const registry = (.+);/)[1]);
   assert.equal(link.searchParams.get('url'), registry.modules.find(module => module.id === 'anime').catalogUrl);
   const published = JSON.parse(signed);
+  assert.equal(anime.publicKey, publisher.publicKey);
+  assert.equal(anime.repoId, published.repoId);
+  assert.equal(anime.name, published.name ?? published.repoId);
   assert.equal(anime.catalogVersion, published.version);
   const plugins = published.plugins.filter(plugin => !plugin.withdrawn);
   assert.equal(anime.plugins.length, plugins.length);
@@ -100,6 +105,16 @@ test('动漫目录使用独立的签名域与下载路径，未签发时原样�
     const item = anime.plugins.find(entry => entry.id === plugin.id);
     assert.equal(item.downloadUrl, plugin.url);
     assert.equal(item.sha256, plugin.sha256);
+    assert.equal(item.lang, plugin.lang);
+    assert.equal(item.changelog, plugin.changelog ?? '');
+    assert.equal(item.description, plugin.summary ?? '');
+    if (plugin.iconSha256) {
+      const icon = Buffer.from(item.iconData.split(',')[1], 'base64');
+      assert.equal(createHash('sha256').update(icon).digest('hex'), plugin.iconSha256);
+      const filename = plugin.iconSha256 + '.' + item.iconData.match(/^data:image\/(png|webp);/)[1];
+      assert.equal(plugin.iconUrl, new URL('../icons/' + filename, plugin.url).href);
+      assert.deepEqual(icon, readFileSync(new URL('../dist/anime/icons/' + filename, import.meta.url)));
+    }
     const path = 'anime/plugins/' + plugin.sha256 + '.sxdanime';
     assert.ok(item.downloadUrl.endsWith('/' + path));
     const bytes = readFileSync(new URL('../dist/' + path, import.meta.url));
@@ -154,6 +169,7 @@ const checkDom = async () => {
   };
 
   checkView('manga');
+  expect(find('.brand img').src === find('link[rel="icon"]').href, '头标与站点图标一致');
   await navigate('#catalogue');
   checkView('manga', '/catalogue');
   const initialDark = document.body.classList.contains('dark');
@@ -260,22 +276,32 @@ const checkDom = async () => {
   const animeModule = registry.modules.find(module => module.id === 'anime');
   expect(find('#anime-description').textContent === anime.description, '动漫简介');
   expect(find('#anime-source').href === anime.example.sourceUrl && find('#anime-docs').href === animeModule.docsUrl, '动漫示例与文档');
-  click('#shortcuts a[href="#anime/install"]');
+  expect(find('#anime-compatibility').href === animeModule.repoUrl + '/blob/main/anime/kazumi.md', '规则兼容记录');
+  click('#anime-import');
   checkView('anime', '/install');
-  for (const term of ['Kazumi JSON Level 10', '.sxdanime', 'superxd-plugins://add-repo?module=anime&', '公钥指纹']) {
+  for (const term of ['Kazumi JSON Level 10', '从文件导入', 'kazumi://', '粘贴', '默认停用', '.sxdanime', 'superxd-plugins://add-repo?module=anime&', '公钥指纹']) {
     expect(find('#anime-install').textContent.includes(term), '安装指南缺少 ' + term);
   }
   click('[data-view="anime"] a[href="#anime/developer"]');
   checkView('anime', '/developer');
+  click('#shortcuts a[href="#anime/install"]');
+  checkView('anime', '/install');
   click('#shortcuts a[href="#anime/catalogue"]');
   checkView('anime', '/catalogue');
   expect(all('#anime-packages article').length === anime.plugins.length, '动漫包数量');
   if (!anime.catalogVersion) {
-    expect(find('#anime-trust').hidden && find('#anime-repository').hidden &&
+    expect(find('#anime-trust').hidden && find('#anime-repository').hidden && find('#anime-add').hidden && !find('#anime-add[href]') &&
       !find('[data-view="anime"] a[download], #anime-catalog-link[href]'), '离线快照不提供未签发的目录或包');
     expect(find('#anime-empty').textContent.includes('尚未签发'), '动漫快照提示');
   } else {
     expect(!find('#anime-trust').hidden && !find('#anime-repository').hidden, '签名仓库入口');
+    expect(!find('#anime-add').hidden && find('#anime-add').href === anime.addLink, '一键添加动漫仓库');
+    expect(find('#anime-fingerprint').textContent.replaceAll(' ', '') === anime.fingerprint, '动漫仓库指纹完整显示');
+    for (const value of [anime.repoId, anime.keyId, anime.publicKey]) {
+      click('#anime-fields [data-copy="' + value + '"]');
+      expect(copied === value, '客户端添加页必填字段');
+    }
+    if (!anime.plugins.length) expect(find('#anime-empty').textContent.includes('没有在架'), '动漫空目录提示');
     click('#anime-copy-fingerprint');
     expect(copied === anime.fingerprint, '动漫公钥指纹');
     click('#anime-copy-catalog');
@@ -283,11 +309,15 @@ const checkDom = async () => {
     click('#anime-copy-link');
     expect(copied === anime.addLink, '动漫添加链接');
     for (const plugin of anime.plugins) {
+      change('#anime-query', plugin.network[0].origin);
+      expect(all('#anime-packages article').some(row => row.dataset.id === plugin.id), '按动漫来源检索');
       change('#anime-query', plugin.sha256);
       expect(all('#anime-packages article').length === 1, '动漫包摘要检索');
+      expect(find('#anime-packages .badge').textContent && find('#anime-packages .sub').textContent.includes('HTTPS 来源'), '动漫语言及权限摘要');
+      if (plugin.iconData) expect(find('#anime-packages img.logo')?.src === plugin.iconData, '动漫包图标');
       click('#anime-packages [data-detail]');
       const details = find('#details');
-      expect(details.open && details.textContent.includes(plugin.sha256) &&
+      expect(details.open && details.textContent.includes(plugin.sha256) && details.textContent.includes(plugin.changelog) &&
         plugin.network.every(rule => details.textContent.includes(rule.origin + rule.pathPrefix)), '动漫权限');
       expect(find('#details a[download]').href === plugin.downloadUrl, '动漫下载');
       click('#details .square');

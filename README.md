@@ -1,9 +1,10 @@
 # SuperXD 插件中心
 
-本仓库是独立的外部插件中心。门户可切换漫画扩展、官方教务插件和插件生态三个模块。漫画模块使用第三方 Ed25519 签名目录分发 `.sxdmanga`，教务模块使用 SuperXD 官方签名目录分发 `.sxdedu`，两者的密钥与安装入口严格分离。仓库不属于 SuperXD 主仓，也不包含签名私钥。
+本仓库是独立的外部插件中心。门户可切换漫画扩展、动漫扩展、官方教务插件和插件生态。漫画和动漫分别通过独立的第三方 Ed25519 签名目录分发 `.sxdmanga` 和 `.sxdanime`，教务插件使用 SuperXD 官方签名目录。仓库不包含签名私钥。
 
 ## 多模块数据
 
+- [动漫扩展](anime/README.md)提供签名仓库安装和 Kazumi JSON Level 10 导入。参阅[规则兼容记录](anime/kazumi.md)了解实网限制。动漫构建使用 `scripts/build_anime.sh`，发布文件位于 `dist/anime/`。
 - `portal_modules.json` 是模块注册表。新增模块时注册包后缀、信任模式、目录和本地快照，门户会自动生成模块切换、生态卡片与通用目录。
 - `edu_snapshot.json` 是签入的官方教务快照，当前包含 5 套适配器和 12 所高校。在线刷新会验证官方 Ed25519 目录、包 SHA-256 和包内清单。
 - `python3 scripts/sync_edu_snapshot.py` 从只读的 `../superxd-edu-plugins` 刷新快照。`--offline` 只读取本地清单并清空发布字段，适合离线预览。在线刷新需要 Python `cryptography`，门户构建只读取已签入快照，不依赖兄弟仓库。

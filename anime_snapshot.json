@@ -1,6 +1,6 @@
 {
   "moduleId": "anime",
-  "description": "可导入 Kazumi JSON Level 10 规则，也可从签名仓库安装 .sxdanime 扩展。两种来源分别授权。",
+  "description": "从签名仓库安装 .sxdanime 扩展，或导入 Kazumi JSON Level 10 规则。两种来源分别授权。",
   "example": {
     "name": "星港放映室（合成示例）",
     "description": "从搜索到选集和解析，三步都能用本地样本回放。示例只提供源码，不进入签名目录。",

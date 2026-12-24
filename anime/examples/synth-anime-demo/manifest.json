@@ -1,7 +1,7 @@
 {
   "id": "invalid.example.anime.demo",
   "name": "星港放映室（合成示例）",
-  "version": 1,
+  "version": 2,
   "minAppBuild": 0,
   "lang": "zh-CN",
   "mode": "script",

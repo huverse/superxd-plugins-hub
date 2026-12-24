@@ -1,0 +1,17 @@
+{
+  "id": "community.zh.girigirilove",
+  "name": "GiriGiri 爱",
+  "version": 1,
+  "minAppBuild": 20001,
+  "lang": "zh-CN",
+  "mode": "script",
+  "maxContentRating": "adults",
+  "capabilities": ["search", "episodes", "resolve"],
+  "network": [
+    {"origin": "https://m3u8.girigirilove.com", "pathPrefix": "/api.php/Vod/get_list", "methods": ["GET"]},
+    {"origin": "https://m3u8.girigirilove.com", "pathPrefix": "/api.php/Vod/get_detail", "methods": ["GET"]},
+    {"origin": "https://ana.girigirilove.com", "pathPrefix": "/zijian/anime", "methods": ["GET"]},
+    {"origin": "https://ana.girigirilove.com", "pathPrefix": "/zijian/oldanime", "methods": ["GET"]},
+    {"origin": "https://akua.girigirilove.com", "pathPrefix": "/zijian/oldanime", "methods": ["GET"]}
+  ]
+}
