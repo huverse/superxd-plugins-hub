@@ -56,6 +56,9 @@
                 "status": "ongoing",
                 "cover": {
                   "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+                  "alternates": [
+                    "https://fm.mwtt.cc/en_images/202601/cover/demo.jpg"
+                  ],
                   "decrypt": {
                     "algorithm": "aes-cbc",
                     "key": "合成样本",
@@ -230,6 +233,9 @@
                 "description": "飞船",
                 "cover": {
                   "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+                  "alternates": [
+                    "https://fm.mwtt.cc/en_images/202601/cover/demo.jpg"
+                  ],
                   "decrypt": {
                     "algorithm": "aes-cbc",
                     "key": "合成样本",
@@ -559,9 +565,12 @@
               "宇宙",
               "冒险"
             ],
-            "status": "ongoing",
+            "status": "unknown",
             "cover": {
               "url": "https://tu.mwzu.cc/en_images/202601/cover/demo.jpg",
+              "alternates": [
+                "https://fm.mwtt.cc/en_images/202601/cover/demo.jpg"
+              ],
               "decrypt": {
                 "algorithm": "aes-cbc",
                 "key": "合成样本",
@@ -579,14 +588,16 @@
             {
               "key": "42:702",
               "title": "番外",
-              "number": 1.5,
-              "uploadDate": 1700000010000
+              "number": -1,
+              "uploadDate": 1700000010000,
+              "scanlator": "番外或特典"
             },
             {
               "key": "42:701",
               "title": "第一话",
               "number": 1,
-              "uploadDate": 1700000000000
+              "uploadDate": 1700000000000,
+              "scanlator": "连载"
             }
           ]
         }
@@ -1274,6 +1285,9 @@
                 "title": "星图",
                 "cover": {
                   "url": "https://tu.mhttu.cc/en_images/20255/cover/94407.jpg",
+                  "alternates": [
+                    "https://fm.mwtt.cc/en_images/20255/cover/94407.jpg"
+                  ],
                   "decrypt": {
                     "algorithm": "aes-cbc",
                     "key": "demo-override",
@@ -1296,7 +1310,8 @@
           },
           "expect": {
             "key": "61",
-            "title": "星图"
+            "title": "星图",
+            "status": "unknown"
           }
         },
         {
@@ -1329,8 +1344,186 @@
           "expect": {
             "key": "63",
             "title": "A1 原著乾坤与头发🎨",
-            "description": "新游戏与钟声"
+            "description": "新游戏与钟声",
+            "status": "unknown"
           }
+        }
+      ]
+    },
+    {
+      "name": "搜索与详情分别判定连载，所选备用图床优先并使用同书可用封面",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/search?type=mh&page=1&pageSize=20&keyword=%E6%98%9F",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"list\":[{\"id\":42,\"title\":\"星河\",\"status\":0}],\"total\":1}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"id\":42,\"title\":\"星河\",\"status\":1,\"cover\":\"/en_images/202612/cover/%2e%2e/fake.jpg\",\"pic\":\"/en_images/202612/cover/star.jpg\"}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "星"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "42",
+                "title": "星河",
+                "status": "ongoing"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "details",
+          "input": {
+            "mangaKey": "42",
+            "preferences": {
+              "imageHost": "fm.mwtt.cc",
+              "aesKey": "demo-override"
+            }
+          },
+          "expect": {
+            "key": "42",
+            "title": "星河",
+            "status": "ongoing",
+            "cover": {
+              "url": "https://fm.mwtt.cc/en_images/202612/cover/star.jpg",
+              "alternates": [
+                "https://tu.mwzu.cc/en_images/202612/cover/star.jpg"
+              ],
+              "decrypt": {
+                "algorithm": "aes-cbc",
+                "key": "demo-override",
+                "ivPrefixBytes": 16
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "排序独立于话号，同号异键稳定分组，单行本、试看与特典不占用连载话号",
+      "source": "manwayuplus",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manwacx.cc/api/comic/42/chapters",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"data\":{\"list\":[{\"id\":510,\"title\":\"第01话\",\"comicId\":42,\"sortId\":1,\"editTime\":1700000000},{\"id\":511,\"title\":\"第1话\",\"comicId\":42,\"sortId\":1,\"editTime\":1700000000},{\"id\":512,\"title\":\"第2话\",\"comicId\":42,\"sortId\":2,\"editTime\":1700000000},{\"id\":513,\"title\":\"第02话\",\"comicId\":42,\"sortId\":2,\"editTime\":1700000000},{\"id\":514,\"title\":\"第68话\",\"comicId\":42,\"sortId\":104,\"editTime\":1700000000},{\"id\":515,\"title\":\"第66話\",\"comicId\":42,\"sortId\":102,\"editTime\":1700000000},{\"id\":516,\"title\":\"第62话试看\",\"comicId\":42,\"sortId\":102,\"editTime\":1700000000},{\"id\":517,\"title\":\"第 ３４．５ 話\",\"comicId\":42,\"sortId\":62,\"editTime\":1700000000},{\"id\":518,\"title\":\"第02卷\",\"comicId\":42,\"sortId\":34,\"editTime\":1700000000},{\"id\":519,\"title\":\"特典 第2话\",\"comicId\":42,\"sortId\":41,\"editTime\":1700000000},{\"id\":520,\"title\":\"新年贺图\",\"comicId\":42,\"sortId\":38,\"editTime\":1700000000},{\"id\":521,\"title\":\"序言\",\"comicId\":42,\"sortId\":0,\"editTime\":1700000000}]}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {
+            "mangaKey": "42",
+            "preferences": {
+              "chineseVariant": "traditional"
+            }
+          },
+          "expect": [
+            {
+              "key": "42:514",
+              "title": "第68話",
+              "number": 68,
+              "scanlator": "连载",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:515",
+              "title": "第66話",
+              "number": 66,
+              "scanlator": "连载",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:516",
+              "title": "第62話試看",
+              "number": -1,
+              "scanlator": "试看",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:517",
+              "title": "第 ３４．５ 話",
+              "number": 34.5,
+              "scanlator": "连载",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:519",
+              "title": "特典 第2話",
+              "number": -1,
+              "scanlator": "番外或特典",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:520",
+              "title": "新年賀圖",
+              "number": -1,
+              "scanlator": "番外或特典",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:518",
+              "title": "第02卷",
+              "number": 2,
+              "scanlator": "单行本",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:512",
+              "title": "第2話",
+              "number": 2,
+              "scanlator": "连载",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:513",
+              "title": "第02話",
+              "number": 2,
+              "scanlator": "连载（版本 2）",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:510",
+              "title": "第01話",
+              "number": 1,
+              "scanlator": "连载（版本 2）",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:511",
+              "title": "第1話",
+              "number": 1,
+              "scanlator": "连载",
+              "uploadDate": 1700000000000
+            },
+            {
+              "key": "42:521",
+              "title": "序言",
+              "number": -1,
+              "scanlator": "其他",
+              "uploadDate": 1700000000000
+            }
+          ]
         }
       ]
     }

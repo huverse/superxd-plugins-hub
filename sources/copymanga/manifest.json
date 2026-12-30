@@ -1,7 +1,7 @@
 {
   "id": "community.zh.copymanga",
   "name": "拷贝漫画",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -211,20 +211,20 @@
           "id": "apiHost",
           "label": "API 线路",
           "type": "choice",
-          "defaultValue": "api.copy4000.com",
+          "defaultValue": "api.copy5000.com",
           "options": [
-            "api.copy4000.com",
             "api.copy5000.com",
+            "api.mangacopy.com",
+            "api.copy4000.com",
             "api.copy3000.com",
-            "api.2026copy.com",
-            "api.mangacopy.com"
+            "api.2026copy.com"
           ],
           "optionLabels": {
-            "api.copy4000.com": "主线路 copy4000",
-            "api.copy5000.com": "备用线路 copy5000",
+            "api.copy5000.com": "主线路 copy5000",
+            "api.mangacopy.com": "备用线路 mangacopy",
+            "api.copy4000.com": "备用线路 copy4000",
             "api.copy3000.com": "备用线路 copy3000",
-            "api.2026copy.com": "备用线路 2026copy",
-            "api.mangacopy.com": "备用线路 mangacopy"
+            "api.2026copy.com": "备用线路 2026copy"
           },
           "hint": "书目或章节加载失败时，可尝试其他线路。"
         },
@@ -398,8 +398,8 @@
           "kind": "api",
           "options": [
             {
-              "value": "api.copy4000.com",
-              "probeUri": "https://api.copy4000.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
+              "value": "api.copy5000.com",
+              "probeUri": "https://api.copy5000.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
               "method": "GET",
               "purpose": "metadata",
               "headers": {
@@ -413,8 +413,23 @@
               }
             },
             {
-              "value": "api.copy5000.com",
-              "probeUri": "https://api.copy5000.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
+              "value": "api.mangacopy.com",
+              "probeUri": "https://api.mangacopy.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "application/json",
+                "origin": "https://2025copy.com",
+                "version": "2026.08.21",
+                "region": "0",
+                "webp": "0",
+                "platform": "1",
+                "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/114.0"
+              }
+            },
+            {
+              "value": "api.copy4000.com",
+              "probeUri": "https://api.copy4000.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
               "method": "GET",
               "purpose": "metadata",
               "headers": {
@@ -445,21 +460,6 @@
             {
               "value": "api.2026copy.com",
               "probeUri": "https://api.2026copy.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
-              "method": "GET",
-              "purpose": "metadata",
-              "headers": {
-                "accept": "application/json",
-                "origin": "https://2025copy.com",
-                "version": "2026.08.21",
-                "region": "0",
-                "webp": "0",
-                "platform": "1",
-                "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/114.0"
-              }
-            },
-            {
-              "value": "api.mangacopy.com",
-              "probeUri": "https://api.mangacopy.com/api/v3/comics?limit=1&offset=0&ordering=-popular&_update=true",
               "method": "GET",
               "purpose": "metadata",
               "headers": {

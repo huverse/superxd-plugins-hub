@@ -2,7 +2,7 @@
 const MAIN = 'https://www.manwacx.cc';
 const API_HOSTS = ['www.manwacx.cc', 'manwaan.cc', 'manwaye.cc', 'manware.cc', 'manwaqi.cc', 'manwana.cc'];
 const LINK_HOSTS = [...API_HOSTS, 'manwari.cc', 'manwauu.cc'];
-const IMAGE_HOSTS = ['tu.mwzu.cc', 'tu.mhttu.cc', 'fm.mwtt.cc', 'svip.mwtt.cc', 'mg.mwre.cc'];
+const IMAGE_HOSTS = ['tu.mwzu.cc', 'fm.mwtt.cc', 'tu.mhttu.cc', 'svip.mwtt.cc', 'mg.mwre.cc'];
 const FILTERS = [
   {
     id: 'level', label: '等级', type: 'select', options: ['0', '1', '2'],
@@ -88,8 +88,9 @@ const resolveLink = ({ url }) => {
     ? { mangaKey: match[2] } : null);
 };
 
-const imageBase = input => 'https://' +
-  (IMAGE_HOSTS.includes(input.preferences?.imageHost) ? input.preferences.imageHost : IMAGE_HOSTS[0]) + '/en_images/';
+const imageHost = input => IMAGE_HOSTS.includes(input.preferences?.imageHost)
+  ? input.preferences.imageHost : IMAGE_HOSTS[0];
+const imageBase = host => 'https://' + host + '/en_images/';
 
 const utf8Bytes = text => {
   let bytes = 0;
@@ -115,11 +116,20 @@ const readConfigKey = input => {
   return key ? { key } : { error: responseError(input, 0, body.slice(0, 2048)) };
 };
 
-const attachCover = (input, item, path, key) => path && key && key.trim()
-  ? { ...item, cover: { url: imageBase(input) + path, decrypt: { algorithm: 'aes-cbc', key, ivPrefixBytes: 16 } } }
-  : item;
+const attachCover = (input, item, path, key) => {
+  if (!path || !key?.trim()) return item;
+  const host = imageHost(input);
+  const backup = host === IMAGE_HOSTS[1] ? IMAGE_HOSTS[0] : IMAGE_HOSTS[1];
+  // 备用图床提供同一份密文，旧端继续读取所选图床和原解密声明。
+  const cover = {
+    url: imageBase(host) + path,
+    alternates: [imageBase(backup) + path],
+    decrypt: { algorithm: 'aes-cbc', key, ivPrefixBytes: 16 },
+  };
+  return { ...item, cover };
+};
 
-const book = (row, variant) => {
+const book = (row, variant, sourceKind) => {
   if (!row || (row.id != null && !Number.isInteger(row.id))) return null;
   const pathKey = typeof row.url === 'string' && /^\/comic\/(\d+)\/?$/.exec(row.url)?.[1];
   const key = row.id == null ? pathKey : String(row.id);
@@ -133,8 +143,13 @@ const book = (row, variant) => {
   if (author) item.author = author;
   if (description) item.description = description;
   if (tags.length) item.tags = [...new Set(tags)].slice(0, 64);
-  if (row.status === 0 || row.status === 1) item.status = row.status === 0 ? 'ongoing' : 'completed';
-  return { item, cover: coverPath(row.cover ?? row.pic) };
+  if (sourceKind === 'details') {
+    // 同书列表连载时详情返回 1。其余详情值语义未确认，显式清除旧的完结误标。
+    item.status = row.status === 1 ? 'ongoing' : 'unknown';
+  } else if (row.status === 0 || row.status === 1) {
+    item.status = row.status === 0 ? 'ongoing' : 'completed';
+  }
+  return { item, cover: coverPath(row.cover) ?? coverPath(row.pic) };
 };
 
 const categoryPlan = (page, values) => ({
@@ -197,7 +212,7 @@ const list = mode => (input, state) => {
         !Number.isSafeInteger(data.total) || data.total < data.list.length) return fail();
     const unique = new Map();
     for (const row of data.list) {
-      const entry = book(row, input.preferences?.chineseVariant);
+      const entry = book(row, input.preferences?.chineseVariant, 'list');
       if (!entry) return fail();
       if (!unique.has(entry.item.key)) unique.set(entry.item.key, entry);
     }
@@ -232,7 +247,7 @@ const details = (input, state) => {
     return done(state.item);
   }
   return readComic(input, state, '', data => {
-    const entry = book(data, input.preferences?.chineseVariant);
+    const entry = book(data, input.preferences?.chineseVariant, 'details');
     if (entry?.item.key !== input.mangaKey) return fail();
     if (!entry.cover) return done(entry.item);
     const override = input.preferences?.aesKey;
@@ -243,19 +258,77 @@ const details = (input, state) => {
   });
 };
 
+const CHAPTER_UNITS = { 十: 10, 百: 100, 千: 1000 };
+const chapterNumber = text => {
+  if (/^\d/.test(text)) return Number(text);
+  let total = 0;
+  let digit = 0;
+  for (const character of text) {
+    const unit = CHAPTER_UNITS[character];
+    if (unit) {
+      total += (digit || 1) * unit;
+      digit = 0;
+    } else {
+      digit = digit * 10 + '零一二三四五六七八九'.indexOf(character);
+    }
+  }
+  return total + digit;
+};
+
+const CHAPTER_PREFIX = /^第?(\d{1,8}(?:\.\d{1,6})?|[零一二三四五六七八九十百千]{1,8})([话話章回卷])/;
+const numberedChapter = (title, match) => ({
+  title,
+  number: chapterNumber(match[1]),
+  scanlator: match[2] === '卷' ? '单行本' : '连载',
+  padded: /^0\d/.test(match[1]),
+});
+
+const chapterInfo = (raw, variant) => {
+  // 常规话号整串命中时只需简繁转换，长篇不必逐条清洗 HTML 和链接。
+  const plain = typeof raw === 'string' && CHAPTER_PREFIX.exec(raw);
+  if (plain && plain[0].length === raw.length) return numberedChapter(translate(raw, variant), plain);
+  const title = clean(raw, variant);
+  const normalized = title.normalize('NFKC').replace(/\s+/g, '');
+  if (/[试試][看读讀阅閱]|[预預][告览覽]/.test(normalized)) {
+    return { title, number: -1, scanlator: '试看' };
+  }
+  if (/番外|特典|[贺賀][图圖]|外[传傳]|附[录錄]/.test(normalized)) {
+    return { title, number: -1, scanlator: '番外或特典' };
+  }
+  const match = CHAPTER_PREFIX.exec(normalized);
+  return match ? numberedChapter(title, match) : { title, number: -1, scanlator: '其他' };
+};
+
 const chapters = (input, state) => readComic(input, state, 'chapters', data => {
   if (!Array.isArray(data.list) || !data.list.length || data.list.length > 10000) return fail();
   const unique = new Map();
+  const groups = new Map();
   for (const row of data.list) {
     if (!Number.isInteger(row?.id) || !validId(String(row.id)) || row.comicId !== Number(input.mangaKey) ||
         !Number.isFinite(row.sortId) || !Number.isInteger(row.editTime)) return fail();
-    const title = clean(row.title, input.preferences?.chineseVariant);
+    const { title, number, scanlator, padded } = chapterInfo(row.title, input.preferences?.chineseVariant);
     const uploadDate = row.editTime * 1000;
     if (!title || !Number.isSafeInteger(uploadDate) || uploadDate < 0 || uploadDate > 8640000000000000) return fail();
     const key = input.mangaKey + ':' + row.id;
-    if (!unique.has(key)) unique.set(key, { key, title, number: row.sortId, uploadDate });
+    if (unique.has(key)) continue;
+    const chapter = { key, title, number, scanlator, uploadDate };
+    const entry = { chapter, padded, id: row.id, sortId: row.sortId, position: unique.size };
+    unique.set(key, entry);
+    if (number < 0) continue;
+    const group = scanlator + ':' + number;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(entry);
   }
-  return done([...unique.values()].reverse());
+  // 同号异 ID 保留独立阅读记录。补零标题归入同一版本，分组不受返回顺序影响。
+  for (const versions of groups.values()) {
+    if (versions.length < 2) continue;
+    versions.sort((left, right) => left.padded - right.padded || left.id - right.id);
+    for (let index = 1; index < versions.length; index++) {
+      versions[index].chapter.scanlator += '（版本 ' + (index + 1) + '）';
+    }
+  }
+  const ordered = [...unique.values()].sort((left, right) => right.sortId - left.sortId || left.position - right.position);
+  return done(ordered.map(entry => entry.chapter));
 });
 
 // 只保留白名单图床上的正文路径。站点较新的章节用 0 目录和散列文件名。
@@ -268,7 +341,7 @@ const imagePath = (raw, mangaKey, chapterId) => {
 
 const finishPages = (input, paths, key) => {
   if (!key || !key.trim()) return fail();
-  const base = imageBase(input);
+  const base = imageBase(imageHost(input));
   const decrypt = { algorithm: 'aes-cbc', key, ivPrefixBytes: 16 };
   return done(paths.map(path => ({ url: base + path, decrypt })));
 };

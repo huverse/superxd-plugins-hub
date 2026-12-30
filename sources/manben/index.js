@@ -96,17 +96,20 @@ const listing = latest => request(({ cursor, filters = {} }) => {
 });
 
 const search = request(({ query, cursor }) => {
-  const term = (query || '').trim();
-  if (!term) return empty();
+  const original = (query || '').trim();
+  if (!original) return empty();
+  // [人工决策-2026-12-30 14:10:02] 纯英数字检索达到四词时上游可能返回 404 或 500，首页和翻页统一只发前三词。
+  const words = /^[A-Za-z0-9\s]+$/.test(original) ? original.split(/\s+/, 4) : [];
+  const term = words.length > 3 ? words.slice(0, 3).join(' ') : original;
   const page = pageOf(cursor);
   return get(ORIGIN + '/search?page=' + page + '&title=' + __urlEncode(term) + '&language=1', { page });
 }, (body, { page }) => {
   const root = __domSelectOne(__domParse(body), '.mainSearch');
   if (root === null) return fail();
   // 无结果时站点会在同一个容器展示热门推荐。
-  const total = /共找到\s*(-?\d+)\s*条/.exec(text(root, '.topBar'));
+  const total = /共找到\s*(\d+)\s*条/.exec(text(root, '.topBar'));
   if (!total) return fail();
-  if (Number(total[1]) <= 0) return empty();
+  if (Number(total[1]) === 0) return empty();
   const items = [];
   const seen = new Set();
   for (const card of __domSelect(root, '.bookList_2 .item')) {

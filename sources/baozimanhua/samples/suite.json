@@ -80,7 +80,13 @@
                 "key": "demo-manga",
                 "title": "示例漫画",
                 "author": "测试作者",
-                "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg",
+                "cover": {
+                  "url": "https://s1.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+                  "alternates": [
+                    "https://s.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+                    "https://s1.bzcdn.net/baozimhapp/cover/demo-manga.jpg"
+                  ]
+                },
                 "tags": ["都市", "日常"]
               }
             ],
@@ -94,7 +100,13 @@
               {
                 "key": "new-one",
                 "title": "新作",
-                "cover": "https://s1.baozicdn.com/cover/new-one.jpg"
+                "cover": {
+                  "url": "https://s1.baozicdn.com/baozimhapp/cover/new-one.jpg",
+                  "alternates": [
+                    "https://s.baozicdn.com/baozimhapp/cover/new-one.jpg",
+                    "https://s1.bzcdn.net/baozimhapp/cover/new-one.jpg"
+                  ]
+                }
               }
             ],
             "nextCursor": null
@@ -108,7 +120,13 @@
               {
                 "key": "demo-manga",
                 "title": "示例漫画",
-                "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg",
+                "cover": {
+                  "url": "https://s1.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+                  "alternates": [
+                    "https://s.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+                    "https://s1.bzcdn.net/baozimhapp/cover/demo-manga.jpg"
+                  ]
+                },
                 "author": "测试作者"
               }
             ],
@@ -125,7 +143,13 @@
             "description": "简介第一行",
             "status": "ongoing",
             "tags": ["日本", "都市"],
-            "cover": "https://s1.baozicdn.com/cover/demo-manga.jpg"
+            "cover": {
+              "url": "https://s1.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+              "alternates": [
+                "https://s.baozicdn.com/baozimhapp/cover/demo-manga.jpg",
+                "https://s1.bzcdn.net/baozimhapp/cover/demo-manga.jpg"
+              ]
+            }
           }
         },
         {
@@ -141,9 +165,127 @@
           "method": "pages",
           "input": { "mangaKey": "demo-manga", "chapterKey": "0_0" },
           "expect": [
-            "https://s2.baozicdn.com/scomic/demo-manga/0/1/1.jpg",
-            "https://s2.baozicdn.com/scomic/demo-manga/0/1/2.jpg"
+            {
+              "url": "https://s2.baozicdn.com/scomic/demo-manga/0/1/1.jpg",
+              "headers": { "Referer": "https://appgb-vdkr.baozimh.com/" }
+            },
+            {
+              "url": "https://s2.baozicdn.com/scomic/demo-manga/0/1/2.jpg",
+              "headers": { "Referer": "https://appgb-vdkr.baozimh.com/" }
+            }
           ]
+        }
+      ]
+    },
+    {
+      "source": "baozimanhua",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://cn.webmota.com/api/bzmhq/amp_comic_list?type=all&region=all&state=all&filter=*&page=1&limit=36&language=tw&__amp_source_origin=https%3A%2F%2Fcn.webmota.com",
+          "response": {
+            "status": 200,
+            "body": "{\"items\":[{\"comic_id\":\"island\",\"name\":\"小岛探险\",\"topic_img\":\"/baozimhapp/cover/island.jpg?w=285\"}]}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://cn.webmota.com/search?q=island",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"comics-card\"><a href=\"/comic/island\" title=\"小岛探险\"></a></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb2-vdkr.baozimh.com/baozimhapp/comic/chapter/island/0_1.html",
+          "response": {
+            "status": 200,
+            "body": "<img class=\"comic-contain__item\" data-src=\"https://s1.bzcdn.net/scomic/island/0/2-demo/1.jpg\"><img class=\"comic-contain__item\" src=\"https://s1.bzcdn.net/scomic/island/0/2-demo/1.jpg\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://s1.bzcdn.net/scomic/island/0/2-demo/1.jpg",
+          "headers": { "referer": "https://appgb2-vdkr.baozimh.com/" },
+          "response": {
+            "status": 200,
+            "headers": { "content-type": "image/webp" },
+            "bodyBase64": "UklGRhoAAABXRUJQVlA4TA4AAAAvAAAAAAcQEf0PRET/Aw=="
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb-vdkr.baozimh.com/baozimhapp/comic/chapter/island/0_2.html",
+          "response": {
+            "status": 200,
+            "body": "<img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/3-demo/1.jpg\"><img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island-other/0/3-demo/2.jpg\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb-vdkr.baozimh.com/baozimhapp/comic/chapter/island/0_3.html",
+          "response": {
+            "status": 200,
+            "body": "<img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/%2e%2e/other/0/4-demo/1.jpg\">"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "popular",
+          "input": { "preferences": { "siteHost": "cn.webmota.com", "coverHost": "s1.bzcdn.net" } },
+          "expect": {
+            "items": [{
+              "key": "island",
+              "title": "小岛探险",
+              "cover": {
+                "url": "https://s1.bzcdn.net/baozimhapp/cover/island.jpg",
+                "alternates": [
+                  "https://s1.baozicdn.com/baozimhapp/cover/island.jpg",
+                  "https://s.baozicdn.com/baozimhapp/cover/island.jpg"
+                ]
+              }
+            }],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": { "query": "island", "preferences": { "siteHost": "cn.webmota.com" } },
+          "expect": { "items": [{ "key": "island", "title": "小岛探险" }], "nextCursor": null }
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "island",
+            "chapterKey": "0_1",
+            "preferences": { "siteHost": "cn.webmota.com", "readerHost": "appgb2-vdkr.baozimh.com" }
+          },
+          "expect": [
+            {
+              "url": "https://s1.bzcdn.net/scomic/island/0/2-demo/1.jpg",
+              "headers": { "Referer": "https://appgb2-vdkr.baozimh.com/" }
+            }
+          ]
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://s1.bzcdn.net/scomic/island/0/2-demo/1.jpg",
+            "headers": { "Referer": "https://appgb2-vdkr.baozimh.com/" }
+          },
+          "expect": { "bytes": 34, "sha256": "b0ff5420a87b7117d944273dafe43684066c6cae95533df2fbada29cf1523a9f" }
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "island", "chapterKey": "0_2" },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": { "mangaKey": "island", "chapterKey": "0_3" },
+          "failure": "corrupt"
         }
       ]
     },

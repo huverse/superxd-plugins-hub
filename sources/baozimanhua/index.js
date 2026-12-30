@@ -1,9 +1,10 @@
 const PAGE_SIZE = 36;
-const SITE_HOSTS = ['tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com'];
+const SITE_HOSTS = ['tw.webmota.com', 'cn.webmota.com', 'www.baozimh.com', 'tw.twmanga.com'];
 const READER_HOSTS = ['appgb-vdkr.baozimh.com', 'appgb1-vdkr.baozimh.com', 'appgb2-vdkr.baozimh.com'];
 const COVER_HOSTS = ['s1.baozicdn.com', 's.baozicdn.com', 's1.bzcdn.net'];
 const IMAGE_HOSTS = ['baozicdn.com', 'bzcdn.net'];
 const IMAGE_SUFFIXES = ['.baozicdn.com', '.bzcdn.net'];
+const UNSAFE_IMAGE_PATH = /(?:^|\/)\.{1,2}(?:\/|$)|\\|%(?:25|2e|2f|5c)/i;
 const SAFE_KEY = /^(?!\.{1,2}$)[a-zA-Z0-9_:.~-]{1,512}$/;
 const CHAPTER_KEY = /^(\d+)_(\d+)$/;
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
@@ -49,8 +50,8 @@ const coverHostOf = prefs =>
 
 const resolveLink = (input, state) => {
   const url = input.url;
-  if (typeof url !== 'string' || url.length > 4096) return done(null);
-  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
+  if (typeof url !== 'string' || url.length > 4096 || /[\s\\\x00-\x1f\x7f]/.test(url)) return done(null);
+  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#].*)?$/i.exec(url);
   if (!match || !SITE_HOSTS.includes(match[1].toLowerCase())) return done(null);
   const mangaKey = match[2];
   if (!SAFE_KEY.test(mangaKey)) return done(null);
@@ -82,9 +83,12 @@ const normalizeCover = (raw, prefs) => {
   } else {
     return isAllowedImage(trimmed) ? trimmed : null;
   }
-  if (!path || path.includes('..') || path.includes('default_cover')) return null;
-  const url = 'https://' + coverHostOf(prefs) + '/cover/' + path;
-  return isAllowedImage(url) ? url : null;
+  if (!path || path.includes('..') || UNSAFE_IMAGE_PATH.test(path)) return null;
+  const primary = coverHostOf(prefs);
+  const coverUrl = host => 'https://' + host + '/baozimhapp/cover/' + path;
+  const url = coverUrl(primary);
+  if (!isAllowedImage(url)) return null;
+  return { url, alternates: COVER_HOSTS.filter(host => host !== primary).map(coverUrl) };
 };
 
 const parsePage = cursor => {
@@ -352,8 +356,9 @@ const pages = (input, state) => {
   const mangaKey = typeof input.mangaKey === 'string' ? input.mangaKey.trim() : '';
   const chapterKey = typeof input.chapterKey === 'string' ? input.chapterKey.trim() : '';
   if (!SAFE_KEY.test(mangaKey) || !CHAPTER_KEY.test(chapterKey)) return fail('corrupt');
+  const readerRoot = 'https://' + readerHostOf(prefs) + '/';
   if (state === null) {
-    const uri = 'https://' + readerHostOf(prefs) + '/baozimhapp/comic/chapter/' +
+    const uri = readerRoot + 'baozimhapp/comic/chapter/' +
       __urlEncode(mangaKey) + '/' + chapterKey + '.html';
     return httpGet(uri, 'text/html', { loaded: true });
   }
@@ -370,8 +375,11 @@ const pages = (input, state) => {
     if (!srcM) continue;
     const raw = decodeEntities(srcM[1]).trim();
     if (!raw || seen[raw] || !isAllowedImage(raw)) continue;
+    const image = /^https:\/\/[^/?#]+\/scomic\/([^/?#]+)\/([^?#]+)(?:\?[^#]*)?$/.exec(raw);
+    if (!image || image[1] !== mangaKey || UNSAFE_IMAGE_PATH.test(image[2])) return fail('corrupt');
     seen[raw] = true;
-    urls.push(raw);
+    // 正文图床缺少阅读站来源时会以 HTTP 200 返回二维码。
+    urls.push({ url: raw, headers: { Referer: readerRoot } });
     if (urls.length >= 10000) return fail('corrupt');
   }
   return urls.length > 0 ? done(urls) : fail('corrupt');

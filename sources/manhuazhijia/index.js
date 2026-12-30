@@ -38,7 +38,7 @@ const fromHtml = (open, read) => (input, state) => {
   if (status === 404 || status === 410) return fail('restricted');
   if (status !== 200) return fail('network');
   if (typeof body !== 'string') return fail();
-  return read(body, state);
+  return read(body, state, input.response.uri);
 };
 
 const validKey = key => typeof key === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,511}$/.test(key);
@@ -145,10 +145,18 @@ const readList = (html, { card, path, page, scope, skipped }) => {
   return done({ items: [...items.values()], nextCursor });
 };
 
+// 第 1、58 话的返回链接和正文目录均已核实。不能把任意同前缀目录当成作者后缀。
+const verifiedBooks = [
+  { id: '166026', key: 'zaichaoshihoumenxiyandeerren', slug: 'zaichaoshihoumenxiyandeerren-dizhu' },
+];
+const verifiedBook = key => verifiedBooks.find(book => book.id === key || book.key === key);
+const sameBook = (key, other) => (verifiedBook(key)?.key ?? key) === (verifiedBook(other)?.key ?? other);
+
 // 详情与章节共用完全相同的作品页 GET，支持宿主在一次同步中复用响应。
 const openBook = ({ mangaKey }) => validKey(mangaKey) ? get('/comic/' + mangaKey, { key: mangaKey }) : fail();
 
-const readDetails = (html, { key }) => {
+const readDetails = (html, { key }, uri) => {
+  if (!sameBook(key, bookKey(uri))) return fail();
   const end = html.search(/<div\s+class=["']chapters-section["']/);
   const root = __domParse(container(end < 0 ? html : html.slice(0, end)));
   const title = clean(selectText(root, '.detail-box h1'));
@@ -170,7 +178,8 @@ const readDetails = (html, { key }) => {
 };
 
 // 长篇章节数上千，逐行调用 DOM 助手会耗尽调用预算。目录内只有同级章节链接。
-const readChapters = html => {
+const readChapters = (html, { key: mangaKey }, uri) => {
+  if (!sameBook(mangaKey, bookKey(uri))) return fail();
   const start = html.search(/<div\b[^<>]*\sid=["']chapterGrid["']/);
   const end = html.indexOf('</div>', start);
   if (start < 0 || end < 0) return fail();
@@ -192,34 +201,71 @@ const readChapters = html => {
 
 const openChapter = ({ mangaKey, chapterKey }) => validKey(mangaKey) &&
   typeof chapterKey === 'string' && /^[1-9]\d{0,18}$/.test(chapterKey)
-  ? get('/chapter/' + chapterKey, { key: mangaKey }) : fail();
+  ? get('/chapter/' + chapterKey, { mangaKey, chapterKey }) : fail();
 
-const readPages = (html, { key }) => {
-  const root = __domParse(html.slice(Math.max(0, html.indexOf('<body'))).split('<script', 1)[0]);
-  // 阅读页返回链接使用数字作品 ID，站点没有提供对应的拼音别名。
-  if (/^\d+$/.test(key)) {
-    const link = __domSelectOne(root, 'a[href^="/comic/"]');
-    if (link === null || __domAttr(link, 'href') !== '/comic/' + key) return fail();
+// [人工决策-2026-12-30 14:13:08] 上游会在正确的章节页下发其他作品。暂停推荐，保留安装，无法核实归属时整章拒绝。
+const pageImage = /^https:\/\/s[12]\.bzcdn\.net\/scomic\/([A-Za-z0-9][\w-]{0,511})\/((?:[\w-]+\/)+)([\w-]+)\.(?:jpg|jpeg|png|webp)$/;
+const qrBanner = 'b39b317830a84c66321467c184b967d39907815255bb6282730c3d7cc3aee2d4';
+const placeholder = /(?:^|[-_/])(?:qr(?:[-_]?code)?|erweima|banner|placeholder)(?:[-_/]|$)/i;
+
+const readerSlugs = (root, mangaKey) => {
+  const link = __domSelectOne(root, 'a[href^="/comic/"]');
+  if (link === null) return null;
+  const backKey = bookKey(SITE + __domAttr(link, 'href'));
+  if (!backKey) return null;
+  const known = verifiedBook(mangaKey);
+  if (known) return sameBook(mangaKey, backKey) ? [known.key, known.slug] : null;
+  // 未绑定的数字返回链接不能独立证明归属，正文必须与请求的拼音键完全一致。
+  if (backKey !== mangaKey) {
+    if (/^\d+$/.test(mangaKey) || !/^[1-9]\d{0,18}$/.test(backKey) || verifiedBook(backKey)) return null;
+    return [mangaKey];
   }
-  const images = __domSelect(root, '#reader-container img.manga-img');
+  // 仅接受同书返回链接内的原站封面作为别名证据，不从章节末尾的推荐封面推断。
+  const cover = __domSelectOne(link, 'img');
+  const url = cover !== null && __domAttr(cover, 'src');
+  const alias = isCover(url) && /^https:\/\/static-tw\.baozimh\.com\/cover\/([\w-]+)\./.exec(url)?.[1];
+  return alias ? [mangaKey, alias] : [mangaKey];
+};
+
+const readPages = (html, { mangaKey, chapterKey }, uri) => {
+  const expected = SITE + '/chapter/' + chapterKey;
+  if (uri !== expected && uri !== expected + '/') return fail();
+  const title = /<title\b[^>]*>([^<]*)<\/title>/i.exec(html)?.[1];
+  if (title !== undefined && (!title.trim() || /^(?:404\b|页面不存在|章节不存在|访问出错)/.test(title.trim()))) return fail();
+  const root = __domParse(html.slice(Math.max(0, html.indexOf('<body'))).split('<script', 1)[0]);
+  const slugs = readerSlugs(root, mangaKey);
+  if (!slugs) return fail();
+  const reader = __domSelectOne(root, '#reader-container');
+  if (reader === null) return fail();
+  const chapterId = __domAttr(reader, 'data-chapter-id');
+  if (chapterId && chapterId !== chapterKey) return fail();
+  const images = __domSelect(reader, 'img.manga-img');
   const total = __domSelect(root, '#pageSelector option').length;
-  if (!images.length || (total && total !== images.length)) return fail();
+  if (!images.length || images.length >= 10000 || (total && total !== images.length)) return fail();
   const ordered = new Array(images.length);
+  let directory;
   for (const image of images) {
     const index = __domAttr(image, 'data-index');
-    if (!/^(?:0|[1-9]\d{0,3})$/.test(index) || Number(index) >= images.length || ordered[index]) return fail();
+    if (!/^(?:0|[1-9]\d{0,3})$/.test(index) || Number(index) >= images.length || ordered[index] !== undefined) return fail();
     const url = __domAttr(image, 'data-src') || __domAttr(image, 'src');
     if (!url || url.length > 4096) return fail();
+    // 站点把推荐封面也编入页码，正文只在 scomic 路径。
+    if (isCover(url)) {
+      ordered[index] = null;
+      continue;
+    }
+    const match = pageImage.exec(url);
+    if (!match || !slugs.includes(match[1])) return fail();
+    const path = match[1] + '/' + match[2];
+    if (directory && directory !== path) return fail();
+    directory = path;
+    // 脚本只看得到页面标记。普通地址返回的假成功图片由宿主在取得字节后核验。
+    if (placeholder.test(match[2] + match[3]) || match[3].toLowerCase() === qrBanner ||
+        __domAttr(image, 'data-sha256')?.toLowerCase() === qrBanner) return fail();
     ordered[index] = url;
   }
-  const pages = new Set();
-  for (const url of ordered) {
-    // 站点把推荐封面也编入页码，正文只在 scomic 路径。
-    if (isCover(url)) continue;
-    if (!/^https:\/\/s[12]\.bzcdn\.net\/scomic\/(?:[\w-]+\/)+[\w-]+\.(?:jpg|jpeg|png|webp)$/.test(url)) return fail();
-    pages.add(url);
-  }
-  return pages.size && pages.size < 10000 ? done([...pages]) : fail();
+  const pages = new Set(ordered.filter(Boolean));
+  return pages.size ? done([...pages]) : fail();
 };
 
 defineMangaSource({

@@ -6,7 +6,7 @@
       "requests": [
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comics?limit=21&offset=0&ordering=-popular&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comics?limit=21&offset=0&ordering=-popular&_update=true",
           "headers": {
             "accept": "application/json",
             "origin": "https://2025copy.com",
@@ -22,7 +22,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/search/comic?limit=21&offset=0&q=%E7%A4%BA%E4%BE%8B&_update=true",
+          "url": "https://api.copy5000.com/api/v3/search/comic?limit=21&offset=0&q=%E7%A4%BA%E4%BE%8B&_update=true",
           "headers": {
             "accept": "application/json",
             "platform": "1"
@@ -34,7 +34,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic2/demo-book",
+          "url": "https://api.copy5000.com/api/v3/comic2/demo-book",
           "headers": {
             "accept": "application/json",
             "platform": "1"
@@ -46,7 +46,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic2/demo-book",
+          "url": "https://api.copy5000.com/api/v3/comic2/demo-book",
           "headers": {
             "accept": "application/json",
             "platform": "1"
@@ -58,7 +58,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/demo-book/group/default/chapters?limit=100&offset=0&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/demo-book/group/default/chapters?limit=100&offset=0&_update=true",
           "headers": {
             "accept": "application/json",
             "platform": "1"
@@ -70,7 +70,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/demo-book/group/tankobon/chapters?limit=100&offset=0&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/demo-book/group/tankobon/chapters?limit=100&offset=0&_update=true",
           "headers": {
             "accept": "application/json",
             "platform": "1"
@@ -82,14 +82,14 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/demo-book/chapter2/ch-001",
+          "url": "https://api.copy5000.com/api/v3/comic/demo-book/chapter2/ch-001",
           "headers": {
             "accept": "application/json",
             "platform": "1"
           },
           "response": {
             "status": 200,
-            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sd.mangafunb.fun/d/demo/p2.jpg.c800x.jpg\"},{\"url\":\"https://sd.mangafunb.fun/d/demo/p1.jpg.c800x.jpg\"}],\"words\":[1,0]}}}"
+            "body": "{\"code\":200,\"results\":{\"comic\":{\"path_word\":\"demo-book\"},\"chapter\":{\"uuid\":\"ch-001\",\"contents\":[{\"url\":\"https://sd.mangafunb.fun/d/demo/p2.jpg.c800x.jpg\"},{\"url\":\"https://sd.mangafunb.fun/d/demo/p1.jpg.c800x.jpg\"}],\"words\":[1,0]}}}"
           }
         }
       ],
@@ -171,7 +171,7 @@
       "calls": [
         {
           "method": "latest",
-          "input": {"cursor": "21"},
+          "input": {"cursor": "21", "preferences": {"apiHost": "api.copy4000.com"}},
           "expect": {"items": [{"key": "last-book", "title": "末页新作"}], "nextCursor": null}
         },
         {
@@ -211,7 +211,7 @@
       "requests": [
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic2/paged",
+          "url": "https://api.copy5000.com/api/v3/comic2/paged",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"groups\":{\"default\":{\"name\":\"正篇\",\"count\":3}}}}"
@@ -219,7 +219,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=0&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=0&_update=true",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"total\":3,\"offset\":0,\"list\":[{\"uuid\":\"a\",\"name\":\"启程🌙\",\"datetime_created\":\"2026-01-02\"},{\"uuid\":\"b\",\"name\":\"次日\",\"datetime_created\":\"2026-01-02\"}]}}"
@@ -227,7 +227,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=2&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/paged/group/default/chapters?limit=100&offset=2&_update=true",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"total\":3,\"offset\":2,\"list\":[{\"uuid\":\"c\",\"name\":\"归来\"}]}}"
@@ -235,7 +235,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic2/broken",
+          "url": "https://api.copy5000.com/api/v3/comic2/broken",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"groups\":{}}}"
@@ -243,7 +243,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=0&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=0&_update=true",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"total\":2,\"list\":[{\"uuid\":\"a\",\"name\":\"首章\"}]}}"
@@ -251,7 +251,7 @@
         },
         {
           "method": "GET",
-          "url": "https://api.copy4000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=1&_update=true",
+          "url": "https://api.copy5000.com/api/v3/comic/broken/group/default/chapters?limit=100&offset=1&_update=true",
           "response": {
             "status": 200,
             "body": "{\"code\":200,\"results\":{\"total\":2,\"offset\":1,\"list\":[]}}"
@@ -273,6 +273,172 @@
           "input": {"mangaKey": "broken"},
           "failure": "corrupt"
         }
+      ]
+    },
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.mangacopy.com/api/v3/comic2/demo",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"groups\":{\"default\":{\"name\":\"正篇\",\"count\":2}}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangacopy.com/api/v3/comic/demo/group/default/chapters?limit=100&offset=0&_update=true",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"total\":2,\"list\":[{\"uuid\":\"ch-056a\",\"name\":\"第56话\",\"size\":44,\"datetime_created\":\"2026-01-02\"},{\"uuid\":\"ch-056b\",\"name\":\"第56话\",\"size\":2,\"datetime_created\":\"2026-01-03\"}]}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.mangacopy.com/api/v3/comic/demo/chapter2/ch-056b",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"uuid\":\"ch-056b\",\"comic_path_word\":\"demo\",\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}]}}}"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "chapters",
+          "input": {"mangaKey": "demo", "preferences": {"apiHost": "api.mangacopy.com"}},
+          "expect": [
+            {"key": "ch-056a", "title": "第56话", "scanlator": "正篇", "uploadDate": 1767312000000},
+            {"key": "ch-056b", "title": "第56话", "scanlator": "正篇", "uploadDate": 1767398400001}
+          ]
+        },
+        {
+          "method": "pages",
+          "input": {"mangaKey": "demo", "chapterKey": "ch-056b", "preferences": {"apiHost": "api.mangacopy.com"}},
+          "expect": ["https://sz.mangafunb.fun/demo/2.jpg", "https://sz.mangafunb.fun/demo/1.jpg"]
+        }
+      ]
+    },
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/missing-index",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}],\"words\":[1]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/duplicate-index",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}],\"words\":[1,1]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/fractional-index",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}],\"words\":[1,0.5]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/null-order",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}],\"words\":null}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/text-index",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}],\"words\":[\"1\",0]}}}"
+          }
+        }
+      ],
+      "calls": [
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "missing-index"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "duplicate-index"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "fractional-index"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "null-order"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "text-index"}, "failure": "corrupt"}
+      ]
+    },
+    {
+      "source": "copymanga",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/wrong-comic",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"comic\":{\"path_word\":\"other\"},\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/wrong-chapter",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"uuid\":\"another\",\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/empty-url",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/other-host",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun.example.org/2.jpg\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/no-path",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/2.jpg\"},{\"url\":\"https://sz.mangafunb.fun/\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/invalid-path",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":{\"chapter\":{\"contents\":[{\"url\":\"https://sz.mangafunb.fun/demo/1.jpg\"},{\"url\":\"https://sz.mangafunb.fun/demo/%2e%2e/other/2.jpg\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://api.copy5000.com/api/v3/comic/demo/chapter2/broken-json",
+          "response": {
+            "status": 200,
+            "body": "{\"code\":200,\"results\":"
+          }
+        }
+      ],
+      "calls": [
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "wrong-comic"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "wrong-chapter"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "empty-url"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "other-host"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "no-path"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "invalid-path"}, "failure": "corrupt"},
+        {"method": "pages", "input": {"mangaKey": "demo", "chapterKey": "broken-json"}, "failure": "corrupt"}
       ]
     }
   ]

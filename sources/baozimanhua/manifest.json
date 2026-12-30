@@ -1,7 +1,7 @@
 {
   "id": "community.zh.baozimanhua",
   "name": "包子漫画",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -9,6 +9,38 @@
     {
       "origin": "https://tw.webmota.com",
       "pathPrefix": "/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cn.webmota.com",
+      "pathPrefix": "/api/bzmhq/amp_comic_list",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cn.webmota.com",
+      "pathPrefix": "/list/new",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cn.webmota.com",
+      "pathPrefix": "/search",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "metadata"
+    },
+    {
+      "origin": "https://cn.webmota.com",
+      "pathPrefix": "/comic/",
       "methods": [
         "GET"
       ],
@@ -101,11 +133,13 @@
           "defaultValue": "tw.webmota.com",
           "options": [
             "tw.webmota.com",
+            "cn.webmota.com",
             "www.baozimh.com",
             "tw.twmanga.com"
           ],
           "optionLabels": {
             "tw.webmota.com": "主线路 webmota（默认）",
+            "cn.webmota.com": "备用线路 webmota（简中站）",
             "www.baozimh.com": "备用线路 baozimh",
             "tw.twmanga.com": "备用线路 twmanga"
           },
@@ -260,6 +294,16 @@
               }
             },
             {
+              "value": "cn.webmota.com",
+              "probeUri": "https://cn.webmota.com/list/new",
+              "method": "GET",
+              "purpose": "metadata",
+              "headers": {
+                "accept": "text/html",
+                "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
+              }
+            },
+            {
               "value": "www.baozimh.com",
               "probeUri": "https://www.baozimh.com/list/new",
               "method": "GET",
@@ -325,18 +369,11 @@
           "options": [
             {
               "value": "s1.baozicdn.com",
-              "probeUri": "https://s1.baozicdn.com/scomic/probe.jpg",
+              "probeUri": "https://s1.baozicdn.com/baozimhapp/cover/zaichaoshihoumenxiyandeerren-dizhu.jpg",
               "method": "GET",
               "purpose": "image",
               "expectedStatuses": [
-                200,
-                204,
-                301,
-                302,
-                303,
-                307,
-                308,
-                404
+                200
               ],
               "headers": {
                 "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
@@ -344,18 +381,11 @@
             },
             {
               "value": "s.baozicdn.com",
-              "probeUri": "https://s.baozicdn.com/scomic/probe.jpg",
+              "probeUri": "https://s.baozicdn.com/baozimhapp/cover/zaichaoshihoumenxiyandeerren-dizhu.jpg",
               "method": "GET",
               "purpose": "image",
               "expectedStatuses": [
-                200,
-                204,
-                301,
-                302,
-                303,
-                307,
-                308,
-                404
+                200
               ],
               "headers": {
                 "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
@@ -363,18 +393,11 @@
             },
             {
               "value": "s1.bzcdn.net",
-              "probeUri": "https://s1.bzcdn.net/scomic/probe.jpg",
+              "probeUri": "https://s1.bzcdn.net/baozimhapp/cover/zaichaoshihoumenxiyandeerren-dizhu.jpg",
               "method": "GET",
               "purpose": "image",
               "expectedStatuses": [
-                200,
-                204,
-                301,
-                302,
-                303,
-                307,
-                308,
-                404
+                200
               ],
               "headers": {
                 "user-agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
