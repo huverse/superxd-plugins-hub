@@ -6,7 +6,7 @@
       "requests": [
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -19,7 +19,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -32,7 +32,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -45,7 +45,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -58,7 +58,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -82,7 +82,12 @@
                 "tags": [
                   "冒险"
                 ],
-                "cover": "https://public.komiic.com/comics/demo/cover.webp",
+                "cover": {
+                  "url": "https://public.komiic.cc/comics/demo/cover.webp",
+                  "alternates": [
+                    "https://public.komiic.com/comics/demo/cover.webp"
+                  ]
+                },
                 "status": "ongoing"
               }
             ],
@@ -103,7 +108,12 @@
                 "tags": [
                   "冒险"
                 ],
-                "cover": "https://public.komiic.com/comics/demo/cover.webp",
+                "cover": {
+                  "url": "https://public.komiic.cc/comics/demo/cover.webp",
+                  "alternates": [
+                    "https://public.komiic.com/comics/demo/cover.webp"
+                  ]
+                },
                 "status": "ongoing"
               }
             ],
@@ -122,7 +132,12 @@
             "tags": [
               "冒险"
             ],
-            "cover": "https://public.komiic.com/comics/demo/cover.webp",
+            "cover": {
+              "url": "https://public.komiic.cc/comics/demo/cover.webp",
+              "alternates": [
+                "https://public.komiic.com/comics/demo/cover.webp"
+              ]
+            },
             "status": "ongoing",
             "description": "云端的来信。\n等待回音。"
           }
@@ -164,15 +179,15 @@
           },
           "expect": [
             {
-              "url": "https://komiic.com/api/image/img-b?comicId=71&chapterId=105",
+              "url": "https://komiic.cc/api/image/img-b?comicId=71&chapterId=105",
               "headers": {
-                "Referer": "https://komiic.com/comic/71/chapter/105/images/all"
+                "Referer": "https://komiic.cc/comic/71/chapter/105/images/all"
               }
             },
             {
-              "url": "https://komiic.com/api/image/img-a?comicId=71&chapterId=105",
+              "url": "https://komiic.cc/api/image/img-a?comicId=71&chapterId=105",
               "headers": {
-                "Referer": "https://komiic.com/comic/71/chapter/105/images/all"
+                "Referer": "https://komiic.cc/comic/71/chapter/105/images/all"
               }
             }
           ]
@@ -184,7 +199,7 @@
       "requests": [
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -197,7 +212,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -441,7 +456,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -454,7 +469,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -467,7 +482,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.cc/api/query",
+          "url": "https://komiic.com/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -480,9 +495,9 @@
         },
         {
           "method": "GET",
-          "url": "https://komiic.cc/api/image/img-c",
+          "url": "https://komiic.com/api/image/img-c",
           "headers": {
-            "referer": "https://komiic.cc/comic/71/chapter/105/images/all"
+            "referer": "https://komiic.com/comic/71/chapter/105/images/all"
           },
           "response": {
             "status": 200,
@@ -551,14 +566,14 @@
             "mangaKey": "71",
             "chapterKey": "105",
             "preferences": {
-              "siteHost": "komiic.cc"
+              "siteHost": "komiic.com"
             }
           },
           "expect": [
             {
-              "url": "https://komiic.cc/api/image/img-c?comicId=71&chapterId=105",
+              "url": "https://komiic.com/api/image/img-c?comicId=71&chapterId=105",
               "headers": {
-                "Referer": "https://komiic.cc/comic/71/chapter/105/images/all"
+                "Referer": "https://komiic.com/comic/71/chapter/105/images/all"
               }
             }
           ]
@@ -566,7 +581,7 @@
         {
           "method": "image",
           "input": {
-            "url": "https://komiic.cc/api/image/img-c?comicId=71&chapterId=105"
+            "url": "https://komiic.com/api/image/img-c?comicId=71&chapterId=105"
           },
           "expect": {
             "bytes": 69,
@@ -580,7 +595,7 @@
       "requests": [
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -926,7 +941,7 @@
       "requests": [
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -939,7 +954,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -952,7 +967,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -965,7 +980,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -978,7 +993,7 @@
         },
         {
           "method": "POST",
-          "url": "https://komiic.com/api/query",
+          "url": "https://komiic.cc/api/query",
           "headers": {
             "accept": "application/json",
             "content-type": "application/json; charset=utf-8"
@@ -1048,6 +1063,96 @@
             "mangaKey": "71"
           },
           "failure": "rateLimited"
+        }
+      ]
+    },
+    {
+      "source": "komiic",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://komiic.com/api/query",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json; charset=utf-8"
+          },
+          "body": "{\"query\":\"query searchComicAndAuthorQuery($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics { id title imageUrl status authors { name } categories { name } } } }\",\"variables\":{\"keyword\":\"云 + 信\"}}",
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"searchComicsAndAuthors\":{\"comics\":[{\"id\":\"71\",\"title\":\"云中信\",\"imageUrl\":\"https://public.komiic.cc/comics/demo/cover.png\"},{\"id\":\"73\",\"title\":\"无图\",\"imageUrl\":\"https://public.komiic.cc.example/comics/demo/cover.png\"}]}}}"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://public.komiic.com/comics/demo/cover.png",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOQME8GAAEdALNUT49bAAAAAElFTkSuQmCC"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://public.komiic.cc/comics/demo/cover.png",
+          "response": {
+            "status": 200,
+            "headers": {
+              "content-type": "image/png"
+            },
+            "bodyBase64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGOQME8GAAEdALNUT49bAAAAAElFTkSuQmCC"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "云 + 信",
+            "preferences": {
+              "siteHost": "komiic.com"
+            }
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "71",
+                "title": "云中信",
+                "cover": {
+                  "url": "https://public.komiic.com/comics/demo/cover.png",
+                  "alternates": [
+                    "https://public.komiic.cc/comics/demo/cover.png"
+                  ]
+                }
+              },
+              {
+                "key": "73",
+                "title": "无图"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://public.komiic.com/comics/demo/cover.png"
+          },
+          "expect": {
+            "bytes": 69,
+            "sha256": "cad7952b9488473a46ebd046c6c3196707f1e33e8d6692a0054adfc1e9e6e45c"
+          }
+        },
+        {
+          "method": "image",
+          "input": {
+            "url": "https://public.komiic.cc/comics/demo/cover.png"
+          },
+          "expect": {
+            "bytes": 69,
+            "sha256": "cad7952b9488473a46ebd046c6c3196707f1e33e8d6692a0054adfc1e9e6e45c"
+          }
         }
       ]
     }

@@ -16,7 +16,7 @@ const cases = [
     'copy20.com', 'www.copy20.com',
   ]],
   ['sources/baozimanhua', '/comic/', 'demo-manga', [
-    'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
+    'cn.webmota.com', 'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
   ]],
   ['sources/hipmh', '/works/', 'demo-book', ['m.hipmh.com', 'hipmh.com']],
   ['sources/manwayuplus', '/comic/', '42', manwaSites],
@@ -62,6 +62,7 @@ for (const [folder, path, key, sites] of cases) {
         const longest = source.stableId === 'manwayuplus' ? '2147483647' : 'x'.repeat(512);
         check(origin + ':443' + path + longest, { mangaKey: longest });
         check((origin + path + key + '?ref=').padEnd(4097, 'x'), null);
+        check(origin + path + key + '?ref=\u0000', null);
       }
       if (source.stableId === 'manwayuplus') {
         for (const bad of ['0', '01', '-1', '+1', '1.5', '2147483648', '42/1', '42/../1', '%34%32',
@@ -87,7 +88,57 @@ for (const [folder, path, key, sites] of cases) {
   });
 }
 
-test('漫蛙2Plus 分类直连主站，作品接口跟随线路，图床权限仅用于正文', () => {
+test('主站、API 与封面线路按偏好顺序探测，包子封面探针只接受成功响应', () => {
+  for (const [folder, preferenceId, primary, backup] of [
+    ['baozimanhua', 'siteHost', 'cn.webmota.com', 'tw.webmota.com'],
+    ['baozimanhua', 'coverHost', 's1.baozicdn.com', 's.baozicdn.com'],
+    ['komiic', 'siteHost', 'komiic.cc', 'komiic.com'],
+    ['copymanga', 'apiHost', 'api.copy5000.com', 'api.mangacopy.com'],
+    ['manwayuplus', 'imageHost', 'tu.mwzu.cc', 'fm.mwtt.cc'],
+  ]) {
+    const { source } = loadSource('sources/' + folder);
+    const preference = source.preferences.find(field => field.id === preferenceId);
+    const routes = source.routes.find(route => route.prefId === preferenceId).options;
+    assert.equal(preference.defaultValue, primary);
+    assert.deepEqual(preference.options.slice(0, 2), [primary, backup]);
+    assert.deepEqual(routes.map(route => route.value), preference.options);
+    for (const route of routes) {
+      const probe = new URL(route.probeUri);
+      assert.equal(probe.origin, 'https://' + route.value);
+      if (preferenceId === 'coverHost') {
+        assert.match(probe.pathname, /^\/baozimhapp\/cover\/[\w-]+\.jpg$/);
+        assert.deepEqual(route.expectedStatuses, [200]);
+      }
+    }
+  }
+});
+
+test('包子漫画五个书目入口默认走简中站，保留手选台湾站', () => {
+  const { entry } = loadSource('sources/baozimanhua');
+  for (const [preferences, host] of [
+    [undefined, 'cn.webmota.com'],
+    [{ siteHost: 'tw.webmota.com' }, 'tw.webmota.com'],
+  ]) {
+    const origin = 'https://' + host;
+    const input = { mangaKey: 'island', query: 'island', preferences };
+    for (const [method, path] of [
+      ['popular', '/api/bzmhq/amp_comic_list'],
+      ['latest', '/list/new'],
+      ['search', '/search'],
+      ['details', '/comic/island'],
+      ['chapters', '/comic/island'],
+    ]) {
+      const { type, plan } = entry[method](input, null);
+      assert.equal(type, 'NeedHttp', method);
+      assert.equal(plan.method, 'GET');
+      const url = new URL(plan.uri);
+      assert.equal(url.origin + url.pathname, origin + path, method);
+      if (method === 'popular') assert.equal(url.searchParams.get('__amp_source_origin'), origin);
+    }
+  }
+});
+
+test('漫蛙2Plus 分类直连主站，作品接口跟随线路，图床权限仅用于封面和正文', () => {
   const { manifest, source, entry } = loadSource('sources/manwayuplus');
   const apiHosts = source.preferences.find(field => field.id === 'apiHost').options;
   const imageHosts = source.preferences.find(field => field.id === 'imageHost').options;
@@ -225,6 +276,7 @@ const extraLinkCases = [
   ['sources/komiic', ['https://komiic.com/comic/1696', 'https://komiic.cc:443/comic/1696/?ref=1#top'], '1696', [
     'http://komiic.com/comic/1696', 'https://komiic.com/comic/0', 'https://komiic.com/comic/1696/chapter/1',
     'https://evil.komiic.com/comic/1696', 'https://komiic.com:8443/comic/1696',
+    'https://public.komiic.cc/comic/1696', 'https://public.komiic.com/comic/1696',
   ]],
   ['sources/mangadex', [
     'https://mangadex.org/title/77bee52c-d2d6-44ad-a33a-1734c1fe696a',

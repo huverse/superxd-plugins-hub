@@ -1,11 +1,12 @@
-const HOSTS = ['komiic.com', 'komiic.cc'];
+const HOSTS = ['komiic.cc', 'komiic.com'];
 const PAGE_SIZE = 24;
 const COMIC_FIELDS = 'id title imageUrl status authors { name } categories { name }';
-const COVER = /^https:\/\/public\.komiic\.com\/comics\/[\w-]{1,128}\/cover\.(?:jpe?g|webp|png)$/i;
+const COVER = /^https:\/\/public\.komiic\.(?:cc|com)(\/comics\/[\w-]{1,128}\/cover\.(?:jpe?g|webp|png))$/i;
 const done = value => ({ type: 'Done', value });
 const fail = (code = 'corrupt') => ({ type: 'Fail', code });
 const isId = value => typeof value === 'string' && /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value));
-const origin = input => 'https://' + (HOSTS.includes(input.preferences?.siteHost) ? input.preferences.siteHost : HOSTS[0]);
+const siteHost = input => HOSTS.includes(input.preferences?.siteHost) ? input.preferences.siteHost : HOSTS[0];
+const origin = input => 'https://' + siteHost(input);
 
 // 每组最多 40 项。保留 allCategory 的稳定 ID，组合筛选由站点求交集。
 const choice = (id, label, type, entries, hint) => ({
@@ -88,7 +89,7 @@ const names = rows => Array.isArray(rows)
   ? [...new Set(rows.slice(0, 64).map(row => clean(row?.name, 80)).filter(Boolean))]
   : [];
 
-const book = row => {
+const book = (row, host) => {
   if (!isId(row?.id)) return null;
   const title = clean(row.title, 256);
   if (!title) return null;
@@ -97,19 +98,24 @@ const book = row => {
   const tags = names(row.categories);
   if (author) item.author = author;
   if (tags.length) item.tags = tags;
-  if (typeof row.imageUrl === 'string' && COVER.test(row.imageUrl)) item.cover = row.imageUrl;
+  const coverPath = typeof row.imageUrl === 'string' && COVER.exec(row.imageUrl)?.[1];
+  if (coverPath) {
+    // 两个原生图床使用同一路径，旧版宿主只读取所选线路对应的 url。
+    const coverUrl = domain => 'https://public.' + domain + coverPath;
+    item.cover = { url: coverUrl(host), alternates: HOSTS.filter(domain => domain !== host).map(coverUrl) };
+  }
   if (row.status === 'ONGOING') item.status = 'ongoing';
   if (row.status === 'END') item.status = 'completed';
   return item;
 };
 
-const catalog = (rows, offset) => {
+const catalog = (rows, host, offset) => {
   const paged = offset !== undefined;
   if (!Array.isArray(rows) || rows.length > (paged ? PAGE_SIZE + 1 : 500)) return fail();
   const items = new Map();
   const more = paged && rows.length > PAGE_SIZE;
   for (const row of more ? rows.slice(0, PAGE_SIZE) : rows) {
-    const item = book(row);
+    const item = book(row, host);
     if (!item) return fail();
     if (!items.has(item.key)) items.set(item.key, item);
   }
@@ -117,7 +123,7 @@ const catalog = (rows, offset) => {
 };
 
 const browse = defaultOrder => (input, state) => {
-  if (state !== null) return readData(input.response, data => catalog(data.comics, state.offset));
+  if (state !== null) return readData(input.response, data => catalog(data.comics, siteHost(input), state.offset));
   const selected = input.filters || {};
   const offset = input.cursor ? Number(input.cursor) : 0;
   if (!Number.isSafeInteger(offset) || offset < 0 || offset > 2147483647 - PAGE_SIZE) return fail();
@@ -142,7 +148,7 @@ const browse = defaultOrder => (input, state) => {
 };
 
 const search = (input, state) => {
-  if (state !== null) return readData(input.response, data => catalog(data.searchComicsAndAuthors?.comics));
+  if (state !== null) return readData(input.response, data => catalog(data.searchComicsAndAuthors?.comics, siteHost(input)));
   const keyword = clean(input.query, 200);
   if (!keyword || input.cursor) return done({ items: [], nextCursor: null });
   return queryApi(input, 'query searchComicAndAuthorQuery($keyword: String!) { ' +
@@ -156,7 +162,7 @@ const details = (input, state) => {
       COMIC_FIELDS + ' description } }', { comicId: input.mangaKey });
   }
   return readData(input.response, data => {
-    const item = book(data.comicById);
+    const item = book(data.comicById, siteHost(input));
     if (item?.key !== input.mangaKey) return fail();
     const description = clean(data.comicById.description, 4096, true);
     if (description) item.description = description;

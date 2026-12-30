@@ -1,7 +1,7 @@
 {
   "id": "community.zh.komiic",
   "name": "Komiic",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "apiVersion": 1,
   "minAppBuild": 0,
   "license": "MIT",
@@ -55,6 +55,14 @@
       "purpose": "image"
     },
     {
+      "origin": "https://public.komiic.cc",
+      "pathPrefix": "/comics/",
+      "methods": [
+        "GET"
+      ],
+      "purpose": "image"
+    },
+    {
       "origin": "https://public.komiic.com",
       "pathPrefix": "/comics/",
       "methods": [
@@ -90,15 +98,15 @@
           "label": "主站线路",
           "type": "choice",
           "options": [
-            "komiic.com",
-            "komiic.cc"
+            "komiic.cc",
+            "komiic.com"
           ],
           "optionLabels": {
-            "komiic.com": "主线路 komiic.com",
-            "komiic.cc": "备用线路 komiic.cc"
+            "komiic.cc": "主线路 komiic.cc",
+            "komiic.com": "备用线路 komiic.com"
           },
-          "hint": "书目、章节和正文图片均使用所选线路。",
-          "defaultValue": "komiic.com"
+          "hint": "书目、章节和正文图片使用所选线路，封面优先使用对应图床。",
+          "defaultValue": "komiic.cc"
         }
       ],
       "filters": [
@@ -316,8 +324,8 @@
           "kind": "site",
           "options": [
             {
-              "value": "komiic.com",
-              "probeUri": "https://komiic.com/comic/1",
+              "value": "komiic.cc",
+              "probeUri": "https://komiic.cc/comic/1",
               "method": "GET",
               "purpose": "metadata",
               "expectedStatuses": [
@@ -325,8 +333,8 @@
               ]
             },
             {
-              "value": "komiic.cc",
-              "probeUri": "https://komiic.cc/comic/1",
+              "value": "komiic.com",
+              "probeUri": "https://komiic.com/comic/1",
               "method": "GET",
               "purpose": "metadata",
               "expectedStatuses": [

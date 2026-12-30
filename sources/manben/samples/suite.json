@@ -444,6 +444,202 @@
           "failure": "corrupt"
         }
       ]
+    },
+    {
+      "source": "manben",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到2条</div><div class=\"bookList_2\"><div class=\"item\"><p class=\"title\"><a href=\"/mh-sea/\">蓝海</a></p></div></div><div class=\"pager\"><a>下一页</a></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=2&title=Super+no+Ura&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到2条</div><div class=\"bookList_2\"><div class=\"item\"><p class=\"title\"><a href=\"/mh-moon/\">蓝月</a></p></div></div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super++no+Ura&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=%E8%93%9D%E6%B5%B7++%E6%98%9F%E6%9C%88+%E8%BF%9C%E6%B4%8B+%E6%97%85%E8%A1%8C&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura+%E6%98%9F&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div></div>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura%2B+de&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到0条</div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura de Yani Suu Futari"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "mh-sea",
+                "title": "蓝海"
+              }
+            ],
+            "nextCursor": "2"
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura de Yani Suu Futari",
+            "cursor": "2"
+          },
+          "expect": {
+            "items": [
+              {
+                "key": "mh-moon",
+                "title": "蓝月"
+              }
+            ],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "  Super   no\tUra de "
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "Super  no Ura"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "蓝海  星月 远洋 旅行"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura 星"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura+ de"
+          },
+          "expect": {
+            "items": [],
+            "nextCursor": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "manben",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura&language=1",
+          "response": {
+            "status": 404,
+            "body": "请求失败"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=Super+no+Ura&language=1",
+          "response": {
+            "status": 500,
+            "body": "请求失败"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manben.com/search?page=1&title=test&language=1",
+          "response": {
+            "status": 200,
+            "body": "<div class=\"mainSearch\"><div class=\"topBar\">共找到-1条</div></div>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura de"
+          },
+          "failure": "network"
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "Super no Ura de"
+          },
+          "failure": "network"
+        },
+        {
+          "method": "search",
+          "input": {
+            "query": "test"
+          },
+          "failure": "corrupt"
+        }
+      ]
     }
   ]
 }

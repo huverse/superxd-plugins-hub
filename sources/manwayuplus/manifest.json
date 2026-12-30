@@ -1,7 +1,7 @@
 {
   "id": "community.zh.manwayuplus",
   "name": "漫蛙2Plus",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "apiVersion": 1,
   "minAppBuild": 20001,
   "license": "MIT",
@@ -151,7 +151,7 @@
       "purpose": "image"
     },
     {
-      "origin": "https://tu.mhttu.cc",
+      "origin": "https://fm.mwtt.cc",
       "pathPrefix": "/en_images/",
       "methods": [
         "GET"
@@ -159,7 +159,7 @@
       "purpose": "image"
     },
     {
-      "origin": "https://fm.mwtt.cc",
+      "origin": "https://tu.mhttu.cc",
       "pathPrefix": "/en_images/",
       "methods": [
         "GET"
@@ -233,20 +233,20 @@
           "type": "choice",
           "options": [
             "tu.mwzu.cc",
-            "tu.mhttu.cc",
             "fm.mwtt.cc",
+            "tu.mhttu.cc",
             "svip.mwtt.cc",
             "mg.mwre.cc"
           ],
           "optionLabels": {
             "tu.mwzu.cc": "高速源",
-            "tu.mhttu.cc": "站点原图",
             "fm.mwtt.cc": "备用源一",
+            "tu.mhttu.cc": "站点原图",
             "svip.mwtt.cc": "稳定源",
             "mg.mwre.cc": "备用源二"
           },
           "defaultValue": "tu.mwzu.cc",
-          "hint": "用于封面和正文图。稳定源或备用源二超时时，可切回高速源或站点原图。"
+          "hint": "用于封面和正文图。高速源超时时，可切换到备用源一。"
         },
         {
           "id": "chineseVariant",
@@ -518,8 +518,8 @@
               }
             },
             {
-              "value": "tu.mhttu.cc",
-              "probeUri": "https://tu.mhttu.cc/en_images/probe.jpg",
+              "value": "fm.mwtt.cc",
+              "probeUri": "https://fm.mwtt.cc/en_images/probe.jpg",
               "method": "GET",
               "purpose": "image",
               "expectedStatuses": [
@@ -537,8 +537,8 @@
               }
             },
             {
-              "value": "fm.mwtt.cc",
-              "probeUri": "https://fm.mwtt.cc/en_images/probe.jpg",
+              "value": "tu.mhttu.cc",
+              "probeUri": "https://tu.mhttu.cc/en_images/probe.jpg",
               "method": "GET",
               "purpose": "image",
               "expectedStatuses": [

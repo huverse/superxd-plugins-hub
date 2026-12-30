@@ -2,7 +2,7 @@ const PAGE_SIZE = 21;
 const CHAPTER_LIMIT = 100;
 const MAX_CHAPTER_PAGES = 19;
 const MAX_CONT_BYTES = 54 * 1024;
-const ALLOWED_HOSTS = ['api.copy4000.com', 'api.copy5000.com', 'api.copy3000.com', 'api.2026copy.com', 'api.mangacopy.com'];
+const ALLOWED_HOSTS = ['api.copy5000.com', 'api.mangacopy.com', 'api.copy4000.com', 'api.copy3000.com', 'api.2026copy.com'];
 const ALLOWED_LINK_HOSTS = ALLOWED_HOSTS.concat([
   '2025copy.com', 'www.2025copy.com', 'mangacopy.com', 'www.mangacopy.com',
   'copy20.com', 'www.copy20.com',
@@ -50,15 +50,15 @@ const resolutionOf = prefs =>
     ? prefs.resolution
     : '1500';
 
-const hostOf = url => {
-  const m = /^https:\/\/([a-z0-9.-]+)(?::443)?(?:[/?]|$)/i.exec(url);
-  return m ? m[1].toLowerCase() : '';
-};
-
 const isAllowedImage = url => {
-  if (typeof url !== 'string' || !url.startsWith('https://') || url.length > 4096) return false;
-  const host = hostOf(url);
-  if (!host) return false;
+  if (typeof url !== 'string' || url.length > 4096 || /[\s\x00-\x1f\x7f\\#]|%(?![\da-f]{2})/i.test(url)) return false;
+  const match = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*)(?::443)?(\/[^?]+)(?:\?.*)?$/i.exec(url);
+  if (!match) return false;
+  const host = match[1].toLowerCase();
+  const path = match[2];
+  // 在宿主解析 URI、折叠点段之前拦截空文件名和路径穿越，查询参数不参与路径判断。
+  if (path.endsWith('/') || path.includes('//') ||
+      /\/\.{1,2}(?:[;/]|$)|%(?:[01][\da-f]|25|2e|2f|3b|5c|7f)/i.test(path)) return false;
   return IMAGE_HOSTS.includes(host) || IMAGE_SUFFIXES.some(suffix => host.endsWith(suffix));
 };
 
@@ -98,7 +98,12 @@ const parseEnvelope = input => {
   if (!input.response || typeof input.response.body !== 'string') return null;
   if (input.response.status === 429) return { rateLimited: true };
   if (input.response.status < 200 || input.response.status >= 300) return { badStatus: input.response.status };
-  const parsed = JSON.parse(input.response.body);
+  let parsed;
+  try {
+    parsed = JSON.parse(input.response.body);
+  } catch {
+    return null;
+  }
   if (!parsed || typeof parsed !== 'object') return null;
   if (parsed.code === 210 || parsed.code === 429) return { rateLimited: true };
   if (parsed.code !== 200 || !parsed.results || typeof parsed.results !== 'object') return null;
@@ -364,26 +369,32 @@ const pages = (input, state) => {
   if (!env) return fail('corrupt');
   if (env.rateLimited) return fail('rateLimited');
   if (env.badStatus) return fail('network');
-  const chapter = env.results.chapter;
+  const { chapter, comic } = env.results;
   if (!Array.isArray(chapter?.contents) || !chapter.contents.length || chapter.contents.length >= 10000) return fail('corrupt');
-  const contents = chapter.contents;
-  const words = Array.isArray(chapter.words) && chapter.words.length === contents.length ? chapter.words : null;
-  const ordered = words
-    ? contents.map((item, i) => [item, words[i]]).sort((a, b) => a[1] - b[1]).map(pair => pair[0])
-    : contents;
-  const res = resolutionOf(prefs);
-  const urls = [];
-  for (const item of ordered) {
-    const u = item && applyResolution(item.url, res);
-    if (u) urls.push(u);
+  if ((comic?.path_word !== undefined && comic.path_word !== mangaKey) ||
+      (chapter.comic_path_word !== undefined && chapter.comic_path_word !== mangaKey) ||
+      (chapter.uuid !== undefined && chapter.uuid !== chapterKey)) return fail('corrupt');
+  const { contents, words } = chapter;
+  if (words !== undefined && (!Array.isArray(words) || words.length !== contents.length ||
+      words.some(word => !Number.isSafeInteger(word) || word < 0) || new Set(words).size !== words.length)) {
+    return fail('corrupt');
   }
-  return urls.length > 0 ? done(urls) : fail('corrupt');
+  const resolution = resolutionOf(prefs);
+  const urls = [];
+  for (const item of contents) {
+    const url = applyResolution(item?.url, resolution);
+    if (!url) return fail('corrupt');
+    urls.push(url);
+  }
+  if (words === undefined) return done(urls);
+  const order = words.map((_, index) => index).sort((a, b) => words[a] - words[b]);
+  return done(order.map(index => urls[index]));
 };
 
 const resolveLink = (input, state) => {
   const url = input.url;
-  if (typeof url !== 'string' || url.length > 4096) return done(null);
-  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#][^\s\\]*)?$/i.exec(url);
+  if (typeof url !== 'string' || url.length > 4096 || /[\s\\\x00-\x1f\x7f]/.test(url)) return done(null);
+  const match = /^https:\/\/([a-z0-9.-]+)(?::443)?\/comic\/([^/?#]+)\/?(?:[?#].*)?$/i.exec(url);
   if (!match || !ALLOWED_LINK_HOSTS.includes(match[1].toLowerCase())) return done(null);
   const mangaKey = match[2];
   if (!SAFE_KEY.test(mangaKey)) return done(null);
