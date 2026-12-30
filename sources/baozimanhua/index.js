@@ -368,10 +368,12 @@ const pages = (input, state) => {
   const body = stripHeadNoise(input.response.body);
   const urls = [];
   const seen = Object.create(null);
-  for (const [tag] of body.matchAll(/<img\s[^<>]*>/gi)) {
+  for (const [tag] of body.matchAll(/<img(?=\s)(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
     const attributes = Object.create(null);
-    for (const match of tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)) {
-      attributes[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4];
+    for (const match of tag.replace(/\/?>$/, '').slice(4).matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g)) {
+      if (match[2] !== undefined || match[3] !== undefined || match[4] !== undefined) {
+        attributes[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4];
+      }
     }
     if (!attributes.class?.split(/\s+/).includes('comic-contain__item')) continue;
     const raw = decodeEntities(attributes['data-src'] ?? attributes.src ?? '').trim();

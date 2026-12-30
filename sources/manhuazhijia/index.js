@@ -149,7 +149,7 @@ const readList = (html, { card, path, page, scope, skipped }) => {
 const verifiedBooks = [
   { id: '166026', key: 'zaichaoshihoumenxiyandeerren', slug: 'zaichaoshihoumenxiyandeerren-dizhu' },
 ];
-const verifiedBook = key => verifiedBooks.find(book => book.id === key || book.key === key);
+const verifiedBook = key => verifiedBooks.find(book => book.id === key || book.key === key || book.slug === key);
 const sameBook = (key, other) => (verifiedBook(key)?.key ?? key) === (verifiedBook(other)?.key ?? other);
 
 // 详情与章节共用完全相同的作品页 GET，支持宿主在一次同步中复用响应。
@@ -219,11 +219,12 @@ const readerSlugs = (root, mangaKey, chapterKey, chapterId) => {
   const cover = __domSelectOne(link, 'img');
   const url = cover !== null && __domAttr(cover, 'src');
   const alias = isCover(url) && /^https:\/\/static-tw\.baozimh\.com\/cover\/([\w-]+)\./.exec(url)?.[1];
-  if (alias && verifiedBooks.some(book => alias === book.key || alias === book.slug)) return null;
-  // 未绑定的数字回链须有匹配的章节 ID，正文目录也必须与请求的拼音键一致。
+  if (alias && verifiedBook(alias)) return null;
+  if (verifiedBook(backKey)) return null;
+  // 未绑定的数字回链统一要求章节 ID 一致，跨键回链仅接受请求的拼音键目录。
+  if (/^[1-9]\d{0,18}$/.test(backKey) && chapterId !== chapterKey) return null;
   if (backKey !== mangaKey) {
-    if (chapterId !== chapterKey || /^\d+$/.test(mangaKey) ||
-        !/^[1-9]\d{0,18}$/.test(backKey) || verifiedBook(backKey)) return null;
+    if (/^\d+$/.test(mangaKey) || !/^[1-9]\d{0,18}$/.test(backKey)) return null;
     return [mangaKey];
   }
   return alias ? [mangaKey, alias] : [mangaKey];

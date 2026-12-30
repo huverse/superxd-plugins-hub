@@ -415,6 +415,22 @@
             "status": 200,
             "body": "<img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/5-demo/1.webp\"><img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/5-demo/baozi-qrcode.webp\">"
           }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb-vdkr.baozimh.com/baozimhapp/comic/chapter/island/0_4.html",
+          "response": {
+            "status": 200,
+            "body": "<img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/5-demo/1.webp\"><img alt=\"2 > 1\" class=\"comic-contain__item\" src=\"https://s2.baozicdn.com.invalid.example/scomic/island/0/5-demo/2.webp\">"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://appgb-vdkr.baozimh.com/baozimhapp/comic/chapter/island/0_4.html",
+          "response": {
+            "status": 200,
+            "body": "<img class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/5-demo/1.webp\"><img alt=\"2 > 1\" class=\"comic-contain__item\" src=\"https://s2.baozicdn.com/scomic/island/0/5-demo/2.webp\">"
+          }
         }
       ],
       "calls": [
@@ -449,6 +465,35 @@
             "chapterKey": "0_4"
           },
           "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "island",
+            "chapterKey": "0_4"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "island",
+            "chapterKey": "0_4"
+          },
+          "expect": [
+            {
+              "url": "https://s2.baozicdn.com/scomic/island/0/5-demo/1.webp",
+              "headers": {
+                "Referer": "https://appgb-vdkr.baozimh.com/"
+              }
+            },
+            {
+              "url": "https://s2.baozicdn.com/scomic/island/0/5-demo/2.webp",
+              "headers": {
+                "Referer": "https://appgb-vdkr.baozimh.com/"
+              }
+            }
+          ]
         }
       ]
     }

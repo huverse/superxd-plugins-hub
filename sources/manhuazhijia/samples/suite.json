@@ -1263,6 +1263,22 @@
             "status": 200,
             "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'>返回</a><div id='reader-container'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/light/0/6-demo/1.jpg'></div></body>"
           }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manhuazhijia.cc/chapter/59",
+          "response": {
+            "status": 200,
+            "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'><img src='https://static-tw.baozimh.com/cover/light.jpg'>返回</a><div id='reader-container'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/light/0/6-demo/1.jpg'></div></body>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manhuazhijia.cc/chapter/59",
+          "response": {
+            "status": 200,
+            "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'>返回</a><div id='reader-container' data-chapter-id='59'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/zaichaoshihoumenxiyandeerren-dizhu/0/6-demo/1.jpg'></div></body>"
+          }
         }
       ],
       "calls": [
@@ -1286,6 +1302,22 @@
           "method": "pages",
           "input": {
             "mangaKey": "light",
+            "chapterKey": "59"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "59"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "zaichaoshihoumenxiyandeerren-dizhu",
             "chapterKey": "59"
           },
           "failure": "corrupt"
