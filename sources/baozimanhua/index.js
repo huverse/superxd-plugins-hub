@@ -370,7 +370,7 @@ const pages = (input, state) => {
   const seen = Object.create(null);
   for (const [tag] of body.matchAll(/<img(?=\s)(?:[^<>"']|"[^"]*"|'[^']*')*>/gi)) {
     const attributes = Object.create(null);
-    for (const match of tag.replace(/\/?>$/, '').slice(4).matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g)) {
+    for (const match of tag.replace(/\/?>$/, '').slice(4).matchAll(/([^\s"'<>=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g)) {
       if (match[2] !== undefined || match[3] !== undefined || match[4] !== undefined) {
         attributes[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4];
       }

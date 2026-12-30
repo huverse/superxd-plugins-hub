@@ -221,8 +221,8 @@ const readerSlugs = (root, mangaKey, chapterKey, chapterId) => {
   const alias = isCover(url) && /^https:\/\/static-tw\.baozimh\.com\/cover\/([\w-]+)\./.exec(url)?.[1];
   if (alias && verifiedBook(alias)) return null;
   if (verifiedBook(backKey)) return null;
-  // 未绑定的数字回链统一要求章节 ID 一致，跨键回链仅接受请求的拼音键目录。
-  if (/^[1-9]\d{0,18}$/.test(backKey) && chapterId !== chapterKey) return null;
+  // 未绑定的纯数字回链统一要求章节 ID 一致，跨键回链仅接受请求的拼音键目录。
+  if (/^\d+$/.test(backKey) && chapterId !== chapterKey) return null;
   if (backKey !== mangaKey) {
     if (/^\d+$/.test(mangaKey) || !/^[1-9]\d{0,18}$/.test(backKey)) return null;
     return [mangaKey];
