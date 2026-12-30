@@ -686,7 +686,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='1' src='stub' data-src='https://s1.bzcdn.net.invalid.example/scomic/x/3.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='1' src='stub' data-src='https://s1.bzcdn.net.invalid.example/scomic/x/3.jpg'></div>"
           }
         },
         {
@@ -698,7 +698,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/../2.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/../2.jpg'></div>"
           }
         },
         {
@@ -710,7 +710,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/%2e%2e/2.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/%2e%2e/2.jpg'></div>"
           }
         },
         {
@@ -722,7 +722,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://lain.bgm.tv/pic/cover/l/aa/42/100_demo.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://lain.bgm.tv/pic/cover/l/aa/42/100_demo.jpg'></div>"
           }
         }
       ],
@@ -773,7 +773,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='2' src='stub' data-src='https://s2.bzcdn.net/scomic/tide-1/0/0-abc/10.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='2' src='stub' data-src='https://s2.bzcdn.net/scomic/tide-1/0/0-abc/10.jpg'></div>"
           }
         },
         {
@@ -785,7 +785,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='0' src='https://s2.bzcdn.net/scomic/tide-1/0/0-abc/10.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'><img class='manga-img active' data-index='0' src='https://s2.bzcdn.net/scomic/tide-1/0/0-abc/10.jpg'></div>"
           }
         },
         {
@@ -797,7 +797,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'></div>"
           }
         }
       ],
@@ -840,7 +840,7 @@
           },
           "response": {
             "status": 200,
-            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'></div>"
+            "body": "<a href='/comic/42'>返回</a><select id='pageSelector'><option></option></select><div id='reader-container' data-chapter-id='1'><img class='manga-img active' data-index='0' src='https://s1.bzcdn.net/scomic/tide-1/0/0-abc/2.jpg'></div>"
           }
         }
       ],
@@ -1234,6 +1234,61 @@
           "expect": [
             "https://s2.bzcdn.net/scomic/light/0/6-demo/1.jpg"
           ]
+        }
+      ]
+    },
+    {
+      "source": "manhuazhijia",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://www.manhuazhijia.cc/chapter/59",
+          "response": {
+            "status": 200,
+            "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'><img src='https://static-tw.baozimh.com/cover/zaichaoshihoumenxiyandeerren-dizhu.jpg'>返回</a><div id='reader-container' data-chapter-id='59'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/zaichaoshihoumenxiyandeerren-dizhu/0/6-demo/1.jpg'></div></body>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manhuazhijia.cc/chapter/59",
+          "response": {
+            "status": 200,
+            "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'><img src='https://static-tw.baozimh.com/cover/zaichaoshihoumenxiyandeerren.jpg'>返回</a><div id='reader-container' data-chapter-id='59'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/zaichaoshihoumenxiyandeerren/0/6-demo/1.jpg'></div></body>"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://www.manhuazhijia.cc/chapter/59",
+          "response": {
+            "status": 200,
+            "body": "<title>第59话 - 微光 - 漫画之家</title><body><a href='/comic/42'>返回</a><div id='reader-container'><img class='manga-img' data-index='0' src='https://s2.bzcdn.net/scomic/light/0/6-demo/1.jpg'></div></body>"
+          }
+        }
+      ],
+      "calls": [
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "59"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "42",
+            "chapterKey": "59"
+          },
+          "failure": "corrupt"
+        },
+        {
+          "method": "pages",
+          "input": {
+            "mangaKey": "light",
+            "chapterKey": "59"
+          },
+          "failure": "corrupt"
         }
       ]
     }

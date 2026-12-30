@@ -208,22 +208,24 @@ const pageImage = /^https:\/\/s[12]\.bzcdn\.net\/scomic\/([A-Za-z0-9][\w-]{0,511
 const qrBanner = 'b39b317830a84c66321467c184b967d39907815255bb6282730c3d7cc3aee2d4';
 const placeholder = /(?:^|[-_/])(?:qr(?:[-_]?code)?|erweima|banner|placeholder)(?:[-_/]|$)/i;
 
-const readerSlugs = (root, mangaKey) => {
+const readerSlugs = (root, mangaKey, chapterKey, chapterId) => {
   const link = __domSelectOne(root, 'a[href^="/comic/"]');
   if (link === null) return null;
   const backKey = bookKey(SITE + __domAttr(link, 'href'));
   if (!backKey) return null;
   const known = verifiedBook(mangaKey);
   if (known) return sameBook(mangaKey, backKey) ? [known.key, known.slug] : null;
-  // 未绑定的数字返回链接不能独立证明归属，正文必须与请求的拼音键完全一致。
-  if (backKey !== mangaKey) {
-    if (/^\d+$/.test(mangaKey) || !/^[1-9]\d{0,18}$/.test(backKey) || verifiedBook(backKey)) return null;
-    return [mangaKey];
-  }
   // 仅接受同书返回链接内的原站封面作为别名证据，不从章节末尾的推荐封面推断。
   const cover = __domSelectOne(link, 'img');
   const url = cover !== null && __domAttr(cover, 'src');
   const alias = isCover(url) && /^https:\/\/static-tw\.baozimh\.com\/cover\/([\w-]+)\./.exec(url)?.[1];
+  if (alias && verifiedBooks.some(book => alias === book.key || alias === book.slug)) return null;
+  // 未绑定的数字回链须有匹配的章节 ID，正文目录也必须与请求的拼音键一致。
+  if (backKey !== mangaKey) {
+    if (chapterId !== chapterKey || /^\d+$/.test(mangaKey) ||
+        !/^[1-9]\d{0,18}$/.test(backKey) || verifiedBook(backKey)) return null;
+    return [mangaKey];
+  }
   return alias ? [mangaKey, alias] : [mangaKey];
 };
 
@@ -233,12 +235,12 @@ const readPages = (html, { mangaKey, chapterKey }, uri) => {
   const title = /<title\b[^>]*>([^<]*)<\/title>/i.exec(html)?.[1];
   if (title !== undefined && (!title.trim() || /^(?:404\b|页面不存在|章节不存在|访问出错)/.test(title.trim()))) return fail();
   const root = __domParse(html.slice(Math.max(0, html.indexOf('<body'))).split('<script', 1)[0]);
-  const slugs = readerSlugs(root, mangaKey);
-  if (!slugs) return fail();
   const reader = __domSelectOne(root, '#reader-container');
   if (reader === null) return fail();
   const chapterId = __domAttr(reader, 'data-chapter-id');
   if (chapterId && chapterId !== chapterKey) return fail();
+  const slugs = readerSlugs(root, mangaKey, chapterKey, chapterId);
+  if (!slugs) return fail();
   const images = __domSelect(reader, 'img.manga-img');
   const total = __domSelect(root, '#pageSelector option').length;
   if (!images.length || images.length >= 10000 || (total && total !== images.length)) return fail();

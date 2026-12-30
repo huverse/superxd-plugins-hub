@@ -130,16 +130,16 @@
           "id": "siteHost",
           "label": "主站线路",
           "type": "choice",
-          "defaultValue": "tw.webmota.com",
+          "defaultValue": "cn.webmota.com",
           "options": [
-            "tw.webmota.com",
             "cn.webmota.com",
+            "tw.webmota.com",
             "www.baozimh.com",
             "tw.twmanga.com"
           ],
           "optionLabels": {
-            "tw.webmota.com": "主线路 webmota（默认）",
-            "cn.webmota.com": "备用线路 webmota（简中站）",
+            "cn.webmota.com": "主线路 webmota 简中站（默认）",
+            "tw.webmota.com": "备用线路 webmota 台湾站",
             "www.baozimh.com": "备用线路 baozimh",
             "tw.twmanga.com": "备用线路 twmanga"
           },
@@ -284,8 +284,8 @@
           "kind": "site",
           "options": [
             {
-              "value": "tw.webmota.com",
-              "probeUri": "https://tw.webmota.com/list/new",
+              "value": "cn.webmota.com",
+              "probeUri": "https://cn.webmota.com/list/new",
               "method": "GET",
               "purpose": "metadata",
               "headers": {
@@ -294,8 +294,8 @@
               }
             },
             {
-              "value": "cn.webmota.com",
-              "probeUri": "https://cn.webmota.com/list/new",
+              "value": "tw.webmota.com",
+              "probeUri": "https://tw.webmota.com/list/new",
               "method": "GET",
               "purpose": "metadata",
               "headers": {

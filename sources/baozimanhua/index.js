@@ -1,10 +1,11 @@
 const PAGE_SIZE = 36;
-const SITE_HOSTS = ['tw.webmota.com', 'cn.webmota.com', 'www.baozimh.com', 'tw.twmanga.com'];
+const SITE_HOSTS = ['cn.webmota.com', 'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com'];
 const READER_HOSTS = ['appgb-vdkr.baozimh.com', 'appgb1-vdkr.baozimh.com', 'appgb2-vdkr.baozimh.com'];
 const COVER_HOSTS = ['s1.baozicdn.com', 's.baozicdn.com', 's1.bzcdn.net'];
 const IMAGE_HOSTS = ['baozicdn.com', 'bzcdn.net'];
 const IMAGE_SUFFIXES = ['.baozicdn.com', '.bzcdn.net'];
 const UNSAFE_IMAGE_PATH = /(?:^|\/)\.{1,2}(?:\/|$)|\\|%(?:25|2e|2f|5c)/i;
+const PLACEHOLDER_IMAGE = /(?:^|[-_/.])(?:qr(?:[-_]?code)?|erweima|placeholder|banner)(?:[-_/.\d]|$)/i;
 const SAFE_KEY = /^(?!\.{1,2}$)[a-zA-Z0-9_:.~-]{1,512}$/;
 const CHAPTER_KEY = /^(\d+)_(\d+)$/;
 const UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
@@ -367,16 +368,18 @@ const pages = (input, state) => {
   const body = stripHeadNoise(input.response.body);
   const urls = [];
   const seen = Object.create(null);
-  const re = /<img\b[^<>]*class="[^"<>]*comic-contain__item[^"<>]*"[^<>]*>/gi;
-  let m;
-  while ((m = re.exec(body)) !== null) {
-    const tag = m[0];
-    const srcM = /data-src="([^"]+)"/i.exec(tag) || /\bsrc="([^"]+)"/i.exec(tag);
-    if (!srcM) continue;
-    const raw = decodeEntities(srcM[1]).trim();
-    if (!raw || seen[raw] || !isAllowedImage(raw)) continue;
+  for (const [tag] of body.matchAll(/<img\s[^<>]*>/gi)) {
+    const attributes = Object.create(null);
+    for (const match of tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g)) {
+      attributes[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4];
+    }
+    if (!attributes.class?.split(/\s+/).includes('comic-contain__item')) continue;
+    const raw = decodeEntities(attributes['data-src'] ?? attributes.src ?? '').trim();
+    if (!raw || !isAllowedImage(raw)) return fail('corrupt');
+    if (seen[raw]) continue;
     const image = /^https:\/\/[^/?#]+\/scomic\/([^/?#]+)\/([^?#]+)(?:\?[^#]*)?$/.exec(raw);
-    if (!image || image[1] !== mangaKey || UNSAFE_IMAGE_PATH.test(image[2])) return fail('corrupt');
+    if (!image || image[1] !== mangaKey || UNSAFE_IMAGE_PATH.test(image[2]) ||
+        PLACEHOLDER_IMAGE.test(image[2])) return fail('corrupt');
     seen[raw] = true;
     // 正文图床缺少阅读站来源时会以 HTTP 200 返回二维码。
     urls.push({ url: raw, headers: { Referer: readerRoot } });

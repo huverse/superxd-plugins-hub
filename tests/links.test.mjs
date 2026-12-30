@@ -16,7 +16,7 @@ const cases = [
     'copy20.com', 'www.copy20.com',
   ]],
   ['sources/baozimanhua', '/comic/', 'demo-manga', [
-    'tw.webmota.com', 'cn.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
+    'cn.webmota.com', 'tw.webmota.com', 'www.baozimh.com', 'tw.twmanga.com',
   ]],
   ['sources/hipmh', '/works/', 'demo-book', ['m.hipmh.com', 'hipmh.com']],
   ['sources/manwayuplus', '/comic/', '42', manwaSites],
@@ -90,7 +90,7 @@ for (const [folder, path, key, sites] of cases) {
 
 test('主站、API 与封面线路按偏好顺序探测，包子封面探针只接受成功响应', () => {
   for (const [folder, preferenceId, primary, backup] of [
-    ['baozimanhua', 'siteHost', 'tw.webmota.com', 'cn.webmota.com'],
+    ['baozimanhua', 'siteHost', 'cn.webmota.com', 'tw.webmota.com'],
     ['baozimanhua', 'coverHost', 's1.baozicdn.com', 's.baozicdn.com'],
     ['komiic', 'siteHost', 'komiic.cc', 'komiic.com'],
     ['copymanga', 'apiHost', 'api.copy5000.com', 'api.mangacopy.com'],
@@ -109,6 +109,31 @@ test('主站、API 与封面线路按偏好顺序探测，包子封面探针只�
         assert.match(probe.pathname, /^\/baozimhapp\/cover\/[\w-]+\.jpg$/);
         assert.deepEqual(route.expectedStatuses, [200]);
       }
+    }
+  }
+});
+
+test('包子漫画五个书目入口默认走简中站，保留手选台湾站', () => {
+  const { entry } = loadSource('sources/baozimanhua');
+  for (const [preferences, host] of [
+    [undefined, 'cn.webmota.com'],
+    [{ siteHost: 'tw.webmota.com' }, 'tw.webmota.com'],
+  ]) {
+    const origin = 'https://' + host;
+    const input = { mangaKey: 'island', query: 'island', preferences };
+    for (const [method, path] of [
+      ['popular', '/api/bzmhq/amp_comic_list'],
+      ['latest', '/list/new'],
+      ['search', '/search'],
+      ['details', '/comic/island'],
+      ['chapters', '/comic/island'],
+    ]) {
+      const { type, plan } = entry[method](input, null);
+      assert.equal(type, 'NeedHttp', method);
+      assert.equal(plan.method, 'GET');
+      const url = new URL(plan.uri);
+      assert.equal(url.origin + url.pathname, origin + path, method);
+      if (method === 'popular') assert.equal(url.searchParams.get('__amp_source_origin'), origin);
     }
   }
 });
